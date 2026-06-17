@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Test</title>
+</head>
+<body>
+<h1>Test Page</h1>
+<div id="app"></div>
+<script>
+var TOOLS_DATA = [{"id":1,"name":"ChatGPT","icon":"🤖","price":"free+paid","rating":4.9,"desc":"Test"}];
+
+function init() {
+  var app = document.getElementById('app');
+  if (!app) { alert('No app element'); return; }
+  app.innerHTML = '<p>Tools count: ' + TOOLS_DATA.length + '</p>';
+  app.innerHTML += '<p>First tool: ' + TOOLS_DATA[0].name + '</p>';
+}
+
+init();
+</script>
+</body>
+</html>

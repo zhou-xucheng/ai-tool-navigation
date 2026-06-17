@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI工具导航 - 精选全球优秀AI工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a0a1a 0%,#0f0f2a 50%,#0a0a1a 100%);color:#e8eaf6;min-height:100vh;line-height:1.6}
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:
+  radial-gradient(circle at 20% 20%,rgba(167,139,250,.1),transparent 40%),
+  radial-gradient(circle at 80% 30%,rgba(96,165,250,.08),transparent 40%),
+  radial-gradient(circle at 50% 80%,rgba(244,114,182,.06),transparent 40%);
+  pointer-events:none;z-index:0}
+.container{max-width:1280px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+.header{display:flex;align-items:center;gap:24px;padding:20px 0;flex-wrap:wrap;border-bottom:1px solid rgba(124,77,255,.15)}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;padding:8px 12px;border-radius:14px;transition:all .3s}
+.logo:hover{background:rgba(124,77,255,.1)}
+.logo-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(96,165,250,.18));display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(167,139,250,.2)}
+.logo-text{font-weight:700;font-size:17px}
+.logo-sub{font-size:11px;color:#8b90a8}
+.search-box{flex:1;min-width:200px;padding:12px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(124,77,255,.2);border-radius:14px;color:#e8eaf6;font-size:14px;outline:none;transition:all .3s}
+.search-box:focus{border-color:rgba(167,139,250,.5);background:rgba(124,77,255,.08);box-shadow:0 0 24px rgba(167,139,250,.15)}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav-btn{padding:10px 18px;background:transparent;border:1px solid rgba(124,77,255,.2);border-radius:12px;color:#b8bcd4;font-size:13px;cursor:pointer;transition:all .3s;font-weight:500}
+.nav-btn:hover{background:rgba(124,77,255,.15);border-color:rgba(167,139,250,.4);color:#fff;transform:translateY(-1px)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(96,165,250,.18));border-color:rgba(167,139,250,.5);color:#fff;box-shadow:0 4px 16px rgba(167,139,250,.2)}
+
+main{padding:40px 0 80px}
+
+.hero{text-align:center;padding:50px 20px 30px}
+.hero h2{font-size:clamp(28px,5vw,48px);font-weight:800;margin-bottom:16px;letter-spacing:-.5px}
+.gradient{background:linear-gradient(135deg,#a78bfa,#60a5fa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:#9ba0b8;max-width:600px;margin:0 auto 28px}
+.hero-search{position:relative;max-width:560px;margin:0 auto}
+.hero-search input{width:100%;padding:18px 24px 18px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(124,77,255,.25);border-radius:18px;color:#e8eaf6;font-size:15px;outline:none;transition:all .3s}
+.hero-search input:focus{border-color:rgba(167,139,250,.6);background:rgba(124,77,255,.08);box-shadow:0 0 32px rgba(167,139,250,.2)}
+.stats{display:flex;justify-content:center;gap:32px;margin-top:32px;flex-wrap:wrap}
+.stat{text-align:center;padding:16px 28px;background:rgba(22,22,42,.6);border:1px solid rgba(124,77,255,.15);border-radius:16px;backdrop-filter:blur(10px)}
+.stat-value{font-size:32px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:12px;color:#8b90a8;margin-top:4px}
+
+.dashboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:40px}
+.dash-card{background:rgba(22,22,42,.6);border:1px solid rgba(124,77,255,.18);border-radius:18px;padding:24px 20px;cursor:pointer;transition:all .35s;backdrop-filter:blur(10px);position:relative;overflow:hidden;text-align:center}
+.dash-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.5),transparent);opacity:0;transition:opacity .35s}
+.dash-card:hover{background:rgba(30,30,58,.8);border-color:rgba(167,139,250,.4);transform:translateY(-5px);box-shadow:0 16px 40px rgba(167,139,250,.15)}
+.dash-card:hover::before{opacity:1}
+.dash-icon{font-size:32px;margin-bottom:12px;display:block}
+.dash-name{font-size:15px;font-weight:600;margin-bottom:6px;color:#fff}
+.dash-desc{font-size:12px;color:#8b90a8;margin-bottom:12px;line-height:1.5}
+.dash-count{font-size:12px;color:#a78bfa;font-weight:600}
+
+.section-title-row{display:flex;align-items:center;justify-content:space-between;margin:48px 0 20px}
+.section-title-row h3{font-size:22px;font-weight:700}
+.section-title-row span{font-size:12px;color:#8b90a8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px;background:rgba(22,22,42,.5);border:1px solid rgba(124,77,255,.15);border-radius:16px;backdrop-filter:blur(10px)}
+.tab{padding:10px 18px;background:transparent;border:1px solid rgba(124,77,255,.15);border-radius:12px;color:#b8bcd4;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .3s;font-weight:500}
+.tab:hover{background:rgba(124,77,255,.12);border-color:rgba(167,139,250,.35);color:#fff}
+.tab.active{background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(96,165,250,.18));border-color:rgba(167,139,250,.5);color:#fff;box-shadow:0 4px 14px rgba(167,139,250,.2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px;padding:14px 18px;background:rgba(124,77,255,.04);border:1px solid rgba(124,77,255,.15);border-radius:14px;font-size:12px;color:#9ba0b8;align-items:center}
+.filters b{color:#e8eaf6;font-weight:600;margin-right:4px}
+.filter-btn{padding:6px 14px;background:transparent;border:1px solid rgba(124,77,255,.2);border-radius:10px;color:#b8bcd4;font-size:12px;cursor:pointer;transition:all .3s;font-weight:500}
+.filter-btn:hover{background:rgba(124,77,255,.1);border-color:rgba(167,139,250,.4);color:#fff}
+.filter-btn.active{background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(96,165,250,.2));border-color:rgba(167,139,250,.5);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.count{margin-bottom:18px;font-size:13px;color:#8b90a8}
+.count strong{color:#a78bfa;font-weight:700}
+.card{background:rgba(22,22,42,.65);border:1px solid rgba(124,77,255,.18);border-radius:20px;padding:24px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.5),transparent);transform:translateX(-100%);transition:transform .6s}
+.card:hover{background:rgba(30,30,58,.85);border-color:rgba(167,139,250,.4);transform:translateY(-4px);box-shadow:0 20px 48px rgba(167,139,250,.15)}
+.card:hover::before{transform:translateX(100%)}
+.card-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.card-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(96,165,250,.15));display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 4px 12px rgba(167,139,250,.15)}
+.card-title{font-size:16px;font-weight:700;margin-bottom:3px;color:#fff}
+.card-en{font-size:11px;color:#6e7290;letter-spacing:.3px}
+.card-desc{font-size:13px;color:#9ba0b8;line-height:1.7;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{padding:4px 10px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);border-radius:8px;font-size:11px;color:#8ab4f8;font-weight:500}
+.card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(124,77,255,.15);font-size:12px}
+.rating{color:#fbbf24;font-weight:600}
+.likes{color:#f87171;font-weight:500}
+.badge{padding:5px 11px;border-radius:8px;font-size:11px;font-weight:600}
+.b-free{background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.3);color:#6ee7b7}
+.b-freepaid{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3);color:#60a5fa}
+.b-paid{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:#fbbf24}
+
+.empty{padding:80px 20px;text-align:center;color:#9ba0b8}
+.empty-icon{font-size:64px;margin-bottom:20px;opacity:.5}
+.empty-title{font-size:18px;margin-bottom:10px;font-weight:600}
+.empty-desc{font-size:13px;color:#6e7290}
+
+.box{padding:28px;background:rgba(22,22,42,.6);border:1px solid rgba(124,77,255,.18);border-radius:22px;margin-bottom:24px;backdrop-filter:blur(10px)}
+.box h3{font-size:20px;font-weight:700;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(124,77,255,.15);display:flex;align-items:center;gap:10px}
+.box h3 span{font-size:13px;color:#8b90a8;font-weight:400;margin-left:auto}
+
+.rank-row{display:flex;align-items:center;gap:16px;padding:14px 18px;background:rgba(96,165,250,.04);border:1px solid rgba(96,165,250,.12);border-radius:14px;cursor:pointer;transition:all .3s;font-size:14px;margin-bottom:8px}
+.rank-row:hover{background:rgba(96,165,250,.08);border-color:rgba(96,165,250,.3);transform:translateX(4px)}
+.rank-num{font-size:16px;font-weight:700;min-width:32px;text-align:center}
+.rank-num.gold{color:#fbbf24}
+.rank-num.silver{color:#d1d5db}
+.rank-num.bronze{color:#cd7f32}
+.rank-icon{font-size:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(124,77,250,.1);border-radius:10px}
+.rank-name{flex:1;font-weight:600;color:#e8eaf6}
+.rank-meta{font-size:12px;color:#8b90a8}
+
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px}
+.scene-card{padding:20px 16px;background:rgba(124,77,250,.06);border:1px solid rgba(124,77,250,.18);border-radius:16px;text-align:center;cursor:pointer;transition:all .3s;font-size:14px;color:#b8bcd4;font-weight:500}
+.scene-card:hover{background:rgba(124,77,250,.15);border-color:rgba(167,139,250,.4);color:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(167,139,250,.15)}
+.scene-icon{font-size:26px;margin-bottom:8px;display:block}
+
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid rgba(124,77,250,.18);border-radius:14px;margin-bottom:10px;overflow:hidden;background:rgba(22,22,42,.5);transition:all .3s}
+.faq-item:hover{border-color:rgba(167,139,250,.35)}
+.faq-q{padding:16px 22px;display:flex;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:600;color:#e8eaf6;align-items:center}
+.faq-q span{color:#a78bfa;font-size:20px;transition:transform .3s;font-weight:400}
+.faq-item.expanded .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.expanded .faq-a{max-height:500px;padding:0 22px 18px}
+.faq-a p{font-size:13px;color:#9ba0b8;line-height:1.8;padding-top:14px;border-top:1px solid rgba(124,77,255,.12)}
+
+.detail{padding:32px 0}
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(124,77,255,.15)}
+.back-btn{background:rgba(124,77,255,.1);border:1px solid rgba(124,77,255,.3);color:#a78bfa;padding:10px 18px;border-radius:12px;cursor:pointer;font-size:13px;transition:all .3s;font-weight:500}
+.back-btn:hover{background:rgba(124,77,255,.2);border-color:rgba(167,139,250,.5);transform:translateX(-2px)}
+.page-path{font-size:12px;color:#8b90a8}
+.detail-hero{background:rgba(22,22,42,.7);border:1px solid rgba(124,77,255,.2);border-radius:24px;padding:36px;margin-bottom:24px;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.detail-hero::before{content:"";position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(167,139,250,.15),transparent 70%);pointer-events:none}
+.detail-top{display:flex;gap:28px;align-items:flex-start;margin-bottom:24px;position:relative;z-index:1}
+.detail-icon{width:96px;height:96px;border-radius:22px;background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(96,165,250,.18));display:flex;align-items:center;justify-content:center;font-size:48px;flex-shrink:0;box-shadow:0 12px 32px rgba(167,139,250,.25)}
+.detail-info{flex:1}
+.detail-name{font-size:34px;font-weight:800;margin-bottom:10px;letter-spacing:-.5px}
+.detail-meta{font-size:13px;color:#9ba0b8;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.detail-meta > *{display:inline-flex;align-items:center;gap:4px}
+.detail-desc{font-size:15px;line-height:1.8;margin-bottom:20px;color:#c8cce0}
+.detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.detail-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#a78bfa,#60a5fa);color:#fff;border:none;padding:14px 28px;border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;transition:all .3s;box-shadow:0 8px 24px rgba(167,139,250,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(167,139,250,.45)}
+.btn-secondary{background:rgba(255,255,255,.04);border:1px solid rgba(124,77,255,.25);color:#e8eaf6;padding:14px 24px;border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;transition:all .3s}
+.btn-secondary:hover{background:rgba(124,77,255,.12);border-color:rgba(167,139,250,.45);transform:translateY(-2px)}
+.btn-secondary.active{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(248,113,113,.15));border-color:rgba(251,191,36,.4);color:#fbbf24}
+
+.detail-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-bottom:24px}
+.detail-section{background:rgba(22,22,42,.7);border:1px solid rgba(124,77,255,.2);border-radius:20px;padding:28px;margin-bottom:20px;backdrop-filter:blur(10px)}
+.detail-section h3{font-size:18px;font-weight:700;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(124,77,255,.15);display:flex;align-items:center;gap:8px}
+.feature-item{display:flex;gap:14px;padding:14px 16px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.18);border-radius:12px;margin-bottom:10px;font-size:13.5px;line-height:1.7;color:#d8dcf0;transition:all .3s}
+.feature-item:hover{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.35);transform:translateX(4px)}
+.feature-icon{color:#6ee7b7;font-size:16px;flex-shrink:0;font-weight:700;margin-top:1px}
+.pros{background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.3);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.8;color:#a7f3d0;margin-bottom:12px}
+.cons{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.8;color:#fca5a5}
+.price-box{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.25);border-radius:12px;padding:18px;font-size:13px;line-height:1.9;white-space:pre-line;color:#c8cce0}
+.price-link{display:block;margin-top:16px;padding:14px 18px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);border-radius:12px;color:#a78bfa;font-size:13px;text-decoration:none;word-break:break-all;font-weight:500;transition:all .3s}
+.price-link:hover{background:rgba(167,139,250,.22);border-color:rgba(167,139,250,.55);transform:translateX(4px)}
+
+.alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:8px}
+.alt-card{padding:18px;background:rgba(96,165,250,.05);border:1px solid rgba(96,165,250,.18);border-radius:14px;cursor:pointer;transition:all .3s;display:flex;gap:12px;align-items:center}
+.alt-card:hover{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.38);transform:translateY(-2px)}
+.alt-icon{font-size:24px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(124,77,250,.15);border-radius:10px;flex-shrink:0}
+.alt-info{flex:1}
+.alt-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.alt-meta{font-size:11px;color:#8b90a8}
+
+.ai-panel{position:fixed;bottom:100px;right:24px;width:380px;max-height:520px;background:rgba(16,16,32,.97);border:1px solid rgba(124,77,255,.3);border-radius:22px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5);z-index:1000;backdrop-filter:blur(20px)}
+.ai-header{padding:18px 22px;background:rgba(124,77,255,.12);border-bottom:1px solid rgba(124,77,255,.2);display:flex;justify-content:space-between;font-weight:700;align-items:center;font-size:15px}
+.ai-close{background:none;border:none;color:#9ba0b8;font-size:22px;cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all .3s}
+.ai-close:hover{background:rgba(248,113,113,.15);color:#f87171}
+.ai-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:240px}
+.ai-msg{padding:12px 16px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-line;max-width:88%}
+.ai-msg.assistant{background:rgba(124,77,250,.12);border:1px solid rgba(124,77,250,.25);align-self:flex-start}
+.ai-msg.user{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);margin-left:auto;text-align:right}
+.ai-quick-row{padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid rgba(124,77,255,.15)}
+.ai-quick{padding:8px 12px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);border-radius:10px;color:#8ab4f8;font-size:12px;cursor:pointer;transition:all .3s;font-weight:500}
+.ai-quick:hover{background:rgba(96,165,250,.2);border-color:rgba(96,165,250,.4);color:#fff}
+.ai-input-row{display:flex;gap:8px;padding:14px 18px;border-top:1px solid rgba(124,77,255,.15)}
+.ai-input{flex:1;padding:12px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(124,77,255,.2);border-radius:12px;color:#e8eaf6;font-size:13px;outline:none;transition:all .3s}
+.ai-input:focus{border-color:rgba(167,139,250,.5);background:rgba(124,77,255,.08)}
+.ai-send{padding:12px 20px;background:linear-gradient(135deg,#a78bfa,#60a5fa);border:none;border-radius:12px;color:#fff;cursor:pointer;font-size:13px;font-weight:600;transition:all .3s;box-shadow:0 4px 16px rgba(167,139,250,.3)}
+.ai-send:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(167,139,250,.4)}
+.ai-btn{position:fixed;bottom:28px;right:28px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#60a5fa);border:none;box-shadow:0 12px 32px rgba(167,139,250,.45);font-size:26px;cursor:pointer;z-index:999;transition:all .3s}
+.ai-btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 40px rgba(167,139,250,.55)}
+
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:linear-gradient(135deg,rgba(167,139,250,.95),rgba(96,165,250,.92));color:#fff;padding:14px 22px;border-radius:14px;font-size:13.5px;box-shadow:0 12px 32px rgba(167,139,250,.35);animation:toastIn .35s;font-weight:500}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.back-top{position:fixed;bottom:28px;left:28px;width:48px;height:48px;border-radius:50%;background:rgba(22,22,42,.8);border:1px solid rgba(124,77,255,.25);color:#e8eaf6;font-size:18px;cursor:pointer;z-index:999;display:none;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(10px)}
+.back-top:hover{background:rgba(124,77,255,.2);border-color:rgba(167,139,250,.5);transform:translateY(-3px)}
+
+footer{padding:36px 0;border-top:1px solid rgba(124,77,255,.15);text-align:center;font-size:13px;color:#8b90a8;margin-top:40px}
+footer b{color:#a78bfa;font-weight:700}
+
+.page{display:none}
+.page.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* 搜索联想 */
+.sug-item{padding:12px 16px;font-size:13px;color:#b8bcd4;cursor:pointer;transition:background .2s}
+.sug-item:hover{background:rgba(124,77,255,.15);color:#fff}
+
+/* 表格样式 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+table tr:hover{background:rgba(124,77,255,.05)}
+table th,table td{padding:10px 12px;text-align:left}
+table th{background:rgba(124,77,255,.1);color:#a78bfa;font-weight:600}
+
+/* 底部导航 */
+#mobileNav{box-shadow:0 -4px 24px rgba(0,0,0,.3)}
+.mob-nav-item{transition:all .3s}
+.mob-nav-item:hover{transform:translateY(-2px)}
+/* 移动端显示底部导航 */
+@media(max-width:768px){
+  #mobileNav{display:block!important}
+  .ai-btn{bottom:80px!important}
+  .back-top{bottom:90px!important}
+  .ai-panel{bottom:160px!important}
+}
+/* 响应式补充 */
+@media(min-width:769px){
+  #mobileNav{display:none!important}
+}
+
+@media(max-width:768px){
+  .container{padding:0 16px}
+  .header{gap:12px}
+  .nav{order:3;width:100%;justify-content:center}
+  .search-box{order:2;width:100%}
+  .hero{padding:32px 16px 20px}
+  .hero h2{font-size:28px}
+  .dashboard{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .dash-card{padding:18px 14px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .detail-grid{grid-template-columns:1fr}
+  .detail-hero{padding:24px}
+  .detail-top{flex-direction:column;gap:18px}
+  .detail-icon{width:72px;height:72px;font-size:36px;border-radius:18px}
+  .detail-name{font-size:26px}
+  .ai-panel{width:calc(100vw - 32px);right:16px;bottom:90px;max-height:70vh}
+  .section-title-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .stats{gap:14px}
+  .stat{padding:12px 18px}
+  .stat-value{font-size:24px}
+}
+
+/* ===== 详情页增强样式 ===== */
+/* 按钮点击涟漪动画 */
+.btn-primary, .btn-secondary{position:relative;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1)}
+.btn-primary::after, .btn-secondary::after{content:"";position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.3);transform:translate(-50%,-50%);transition:width .6s,height .6s}
+.btn-primary:active::after, .btn-secondary:active::after{width:300px;height:300px;transition:0s}
+
+/* 点赞心跳动画 */
+@keyframes heartBeat{0%{transform:scale(1)}25%{transform:scale(1.3)}50%{transform:scale(.95)}100%{transform:scale(1)}}
+.like-burst{animation:heartBeat .6s ease}
+
+/* 对比表行可点击 */
+.compare-row{cursor:pointer;transition:background .2s}
+.compare-row:hover{background:rgba(124,77,255,.08)!important}
+
+/* 价格阶梯卡片 */
+.price-tier{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.price-tier-card{background:rgba(255,255,255,.03);border:1px solid rgba(124,77,255,.15);border-radius:10px;padding:12px;text-align:center;transition:all .3s}
+.price-tier-card:hover{background:rgba(124,77,255,.1);border-color:rgba(167,139,250,.4);transform:translateY(-2px)}
+.price-tier-name{font-size:11px;color:#8b90a8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.price-tier-price{font-size:18px;font-weight:700;color:#a78bfa;margin-bottom:2px}
+.price-tier-detail{font-size:11px;color:#6e7290}
+
+/* 详情章节标题美化 */
+.detail-section h3{margin-top:8px}
+.detail-section h3:not(:first-child){margin-top:24px;padding-top:18px;border-top:1px solid rgba(124,77,255,.12)}
+
+/* 移动端价格阶梯 */
+@media(max-width:768px){
+  .price-tier{grid-template-columns:1fr 1fr;gap:8px}
+  .price-tier-card{padding:10px 8px}
+  .price-tier-price{font-size:15px}
+}
+
+/* 点赞状态 */
+.liked{background:rgba(239,68,68,.15)!important;border-color:rgba(239,68,68,.4)!important;color:#fca5a5!important}
+.like-burst{animation:likeBurst .6s ease}
+@keyframes likeBurst{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* 按钮涟漪 */
+.btn-primary,.btn-secondary{position:relative;overflow:hidden}
+
+/* AI 助手对话换行 */
+.ai-msg{white-space:pre-wrap;line-height:1.7}
+
+/* 详情页链接安全样式优化 */
+.detail-section a{word-break:break-all}
+
+/* === P0 新增样式开始 === */
+
+/* 分享按钮弹窗 */
+.share-popover{position:absolute;top:calc(100% + 8px);left:0;background:rgba(20,22,35,0.98);border:1px solid rgba(124,77,255,0.25);border-radius:12px;padding:14px;box-shadow:0 12px 48px rgba(0,0,0,0.4);z-index:100;min-width:320px;backdrop-filter:blur(20px);animation:popoverIn 0.2s ease}
+@keyframes popoverIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.share-popover.hidden{display:none}
+.share-title{font-size:12px;color:#8b90a8;margin-bottom:10px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase}
+.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.share-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;background:rgba(124,77,255,0.06);border:1px solid rgba(124,77,255,0.15);border-radius:10px;cursor:pointer;transition:all 0.2s;font-size:20px;text-align:center}
+.share-item:hover{background:rgba(124,77,255,0.12);border-color:rgba(167,139,250,0.4);transform:translateY(-1px)}
+.share-item span{font-size:10px;color:#9ba0c0;font-weight:500}
+.share-url{display:flex;gap:8px;margin-top:4px}
+.share-url input{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(124,77,255,0.2);border-radius:8px;padding:8px 10px;color:#e8eaf6;font-size:12px;outline:none;font-family:inherit}
+.share-url input:focus{border-color:rgba(167,139,250,0.5)}
+.share-url button{background:rgba(124,77,255,0.15);border:1px solid rgba(124,77,255,0.3);color:#a78bfa;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.2s;font-family:inherit}
+.share-url button:hover{background:rgba(124,77,255,0.25);border-color:rgba(167,139,250,0.5)}
+
+/* 搜索联想 */
+.search-suggest{position:absolute;top:100%;left:0;right:0;margin-top:8px;background:rgba(20,22,35,0.98);border:1px solid rgba(124,77,255,0.2);border-radius:12px;padding:10px;box-shadow:0 12px 48px rgba(0,0,0,0.4);z-index:50;backdrop-filter:blur(20px);animation:popoverIn 0.15s ease}
+.search-suggest.hidden{display:none}
+.suggest-section{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(124,77,255,0.08)}
+.suggest-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.suggest-label{font-size:10px;color:#6e7290;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:6px;padding:0 4px}
+.suggest-list{display:flex;flex-wrap:wrap;gap:6px}
+.suggest-item{padding:6px 10px;background:rgba(124,77,255,0.08);border:1px solid rgba(124,77,255,0.15);border-radius:20px;font-size:12px;color:#b8bcd6;cursor:pointer;transition:all 0.2s}
+.suggest-item:hover{background:rgba(124,77,255,0.18);border-color:rgba(167,139,250,0.4);color:#e8eaf6;transform:translateY(-1px)}
+.suggest-item.history{background:rgba(96,165,250,0.08);border-color:rgba(96,165,250,0.15)}
+.suggest-item.history:hover{background:rgba(96,165,250,0.18);border-color:rgba(96,165,250,0.4)}
+.suggest-clear{margin-left:auto;padding:4px 8px;font-size:11px;color:#8b90a8;cursor:pointer;border:1px solid rgba(124,77,255,0.15);border-radius:6px;background:transparent;transition:all 0.2s;font-family:inherit}
+.suggest-clear:hover{color:#ff9999;border-color:rgba(255,153,153,0.3);background:rgba(255,153,153,0.05)}
+.suggest-empty{padding:12px;text-align:center;color:#6e7290;font-size:12px}
+
+/* 对比表增强 */
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;border:1px solid rgba(124,77,255,0.15)}
+.compare-table th{background:rgba(124,77,255,0.1);padding:12px 14px;text-align:left;color:#a78bfa;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid rgba(124,77,255,0.2)}
+.compare-table td{padding:12px 14px;border-bottom:1px solid rgba(124,77,255,0.08);color:#d0d3e8;cursor:pointer;transition:all 0.2s}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(124,77,255,0.08)}
+.compare-table tr.active td{background:rgba(167,139,250,0.12);border-left:3px solid #a78bfa;padding-left:11px}
+.compare-tool{display:flex;align-items:center;gap:10px}
+.compare-tool-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:8px;font-size:18px}
+.compare-tool-name{font-weight:600;color:#e8eaf6;font-size:13px}
+.compare-tool-cat{font-size:11px;color:#8b90a8;margin-left:6px}
+.compare-rating{color:#fbbf24;font-weight:600}
+.compare-price{font-size:11px;color:#a78bfa;font-weight:500}
+.compare-tags{font-size:11px;color:#9ba0c0;line-height:1.6}
+.compare-hint{text-align:center;padding:12px;color:#6e7290;font-size:12px;font-style:italic}
+
+/* 移动端适配 */
+@media(max-width:768px){
+  .share-popover{position:fixed;top:auto;bottom:12px;left:12px;right:12px;min-width:0;width:auto}
+  .search-suggest{position:fixed;top:auto;left:12px;right:12px;bottom:12px;width:auto;z-index:1000}
+  .compare-table{font-size:11px}
+  .compare-table th,.compare-table td{padding:8px 6px}
+  .compare-tool-icon{width:24px;height:24px;font-size:14px}
+}
+/* === P0 新增样式结束 === */
+</style>
+</head>
+<body>
+<div class="toast-container" id="toast"></div>
+
+<div id="loadingScreen" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#0a0a1a;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(96,165,250,.2));display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:24px;animation:pulse 1.5s infinite">✨</div>
+<div style="font-size:16px;font-weight:600;color:#a78bfa;margin-bottom:8px">AI工具导航</div>
+<div style="font-size:12px;color:#6e7290">正在加载精选 AI 工具...</div>
+<style>@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.95)}}</style>
+</div>
+
+<div class="container">
+<header class="header">
+<div class="logo" id="logoBtn">
+<div class="logo-icon">✨</div>
+<div><div class="logo-text">AI工具导航</div><div class="logo-sub">精选全球优秀AI工具</div></div>
+</div>
+<input type="search" class="search-box" id="searchInput" placeholder="🔍 搜索工具、功能、标签...">
+<nav class="nav">
+<button class="nav-btn active" id="navHome">🏠 首页</button>
+<button class="nav-btn" id="navFav">⭐ 收藏</button>
+<button class="nav-btn" id="navRank">🏆 排行</button>
+</nav>
+</header>
+
+<main>
+<div id="homePage" class="page active">
+<section class="hero">
+<h2>发现最好的 <span class="gradient">AI工具</span></h2>
+<p class="hero-sub">一站式探索全球优秀的人工智能工具，涵盖文本生成、图像创作、视频制作、编程辅助等多个领域</p>
+<div class="hero-search">
+<input type="search" id="heroSearch" placeholder="输入关键词，如：绘画、编程、免费、国产...">
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-value" id="statTotal">0</div><div class="stat-label">精选工具</div></div>
+<div class="stat"><div class="stat-value" id="statCats">0</div><div class="stat-label">工具分类</div></div>
+<div class="stat"><div class="stat-value" id="statFree">0</div><div class="stat-label">免费工具</div></div>
+</div>
+</section>
+
+<div class="section-title-row"><h3>📂 按分类浏览</h3><span>点击卡片查看该分类下的所有工具</span></div>
+<div class="dashboard" id="dashboard"></div>
+
+<div class="section-title-row"><h3>🔥 热门工具列表</h3><span id="toolCountHint">共 0 个工具</span></div>
+<div class="tabs" id="categoryTabs"></div>
+
+<div class="filters">
+<b>价格：</b>
+<button class="filter-btn active" data-price="all">不限</button>
+<button class="filter-btn" data-price="free">免费</button>
+<button class="filter-btn" data-price="free+paid">免费+付费</button>
+<button class="filter-btn" data-price="paid">付费</button>
+<b style="margin-left:12px">评分：</b>
+<button class="filter-btn active" data-rating="all">不限</button>
+<button class="filter-btn" data-rating="4.5">⭐4.5+</button>
+<button class="filter-btn" data-rating="4.0">⭐4.0+</button>
+</div>
+
+<div class="count" id="toolCount">共 <strong>0</strong> 个工具</div>
+<div class="grid" id="toolGrid"></div>
+
+<div class="box" style="margin-top:48px">
+<h3>🏆 热门工具排行 <span>按推荐人数排序</span></h3>
+<div id="topRank"></div>
+</div>
+
+<div class="box">
+<h3>🎯 场景化推荐 <span>快速找到适合你的工具</span></h3>
+<div class="scene-grid">
+<div class="scene-card" data-scene="beginner"><span class="scene-icon">🌱</span>新手入门</div>
+<div class="scene-card" data-scene="chinese"><span class="scene-icon">🇨🇳</span>中文友好</div>
+<div class="scene-card" data-scene="enterprise"><span class="scene-icon">🏢</span>企业办公</div>
+<div class="scene-card" data-scene="opensource"><span class="scene-icon">🔓</span>开源免费</div>
+<div class="scene-card" data-scene="creator"><span class="scene-icon">🎨</span>内容创作</div>
+<div class="scene-card" data-scene="developer"><span class="scene-icon">⌨️</span>程序开发</div>
+</div>
+</div>
+
+<div class="faq" style="margin-top:48px">
+<div class="section-title-row" style="text-align:center;justify-content:center;border:none;margin-bottom:28px"><h3 style="text-align:center">❓ 常见问题解答</h3></div>
+<div id="faqContainer"></div>
+</div>
+</div>
+
+<div id="detailPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtn">← 返回列表</button>
+<div class="page-path">首页 / 工具详情</div>
+</div>
+<div id="detailContent"></div>
+</div>
+
+<div id="favPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtnFav">← 返回首页</button>
+<div class="page-path">我的收藏</div>
+</div>
+<div class="box">
+<h3>⭐ 我的收藏工具 <span id="favCount">共 0 个</span></h3>
+<div id="favContent"></div>
+</div>
+</div>
+
+<div id="rankPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtnRank">← 返回首页</button>
+<div class="page-path">热门排行榜</div>
+</div>
+<div class="box">
+<h3>🏆 全站热门排行榜 <span>按推荐人数排序 · Top 50</span></h3>
+<div id="rankContent"></div>
+</div>
+</div>
+
+<div id="policyPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtnPolicy">← 返回首页</button>
+<div class="page-path">关于我们 / 隐私政策</div>
+</div>
+<div class="box" style="max-width:820px;margin:0 auto">
+<h3>🔒 隐私政策</h3>
+<div class="detail-section" style="margin-bottom:20px">
+<p style="font-size:14px;color:#9ba0b8;line-height:2;white-space:pre-line">最后更新：2026年6月15日
+
+本隐私政策说明了 AI工具导航（以下简称"我们"）如何收集、使用和保护您的信息。
+
+【信息收集】
+• 本网站不会要求您注册账号
+• 我们使用浏览器 localStorage 存储您的收藏数据，不会上传至服务器
+• 我们会收集匿名的访问统计数据（页面浏览量、搜索关键词等）用于改善服务
+
+【信息使用】
+• 收藏数据仅存储在您的浏览器本地
+• 访问统计用于分析用户行为，优化网站内容
+• 我们不会向第三方出售或泄露您的任何个人信息
+
+【Cookie 使用】
+• 本网站使用必要的 Cookie 确保基本功能
+• 我们使用 Google Analytics 统计访问量
+
+【联系我们】
+如您对本隐私政策有任何疑问，请通过网站右下角 AI 助手联系我们。</p>
+</div>
+</div>
+</div>
+
+<div id="termsPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtnTerms">← 返回首页</button>
+<div class="page-path">关于我们 / 使用条款</div>
+</div>
+<div class="box" style="max-width:820px;margin:0 auto">
+<h3>📋 使用条款</h3>
+<div class="detail-section" style="margin-bottom:20px">
+<p style="font-size:14px;color:#9ba0b8;line-height:2;white-space:pre-line">最后更新：2026年6月15日
+
+【服务说明】
+AI工具导航致力于为用户提供全球 AI 工具的分类导航和信息服务。
+
+【版权声明】
+• 本网站所有工具信息均来源于公开网络
+• 工具名称、Logo、商标归各自公司/团队所有
+• 我们不对因工具价格、功能变更造成的损失承担责任
+
+【免责声明】
+• 本网站展示的工具信息仅供参考，实际信息请以官方为准
+• 我们会尽力保证信息的准确性，但不对内容的完全正确性作保证
+• 用户因使用第三方工具造成的任何问题，与本导航站无关
+
+【链接到第三方网站】
+• 本网站包含指向上游工具官网的链接
+• 我们不对第三方网站的内容和隐私政策负责
+
+【服务变更】
+• 我们保留随时修改或中断服务的权利，恕不另行通知</p>
+</div>
+</div>
+</div>
+
+<div id="aboutPage" class="page">
+<div class="page-header">
+<button class="back-btn" id="backBtnAbout">← 返回首页</button>
+<div class="page-path">关于我们</div>
+</div>
+<div class="box" style="max-width:820px;margin:0 auto">
+<h3>ℹ️ 关于我们</h3>
+<div class="detail-section" style="margin-bottom:20px">
+<p style="font-size:14px;color:#9ba0b8;line-height:2;margin-bottom:20px">AI工具导航成立于2026年，是一个专注于全球优秀 AI 工具发现与推荐的平台。</p>
+<h4 style="color:#a78bfa;font-size:15px;margin:16px 0 12px">🎯 我们的使命</h4>
+<p style="font-size:14px;color:#9ba0b8;line-height:2">帮助用户快速发现和选择合适的 AI 工具，降低 AI 学习门槛，推动 AI 普及。</p>
+<h4 style="color:#a78bfa;font-size:15px;margin:16px 0 12px">📊 数据统计</h4>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0">
+<div style="background:rgba(124,77,255,.1);border:1px solid rgba(124,77,255,.2);border-radius:12px;padding:16px;text-align:center">
+<div style="font-size:24px;font-weight:700;color:#a78bfa" id="aboutTools">0</div>
+<div style="font-size:12px;color:#8b90a8">收录工具</div>
+</div>
+<div style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);border-radius:12px;padding:16px;text-align:center">
+<div style="font-size:24px;font-weight:700;color:#60a5fa" id="aboutCats">0</div>
+<div style="font-size:12px;color:#8b90a8">工具分类</div>
+</div>
+<div style="background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.2);border-radius:12px;padding:16px;text-align:center">
+<div style="font-size:24px;font-weight:700;color:#6ee7b7" id="aboutFree">0</div>
+<div style="font-size:12px;color:#8b90a8">免费工具</div>
+</div>
+</div>
+<h4 style="color:#a78bfa;font-size:15px;margin:16px 0 12px">🤝 联系我们</h4>
+<p style="font-size:14px;color:#9ba0b8;line-height:2">使用网站右下角的 AI 助手随时联系我们，或通过以下方式：</p>
+<p style="font-size:13px;color:#a78bfa;margin-top:12px">📧 商务合作：contact@ai-tools-nav.example.com</p>
+</div>
+</div>
+</div>
+</main>
+
+<footer>✨ AI工具导航 · 精选全球 <b id="footerTotal">0</b> 个优秀AI工具 · 持续更新中
+<div style="margin-top:12px;font-size:12px;color:#6e7290">
+<a href="#" onclick="showPage('policy');return false" style="color:#8b90a8;text-decoration:none">隐私政策</a>
+<span style="margin:0 8px">|</span>
+<a href="#" onclick="showPage('terms');return false" style="color:#8b90a8;text-decoration:none">使用条款</a>
+<span style="margin:0 8px">|</span>
+<a href="#" onclick="showPage('about');return false" style="color:#8b90a8;text-decoration:none">关于我们</a>
+</div>
+</footer>
+</div>
+
+<div id="mobileNav" style="display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,32,.97);border-top:1px solid rgba(124,77,255,.2);padding:8px 0;z-index:998;backdrop-filter:blur(20px)">
+<div style="display:flex;justify-content:space-around;align-items:center">
+<div class="mob-nav-item active" data-page="home" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;cursor:pointer;color:#a78bfa">
+<span style="font-size:20px">🏠</span><span style="font-size:10px;font-weight:600">首页</span>
+</div>
+<div class="mob-nav-item" data-page="fav" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;cursor:pointer;color:#6e7290">
+<span style="font-size:20px">⭐</span><span style="font-size:10px">收藏</span>
+</div>
+<div class="mob-nav-item" data-page="rank" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;cursor:pointer;color:#6e7290">
+<span style="font-size:20px">🏆</span><span style="font-size:10px">排行</span>
+</div>
+<div class="mob-nav-item" data-page="about" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;cursor:pointer;color:#6e7290">
+<span style="font-size:20px">ℹ️</span><span style="font-size:10px">关于</span>
+</div>
+</div>
+</div>
+
+<div class="ai-panel" id="aiPanel">
+<div class="ai-header"><span>💬 AI工具助手</span><button class="ai-close" id="aiClose">×</button></div>
+<div class="ai-messages" id="aiMessages"></div>
+<div class="ai-quick-row" id="aiQuick"></div>
+<div class="ai-input-row">
+<input type="text" class="ai-input" id="aiInput" placeholder="问问我：推荐免费AI绘画工具...">
+<button class="ai-send" id="aiSend">发送</button>
+</div>
+</div>
+<button class="ai-btn" id="aiBtn">💬</button>
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+(function(){
+// 数据埋点（预留 GA 接口）
+window.aiAnalytics=window.aiAnalytics||{};
+window.aiAnalytics.track=function(event,data){
+  try{
+    if(window.gtag){
+      window.gtag("event",event,{...data});
+    }
+    if(window._hmt){
+      window._hmt.push(["_trackEvent",event,data.category||"",data.label||""]);
+    }
+    if(window.console&&console.debug){
+      console.debug("[Analytics]",event,data);
+    }
+  }catch(e){}
+};
+
+// 全局错误监控
+window.addEventListener("error",function(e){
+  try{
+    window.aiAnalytics.track("js_error",{
+      category:"error",
+      label:e.message,
+      filename:e.filename,
+      lineno:e.lineno
+    });
+  }catch(err){}
+});
+
+// Vue/React 风格错误边界提示
+window.addEventListener("unhandledrejection",function(e){
+  console.error("[Unhandled Promise Rejection]",e.reason);
+});
+
+// 骨架屏移除
+window.addEventListener("load",function(){
+  var ls=document.getElementById("loadingScreen");
+  if(ls){setTimeout(function(){ls.style.opacity="0";ls.style.transition="opacity .5s";setTimeout(function(){ls.style.display="none"},500)},300)}
+});
+
+var tools=[
+{"id":1,"name":"ChatGPT","en":"ChatGPT","icon":"🤖","category":"text","price":"free+paid","rating":4.9,"scenes":["beginner"],"likes":582340,"tags":["大模型","对话AI","写作","翻译","多模态"],"desc":"OpenAI 推出的最具代表性的 AI 聊天机器人，基于 GPT-4o 多模态大模型构建。\n\n支持文本、图像、音频的综合理解与生成，具备强大的逻辑推理、代码编写、长文分析能力。\n\n通过 ChatGPT，用户可以进行专业写作、学术研究、代码调试、数据分析、图像识别等多种任务，是目前最全面的 AI 助手之一。\n\nOpenAI 持续迭代模型能力，从 GPT-3.5 升级到 GPT-4o 再到 o1/o3 推理模型，是 AI 行业的标杆产品。","features":["GPT-4o多模态模型，支持图像/音频理解","自定义指令与自定义GPT（Custom GPTs）","丰富的第三方插件生态","移动端APP体验优秀，支持语音对话","联网搜索与文件分析功能"],"pros":"模型能力全面领先，中文理解出色，生态最完善","cons":"高峰期响应可能变慢，高级功能需付费订阅","price_info":"💎 免费版：¥0\n  - GPT-4o mini 模型无限使用\n  - 基础文件分析、网页浏览\n  - 自定义 GPT 访问\n\n⚡ Plus 个人版：$20/月（约¥145/月）\n  - GPT-4o 优先访问，速度更快\n  - 高级数据分析、文件上传\n  - DALL-E 图像生成、AI 语音对话\n  - 年付优惠：约 $200/年（省 17%）\n\n👥 Team 团队版：$25/用户/月（年付）\n  - 团队协作、共享工作区\n  - 更高消息额度、Admin 控制台\n  - 月付：$30/用户/月\n\n🏢 Enterprise 企业版：联系销售\n  - SSO、SCIM、数据加密\n  - 专属客户成功经理\n  - 定制安全合规方案\n\n🔧 API 开发者：按用量计费，无月费\n  - GPT-4o：$5/1M 输入 tokens\n  - GPT-4o mini：$0.15/1M 输入 tokens\n  - GPT-4o 输出：$15/1M tokens","url":"https://chat.openai.com"},
+{"id":2,"name":"Claude","en":"Claude","icon":"🧠","category":"text","price":"free+paid","rating":4.8,"scenes":["beginner","chinese"],"likes":452300,"tags":["大模型","Anthropic","对话AI","写作","长文本"],"desc":"Anthropic 推出的 AI 助手，以超长上下文窗口（200K tokens）和安全对齐著称。\n\nClaude 3.5 Sonnet 在写作、编程、数学、逻辑推理等任务上表现卓越，被广泛认为是 ChatGPT 最强的竞争对手。\n\n在长文档分析（论文/法律合同/代码库）、创意写作、复杂问题拆解等场景中尤其出色。\n\nAnthropic 强调 Constitutional AI（宪法式 AI）训练方法，使 Claude 在回答安全性和可靠性方面表现优秀。","features":["Claude 3.5 Sonnet/Opus 多模态模型","200K超长上下文窗口","优秀的长文写作、摘要、分析能力","支持图片/PDF/代码文件分析","隐私保护与安全合规优秀"],"pros":"长文本处理能力强，推理精准，安全合规","cons":"中文能力略弱于ChatGPT，图片生成有限","price_info":"💎 免费版：¥0\n  - Claude 3.5 Haiku 模型\n  - 基础对话、文件分析\n\n⚡ Pro 专业版：$20/月（约¥145/月）\n  - Claude 3.5 Sonnet 优先访问\n  - 5倍使用量\n  - 项目管理功能\n  - 年付：$200/年（省 17%）\n\n🏢 Team 团队版：$25/用户/月（年付）\n  - 团队协作、共享项目\n  - 集中计费管理\n  - 月付：$30/用户/月\n\n🔧 API 开发者：按 token 计费\n  - Claude 3.5 Sonnet：$3/1M 输入\n  - Claude 3.5 Haiku：$0.25/1M 输入\n  - Claude 3 Opus：$15/1M 输入\n  - 200K 上下文支持\n\n🎓 教育优惠：学生免费申请 Pro\n💼 创业优惠：Startup 计划 5 折","url":"https://claude.ai"},
+{"id":3,"name":"Gemini","en":"Gemini","icon":"💎","category":"text","price":"free","rating":4.7,"scenes":["beginner"],"likes":389200,"tags":["大模型","Google","多模态","搜索","免费"],"desc":"Google 推出的多模态 AI 助手，深度集成 Google 搜索、Gmail、Docs、YouTube 等全家桶生态。\n\n基于 Gemini 2.0 多模态大模型，支持文本、图像、音频、视频四种模态的综合理解与生成。\n\nGemini 在实时信息检索（联网搜索）、Google Workspace 办公自动化、跨应用数据整合方面具有独特优势。\n\n提供从免费版到 Advanced 订阅版的多档选择，是 Google 在 AI 时代对抗 ChatGPT 的核心产品。","features":["Google生态深度集成（Gmail/Docs/Photos）","Gemini 2.0多模态理解能力","完全免费使用基础功能","实时联网搜索增强","支持代码与数学推理"],"pros":"Google全家桶无缝集成，完全免费，搜索强","cons":"某些地区访问受限，模型版本区分复杂","price_info":"💎 免费版：¥0\n  - Gemini 2.0 Flash 模型\n  - 文本、图像、视频理解\n  - Google 搜索集成\n\n⚡ Google One AI Premium：$19.99/月（约¥145/月）\n  - Gemini 2.0 Pro 高级版\n  - 2TB 云存储\n  - Gmail/Docs/Sheets AI 集成\n  - 年付：$199.99/年（省 17%）\n\n🏢 Workspace 企业版：$14/用户/月起\n  - 含 Workspace 基础功能\n  - 企业级安全合规\n  - 团队管理控制台\n\n🔧 API 开发者（Google AI Studio）：\n  - Gemini 2.0 Flash：免费（有限额）\n  - Gemini 2.0 Pro：$1.25/1M 输入\n  - Gemini 2.0 Flash Thinking：$0.30/1M\n\n🎓 教育优惠：学生免费升级 Premium","url":"https://gemini.google.com"},
+{"id":4,"name":"Kimi","en":"Kimi","icon":"🌙","category":"text","price":"free","rating":4.6,"scenes":["beginner","chinese"],"likes":523400,"tags":["国产","长文本","中文","免费","月之暗面"],"desc":"月之暗面（Moonshot AI）推出的国产 AI 助手，以超长上下文（200 万字）和优秀的中文能力著称。\n\nKimi 特别擅长处理长文档（论文、书籍、报告）、网络资料分析、多文件对比，是学术研究、法律分析、深度阅读的利器。\n\n完全免费使用，国产精品，对中文语境、诗词典故、专业术语的理解尤为出色。\n\n月之暗面团队由清华系创业者组成，是国内大模型创业公司中技术实力最强的之一。","features":["200万字超长上下文支持","优秀的中文理解与创作","完全免费日常使用","支持PDF/Word/网页链接分析","学术论文与书籍批量阅读"],"pros":"国产精品，中文能力出色，完全免费，长文档强","cons":"相比国际顶级模型综合能力仍有差距","price_info":"💎 免费版：¥0\n  - 200K 上下文支持\n  - 20 万字文档分析\n  - 联网搜索\n\n⚡ Kimi+ 会员版：¥99/月（限时优惠）\n  - 优先响应速度\n  - 更多文档额度\n  - 高级功能优先体验\n  - 年付：¥999/年（约 8.4 折）\n\n🏢 企业版：联系销售\n  - 团队协作空间\n  - API 接口调用\n  - 私有化部署\n\n🔧 API 开发者：按 token 计费\n  - 128K / 200K 上下文可选\n  - 输入：$0.012/1K tokens\n  - 输出：$0.012/1K tokens\n\n🎓 教育优惠：学生认证免费","url":"https://kimi.moonshot.cn"},
+{"id":5,"name":"通义千问","en":"Tongyi Qianwen","icon":"🌊","category":"text","price":"free","rating":4.5,"scenes":["chinese","enterprise"],"likes":285600,"tags":["国产","阿里","开源","API","企业服务"],"desc":"阿里云推出的大语言模型系列，开源（Qwen2/Qwen2.5）和商业 API 双线并行发展。\n\nQwen 模型在 Hugging Face 等开源社区下载量长期位居榜首，是全球最受欢迎的开源大模型之一。\n\n中文理解能力顶级，集成阿里云生态（钉钉、淘宝、支付宝等），企业级服务完善。\n\n支持文本、视觉、音频多模态，提供完整的 API、SDK、私有化部署方案，是企业 AI 转型的热门选择。","features":["开源模型Qwen2/Qwen2.5可选","API接入方便，价格友好","阿里云生态深度集成","千问实验室（多种应用模板）","企业私有化部署支持"],"pros":"开源免费，阿里云集成，企业服务完善","cons":"部分高级功能需付费或企业版","price_info":"💎 开源版：¥0（仅硬件成本）\n  - Qwen2.5 全系列模型权重\n  - 可商用、可二次开发\n  - 7B/14B/72B 多规格\n\n⚡ 通义千问 APP/Web：¥0\n  - 个人对话免费使用\n  - 文件分析、长文本\n  - 移动端 APP 体验\n\n🏢 阿里云企业服务：联系销售\n  - 专属 API 接入\n  - 私有化部署\n  - SLA 保障、定制模型\n\n🔧 API 开发者（阿里云百炼平台）：\n  - Qwen-Plus：¥0.004/1K tokens\n  - Qwen-Turbo：¥0.003/1K tokens\n  - Qwen-Max：¥0.04/1K tokens\n  - 免费额度：100 万 tokens\n  - Qwen-VL（视觉）按张计费","url":"https://tongyi.aliyun.com"},
+{"id":6,"name":"文心一言","en":"ERNIE Bot","icon":"📝","category":"text","price":"free+paid","rating":4.4,"scenes":["chinese"],"likes":412000,"tags":["国产","百度","中文","绘画","搜索"],"desc":"百度推出的国产大语言模型，中文理解和文学创作能力突出，深度集成百度搜索生态。\n\n文心一言基于 ERNIE 大模型构建，在中文 NLP 任务（古文理解、成语运用、诗词创作）上具有传统优势。\n\n与百度搜索、文心一格（AI 绘画）、百度地图、Apollo 自动驾驶等产品深度整合，形成完整的 AI 生态。\n\n对企业用户提供 ERNIE Bot SDK 和私有化部署方案，是国内大厂 AI 服务的代表之一。","features":["优秀的中文创作与搜索理解","百度搜索生态深度集成","文心一格AI绘画功能","企业级服务与API","支持多轮对话与文件分析"],"pros":"百度搜索生态，中文创作优秀，绘画集成","cons":"国际通用能力对比一般","price_info":"💎 免费版：¥0\n  - ERNIE 4.0 基础版\n  - 文本生成、对话\n  - 文心一格有限生成\n\n⚡ 会员版（标准会员）：¥29.9/月（连续包月）\n  - 优先响应、更长上下文\n  - 高级图像生成\n  - 高级文档分析\n  - 年付：¥298/年（约 8.3 折）\n\n🏢 企业版：联系销售\n  - 私有化部署\n  - 定制化训练\n  - API 高并发\n\n🔧 API 开发者：\n  - ERNIE 4.0：¥0.012/1K tokens\n  - ERNIE 3.5：¥0.008/1K tokens\n  - 文心一格（图像）：¥0.2/张起\n  - 免费额度：20 万 tokens\n\n🎓 教育优惠：教师学生免费","url":"https://yiyan.baidu.com"},
+{"id":7,"name":"豆包","en":"Doubao","icon":"🫛","category":"text","price":"free","rating":4.3,"scenes":["chinese","beginner"],"likes":356700,"tags":["国产","字节跳动","免费","智能体","应用"],"desc":"字节跳动（抖音母公司）推出的 AI 助手，免费功能丰富，搭载豆包大模型。\n\n智能体市场（GPTs）已上线超千万个自定义 AI 应用，覆盖教育、职场、情感、娱乐等全场景。\n\n与抖音、剪映、飞书、今日头条等字节系产品深度集成，语音交互、拍照识图、AI 视频生成等能力齐全。\n\n免费策略激进，APP 体验流畅，是国内用户量增长最快的 AI 应用之一。","features":["完全免费的日常对话功能","智能体中心（千万级自定义AI应用）","语音对话与拍照识图","iOS/Android APP支持","抖音/剪映生态集成"],"pros":"免费功能多，智能体生态活跃，中文体验好","cons":"模型深度能力对比国际顶级仍有差距","price_info":"💎 免费版：¥0\n  - 豆包大模型无限对话\n  - 智能体市场访问\n  - 语音对话、图像识别\n\n⚡ Pro 会员版：约¥30/月\n  - 更长上下文窗口\n  - 优先响应速度\n  - 高级功能体验\n  - 年付优惠：约 8 折\n\n🏢 火山引擎企业版：联系销售\n  - 豆包大模型 API\n  - 私有化部署\n  - 行业解决方案（教育/金融/医疗）\n\n🔧 API 开发者（火山引擎）：\n  - 豆包通用模型 Pro：¥0.0008/千 tokens\n  - 豆包通用模型 Lite：¥0.0003/千 tokens\n  - 豆包视觉/语音/角色模型\n  - 免费额度充足（按月赠送）","url":"https://www.doubao.com"},
+{"id":8,"name":"DeepSeek","en":"DeepSeek","icon":"🔮","category":"text","price":"free","rating":4.7,"scenes":["developer","opensource","chinese"],"likes":487200,"tags":["开源","API","编程","国产","推理"],"desc":"幻方量化旗下深度求索公司推出的国产开源大模型，DeepSeek-V2/V3/R1 系列在 AI 圈引发轰动。\n\nDeepSeek-R1 推理模型在数学、编程、逻辑任务上达到 OpenAI o1 级别，但 API 价格仅为后者的几十分之一。\n\n完全开源免费可商用，模型权重、技术论文、训练细节全公开，是全球开源 AI 的领导者之一。\n\n支持联网搜索、文件上传、工具调用，提供极具性价比的 API 服务，被誉为\"AI 界的拼多多\"。","features":["开源模型DeepSeek-V2/R1","API价格超低（行业领先）","编程与数学推理能力出色","支持长文本与工具调用","R1深度推理模型"],"pros":"开源免费，API性价比极高，推理能力强","cons":"品牌较新，通用对话生态建设中","price_info":"💎 开源版：¥0\n  - DeepSeek-V2/V3/R1 全开源\n  - MIT 协议、可商用\n  - 模型权重免费下载\n\n⚡ 网页版/APP：¥0\n  - 完全免费对话\n  - 联网搜索、文件上传\n  - R1 推理模型免费用\n\n🏢 企业版：联系销售\n  - 私有化部署\n  - 定制化训练\n  - 7×24 技术支持\n\n🔧 API 开发者（行业最低价）：\n  - DeepSeek-V3：$0.14/1M 输入 tokens\n  - DeepSeek-R1：$0.55/1M 输入\n  - 缓存命中：$0.014/1M（便宜 95%）\n  - 相比 OpenAI 便宜 95%+ \n  - 新用户送 500 万 tokens\n\n🎓 学术优惠：研究者免费申请","url":"https://www.deepseek.com"},
+{"id":9,"name":"Perplexity","en":"Perplexity","icon":"🔍","category":"text","price":"free+paid","rating":4.6,"scenes":["beginner"],"likes":321000,"tags":["搜索","实时","问答","引用","研究"],"desc":"AI 驱动的答案引擎（Answer Engine），将大语言模型与实时网络搜索相结合。\n\n用户提问后，Perplexity 会主动搜索互联网，整理多个来源信息，并附带引用链接给出答案。\n\n特别适合研究、查证、学术探索、市场调研等需要权威信息的场景，被誉为\"AI 时代的搜索引擎\"。\n\n提供 Pro 订阅（接入 GPT-4o/Claude）、企业版（团队协作）、API 服务，估值已达数十亿美元。","features":["实时网络搜索与来源标注","Copilot辅助深度研究","多平台APP与浏览器扩展","支持文件上传与分析","学术论文检索能力"],"pros":"搜索结果实时，来源可靠，研究效率高","cons":"复杂推理能力有限，中文支持一般","price_info":"💎 免费版：¥0\n  - 每日 3 次 Pro 搜索\n  - 基础 AI 问答\n  - 来源引用\n\n⚡ Pro 专业版：$20/月（约¥145/月）\n  - 无限 Pro 搜索\n  - 切换 GPT-4o/Claude/Gemini\n  - 文件上传分析\n  - 高级图像理解\n  - 年付：$200/年（省 17%）\n\n🏢 Enterprise 企业版：$40/用户/月\n  - 团队协作空间\n  - SSO、SCIM 集成\n  - 数据安全合规\n  - 知识库管理\n\n🔧 Sonar API 开发者：\n  - Sonar：$5/1K 搜索请求\n  - Sonar Pro：$15/1K 请求\n  - 在线 LLM 集成\n  - 免费试用额度","url":"https://www.perplexity.ai"},
+{"id":10,"name":"Midjourney","en":"Midjourney","icon":"🎨","category":"image","price":"paid","rating":4.9,"scenes":["creator"],"likes":672000,"tags":["AI绘画","图像生成","设计","艺术","顶级"],"desc":"全球最受欢迎的 AI 图像生成工具，由独立研究实验室 Midjourney, Inc. 开发。\n\nV6/V7 版本的图像质量行业领先，在艺术表现力、风格多样性、细节控制上无可匹敌。\n\n最初基于 Discord 平台运行（现已推出独立 Web 端），社区氛围活跃，是设计师、艺术家、内容创作者的必备工具。\n\n被广泛用于商业设计、概念艺术、插画创作、广告制作等场景，付费订阅模式成熟，是 AIGC 商业化最成功的案例之一。","features":["V6/V7版本超强图像质量","多种艺术风格可选","社区分享与灵感参考","Niji动漫模型专精","支持图片编辑与重绘"],"pros":"图像质量顶级，艺术感强，风格多样性好","cons":"需要付费订阅，基于Discord操作门槛较高","price_info":"💎 Basic 基础版：$10/月\n  - 约 200 张图像生成\n  - 慢速生成队列\n  - 年付：$96/年（省 20%）\n\n⚡ Standard 标准版：$30/月（推荐）\n  - 15 小时快速生成\n  - 无限 Relax 模式\n  - 商用授权\n  - 年付：$288/年（省 20%）\n\n🏢 Pro 专业版：$60/月\n  - 30 小时快速生成\n  - Stealth 隐私模式\n  - 年付：$576/年（省 20%）\n\n🚀 Mega 极速版：$120/月\n  - 60 小时快速生成\n  - 最高优先级\n  - 年付：$1152/年（省 20%）\n\n🔧 API 开发者：联系销售\n  - 企业版 API 接入\n  - 大批量商业使用\n\n🎓 教育优惠：学生 8 折","url":"https://www.midjourney.com"},
+{"id":11,"name":"Stable Diffusion","en":"Stable Diffusion","icon":"⚡","category":"image","price":"free","rating":4.7,"scenes":["opensource","creator","developer"],"likes":589000,"tags":["开源","本地部署","AI绘画","免费","模型"],"desc":"最流行的开源 AI 图像生成模型生态系统，由 Stability AI 领导开发，支持完全本地部署和商业化使用。\n\n从最初的 SD 1.x 发展到 SDXL 1.0/SD 3 系列，图像质量持续提升，社区微调模型和 LoRA 资源极其丰富。\n\n支持 ComfyUI 节点化工作流、ControlNet 精准控制、Inpaint/Outpaint 等丰富功能，是设计师、开发者、研究人员的首选。\n\n开源免费可商用，完全可控的部署方式使其在隐私敏感场景和企业定制方案中具有独特优势。","features":["完全开源免费（SDXL/SD 3等）","本地部署可选（ComfyUI/A1111）","丰富的社区模型与LoRA资源","ComfyUI节点化工作流","ControlNet精准控制"],"pros":"开源免费，可定制性强，隐私可控","cons":"本地部署有硬件要求，学习曲线较陡","price_info":"💎 开源版（本地部署）：¥0\n  - 完全免费可商用\n  - 需 8GB+ 显存 GPU\n  - 支持 SDXL/SD 3/Flux 等\n\n⚡ 云端 API（Stability AI）\n  - 图像生成：$0.0015/张起\n  - 视频生成：$0.30/秒起\n  - 充值额度方式付费\n\n🏢 企业版：联系销售\n  - 私有化部署\n  - SLA 保障\n  - 定制模型训练\n\n🔧 社区生态（免费）\n  - ComfyUI/A1111 等开源前端\n  - HuggingFace/Civitai 海量模型\n  - 完全免费使用","url":"https://stability.ai"},
+{"id":12,"name":"DALL-E","en":"DALL-E","icon":"🖼️","category":"image","price":"free+paid","rating":4.6,"scenes":["beginner"],"likes":423000,"tags":["OpenAI","图像生成","绘画","设计","集成"],"desc":"OpenAI 推出的图像生成系列工具，DALL-E 3 为最新版本，深度集成在 ChatGPT Plus 和 API 服务中。\n\n以对话方式描述需求，ChatGPT 自动理解并生成图像，对复杂提示词的理解能力强，文字渲染效果业界领先。\n\n被广泛用于内容创作、设计灵感、博客配图、商业素材生成等场景，集成式体验是最大优势。\n\n属于 OpenAI 生态核心产品之一，通过 API 可低成本批量生成，适合开发者和创作者使用。","features":["GPT-4o驱动的图像理解与生成","深度集成在ChatGPT对话中","支持编辑、修改、重绘","API支持商用接入","图片扩展与风格化"],"pros":"OpenAI生态，对话式生成体验流畅","cons":"Credits消耗快，精细控制不如MJ/SD","price_info":"💎 ChatGPT Plus 订阅包含（推荐）\n  - $20/月（约¥145/月）\n  - DALL-E 3 图像生成额度\n  - 与对话无缝集成\n\n⚡ API 按量付费（开发者）\n  - DALL-E 3 1024×1024：$0.040/张\n  - DALL-E 3 HD 1024×1024：$0.080/张\n  - 无月费，按使用量计费\n\n🎓 教育/研究：通过 Researcher Access Program 免费申请\n  - 学术研究场景可用\n  - 需审核资质","url":"https://openai.com/dall-e-3"},
+{"id":13,"name":"Ideogram","en":"Ideogram","icon":"✨","category":"image","price":"free+paid","rating":4.6,"scenes":["creator","chinese"],"likes":284000,"tags":["AI绘画","文字生成","Logo","海报","免费"],"desc":"专注于文字渲染和 Logo 设计的 AI 图像生成工具，能够在图像中生成精确可读的中英文文字，这是同类工具中最强的差异化能力。\n\n最新 Ideogram 2.0 版本在图像质量、文字渲染精准度、风格多样性方面都有显著提升。\n\n特别适合 Logo 设计、海报制作、社交媒体配图、个性化图像生成等场景，对设计师和营销人员价值极高。\n\n免费额度大，是设计师日常工作流中不可或缺的工具之一，社区广场提供大量灵感参考。","features":["文字渲染精准（含中英文）","Logo设计与海报生成能力强","多种预设艺术风格","社区广场与灵感参考","支持AI Remix编辑"],"pros":"文字生成准确，Logo设计强，免费额度大","cons":"相比MJ创意与艺术感稍弱","price_info":"💎 免费版：¥0\n  - 每日 25 张生成\n  - 基础分辨率\n  - 含 Ideogram 水印\n\n⚡ Plus 会员：$15/月（约¥108/月）\n  - 每日无限生成（Fair Use）\n  - 2倍加速队列\n  - 高清分辨率 + 无水印\n  - 年付：$144/年（省 20%）\n\n🏢 商业版：联系销售\n  - 团队协作\n  - 商用授权扩展","url":"https://ideogram.ai"},
+{"id":14,"name":"Leonardo.AI","en":"Leonardo.ai","icon":"🎭","category":"image","price":"free+paid","rating":4.5,"scenes":["creator","developer"],"likes":316000,"tags":["AI绘画","游戏资产","动漫","训练","模型"],"desc":"专注于游戏美术和创意内容生产的 AI 生成平台，在游戏资产、概念艺术、角色设计等领域具有独特优势。\n\n提供丰富的预设模型（如 Leonardo Diffusion、RPG 系列等），支持用户训练自定义风格模型。\n\n除图像生成外，还提供 AI 视频生成（Motion）、3D 纹理生成等扩展功能，适合专业创作团队使用。\n\n社区氛围活跃，大量公开的预设和生成参数参考，上手难度低于纯开源方案。","features":["游戏资产生成专精","动漫与插画风格丰富","自定义模型训练","社区分享与预设","支持视频与3D资产"],"pros":"游戏美术资产专用，风格化能力强","cons":"专业功能需付费，通用绘画对比MJ一般","price_info":"💎 免费版：¥0\n  - 每日 15 tokens\n  - 基础图像生成\n  - 社区模型共享\n\n⚡ Starter 入门版：$12/月（约¥87/月）\n  - 每日 150 tokens\n  - 无时间限制队列\n  - 自定义模型训练\n\n⚡ Standard 标准版：$30/月（约¥217/月）\n  - 每日 750 tokens\n  - 优先队列\n  - Motion AI 视频\n  - 年付：$288/年（省 20%）\n\n🏢 Pro 专业版：$60/月（约¥434/月）\n  - 每日 1500 tokens\n  - 最高优先级\n  - 商用授权","url":"https://leonardo.ai"},
+{"id":15,"name":"Flux","en":"Flux","icon":"🌟","category":"image","price":"free+paid","rating":4.7,"scenes":["opensource","creator"],"likes":342000,"tags":["开源","AI绘画","Black Forest","最新模型","高质量"],"desc":"Black Forest Labs 推出的新一代图像生成大模型，被广泛认为是目前质量最高的开源图像模型之一，在细节、构图、光照方面表现卓越。\n\n提供三个版本：Flux Schnell（快速版，开源免费）、Flux Dev（开发版）、Flux Pro（专业版，API 付费），满足不同需求。\n\n对提示词理解精准，无需复杂的 Prompt Engineering，用自然语言描述就能得到高质量结果。\n\n开源权重可本地部署，也支持通过 Replicate、HuggingFace、ComfyUI 等多种方式接入使用。","features":["Flux Schnell免费快速生成","Pro版本图像质量超强","精准的提示词理解","开源权重可商用","速度快质量高"],"pros":"开源免费，效果出色，速度快，提示词友好","cons":"Pro版本需付费，本地部署需大显存","price_info":"💎 Flux Schnell（开源版）：¥0\n  - 完全开源可商用\n  - 本地部署（需 16GB+ 显存 GPU）\n  - 最快生成速度\n\n⚡ 云端 API（多平台支持）\n  - Replicate/Breakpoint：$0.003-$0.05/张\n  - Black Forest Labs 官方：按用量计费\n  - HuggingFace Inference：免费额度\n\n🏢 企业部署：联系销售\n  - 私有化部署\n  - 企业级 SLA\n  - 模型微调服务\n\n🔧 开源工具链\n  - ComfyUI 节点化工作流\n  - 免费的前端 UI 丰富","url":"https://blackforestlabs.ai"},
+{"id":16,"name":"Sora","en":"Sora","icon":"🎬","category":"video","price":"paid","rating":4.8,"scenes":["creator"],"likes":582000,"tags":["OpenAI","视频生成","AI","最新","电影级"],"desc":"OpenAI 推出的视频生成大模型，Sora 代表了当前世界顶级的文生视频技术水平，能够生成包含复杂物理交互、多角色、长镜头的高质量视频。\n\n最高可生成 60 秒 1080P 视频，对物理世界的模拟、角色动作一致性、场景连贯性方面领先同类工具。\n\n2025 年 3 月面向 ChatGPT Plus 和 Pro 用户开放，目前仍处于持续迭代升级中。\n\n对短视频创作、电影概念预告、广告创意、教育内容等场景极具价值，开启了 AI 视频生成的新时代。","features":["最长60秒高质量视频","物理世界模拟逼真","多视角与镜头运动","文生视频与图生视频","集成于ChatGPT对话中"],"pros":"OpenAI技术背书，视频质量行业领先","cons":"目前仅对高级用户开放，需付费订阅","price_info":"💎 ChatGPT Plus / Pro 订阅包含\n  - ChatGPT Plus：$20/月（有限额度）\n  - ChatGPT Pro：$200/月（优先大量访问）\n  - 集成在 ChatGPT 对话中\n  - 文本/图像提示转视频\n\n🏢 企业版：联系销售\n  - 更高视频生成配额\n  - 团队协作功能\n  - 商用授权选项\n\n🔧 API：已开放\n  - 按秒数计费（约 $0.50/秒起）\n  - 开发者可直接接入\n\n⚠️ 目前为开放测试阶段，功能持续扩展","url":"https://openai.com/sora"},
+{"id":17,"name":"Runway","en":"Runway","icon":"🎥","category":"video","price":"free+paid","rating":4.7,"scenes":["creator","enterprise"],"likes":389000,"tags":["AI视频","编辑","特效","创作","Gen-2"],"desc":"全球领先的 AI 视频创作平台，提供从生成到编辑的完整视频工作流解决方案。\n\n核心产品包括 Gen-2/Gen-3（文本/图像生成视频）、Motion Brush（视频局部运动控制）、AI Magic Tools（20+ 种视频特效工具）。\n\n被广泛用于电影制作、广告创意、社交媒体内容、独立短片创作等场景，是专业视频创作者的必备工具之一。\n\n商用授权完善，支持团队协作和企业私有化部署，在好莱坞和专业视频圈广泛采用。","features":["Gen-2/Gen-3视频生成","视频编辑与特效处理","运动笔刷与绿幕抠图","图片转视频与风格化","API与商用授权"],"pros":"专业视频工具功能齐全，商用授权完善","cons":"免费额度有限，价格相对较高","price_info":"💎 免费版：¥0\n  - 10 Credits 试用\n  - 基础视频生成\n  - 含 Runway 水印\n\n⚡ Basic 基础版：$15/月（约¥108/月）\n  - 125 Credits/月\n  - 1080p 视频导出\n  - Gen-2 等基础工具\n\n⚡ Standard 标准版：$35/月（约¥253/月）（推荐）\n  - 625 Credits/月\n  - Gen-3 Alpha 视频生成\n  - AI Magic Tools 全功能\n  - 无水印\n  - 年付：$336/年（省 20%）\n\n🚀 Max 专业版：$95/月（约¥688/月）\n  - 2250 Credits/月\n  - 团队协作\n  - 4K 导出\n\n🔧 企业版：联系销售\n  - 团队管理、SSO\n  - 自定义配额\n  - API 接入","url":"https://runwayml.com"},
+{"id":18,"name":"Pika","en":"Pika","icon":"🎞️","category":"video","price":"free+paid","rating":4.5,"scenes":["creator","beginner"],"likes":256000,"tags":["AI视频","简单","快速","新手友好","Pika Labs"],"desc":"Pika Labs 推出的 AI 视频生成工具，以简洁易用和高口碑著称，最初在 Discord 平台运行，现已推出独立 Web 端和移动端 APP。\n\nPika 2.0 版本支持图像生成视频、视频扩展、风格化转换等多种模式，适合快速生成创意短视频。\n\n界面简洁直观，免费额度大，非常适合新手和非专业用户做快速试错和创意探索。\n\n生成的视频效果富有创意，社交媒体上大量 viral 内容都来自 Pika，用户增长迅速。","features":["界面简洁操作简单","支持图片转视频","多种预设风格模板","快速生成适合试错","Discord社区活跃"],"pros":"上手简单，生成快，免费可用","cons":"视频时长有限，精细控制较少","price_info":"💎 免费版（Web）：¥0\n  - 每日有限次视频生成\n  - 基础分辨率\n  - Pika 水印\n\n⚡ Pika 会员：约 ¥68/月\n  - 每日更多生成额度\n  - 优先处理队列\n  - 更高分辨率\n  - 移除水印\n\n📱 Pika APP（iOS/Android）\n  - 免费下载使用\n  - APP 内积分付费\n\n🎓 学生优惠：学生认证享折扣","url":"https://pika.art"},
+{"id":19,"name":"可灵","en":"Kling","icon":"🎬","category":"video","price":"free+paid","rating":4.4,"scenes":["chinese","creator"],"likes":189000,"tags":["国产","视频生成","快手","AI","高质量"],"desc":"快手旗下大模型团队推出的国产 AI 视频生成工具，是中国文生视频领域的代表产品之一。\n\n支持文生视频、图生视频、视频扩展等多种模式，中文提示词理解精准，对国风、东方美学等风格有独特优势。\n\n与快手短视频生态深度集成，生成的视频可以直接在快手平台发布，创作者工作流顺畅。\n\n产品持续快速迭代，从最初的几秒短视频逐步扩展到更长时长和更高质量，国产精品代表。","features":["国产视频AI持续更新","高质量视频生成","视频风格多样化","中文提示词精准理解","社区与模板支持"],"pros":"国产精品，中文提示词友好","cons":"生态尚在完善，时长有限","price_info":"💎 免费体验：¥0\n  - 每日有限积分\n  - 基础分辨率\n  - 含可灵水印\n\n⚡ 积分充值：¥29.9起\n  - 按使用量付费\n  - 按需充值灵活\n  - 无水印\n\n🏢 会员订阅：¥58/月起\n  - 每月固定积分\n  - 更多视频时长\n  - 更高分辨率\n\n🎓 新用户：注册赠送体验积分","url":"https://klingai.com"},
+{"id":20,"name":"Cursor","en":"Cursor","icon":"💡","category":"coding","price":"free+paid","rating":4.9,"scenes":["developer","beginner"],"likes":478000,"tags":["AI编程","IDE","代码补全","最新","编辑器"],"desc":"由 Anysphere 开发的 AI 原生代码编辑器，基于 VS Code 构建但深度集成 AI 能力，被誉为目前最好用的 AI 编程 IDE。\n\n核心能力包括：AI Tab 自动补全、聊天式编程、跨文件代码库理解、@-mention 引用文件/符号、Agentic 代码重构等。\n\n对开发者的生产力提升非常显著，尤其在学习新代码库、理解他人代码、重构老代码等场景价值巨大。\n\n支持免费额度，Pro 订阅无限使用，是从个人开发者到大型科技公司都在广泛采用的工具。","features":["AI代码补全与推理","多文件编辑与代码库理解","聊天式编程助手","支持所有主流编程语言","Tab与Command快速操作"],"pros":"AI编程体验顶级，免费额度大，操作流畅","cons":"订阅价格偏贵，部分高级功能需付费","price_info":"💎 免费版：¥0\n  - 每月 500 次慢速请求（Small Model）\n  - 50 次快速请求（Large Model）\n  - 基础功能完整\n\n⚡ Pro 个人版：$20/月（约¥145/月）\n  - 无限快速请求\n  - 最高优先级\n  - 所有 AI 功能解锁\n  - 年付：$200/年（省 17%）\n\n🏢 Business 团队版：$40/用户/月\n  - 团队协作与共享\n  - 管理控制台\n  - SSO 支持\n\n🔧 Enterprise：定制报价\n  - 私有化部署\n  - 企业安全合规\n  - 专属客户成功","url":"https://cursor.sh"},
+{"id":21,"name":"GitHub Copilot","en":"Copilot","icon":"🤖","category":"coding","price":"paid","rating":4.7,"scenes":["developer","enterprise"],"likes":523000,"tags":["AI编程","GitHub","代码补全","Microsoft","IDE"],"desc":"微软和 GitHub 联合推出的 AI 编程助手，是全球首款大规模商业化应用的 AI 编程工具。\n\n基于 OpenAI GPT-4 和自定义模型构建，实时代码补全精准可靠，支持 Python、JavaScript、Java、Go 等几乎所有主流编程语言。\n\n深度集成 VS Code、JetBrains 全家桶、Neovim 等主流 IDE，开发者无需改变习惯即可享受 AI 辅助。\n\n企业级功能完善（代码安全扫描、私有代码库索引、组织管理），是全球程序员日常工作的标配。","features":["实时代码补全建议","多语言多框架支持","IDE深度集成（VS Code/IntelliJ等）","企业级安全与管理","Copilot Chat对话编程"],"pros":"GitHub生态集成广泛，代码补全精准可靠","cons":"需要付费订阅，代码库理解弱于Cursor","price_info":"💎 免费版（学生/开源贡献者）：¥0\n  - 实时代码补全\n  - Copilot 聊天\n  - 需学生认证或开源项目贡献\n\n⚡ Individual 个人版：$10/月（约¥72/月）\n  - 实时代码补全\n  - Copilot Chat 对话编程\n  - 代码引用检测\n  - 年付：$100/年（省 17%）\n\n🏢 Business 企业版：$19/用户/月（约¥138/用户/月）\n  - 组织级管理与报告\n  - 私有代码库索引（可选）\n  - GPT-4 优先访问\n  - 年付：$190/用户/年（省 21%）\n\n🏢 Enterprise：联系销售\n  - 企业 SSO\n  - 数据隐私保护\n  - 自定义策略\n\n🔧 CLI 扩展：免费（在 VS Code 等已有订阅即可使用）","url":"https://github.com/features/copilot"},
+{"id":22,"name":"Windsurf","en":"Windsurf","icon":"🌊","category":"coding","price":"free+paid","rating":4.5,"scenes":["developer"],"likes":286000,"tags":["AI编程","IDE","Flow","免费","Codeium"],"desc":"Codeium 团队推出的新一代 AI 编程 IDE，原名 Codeium IDE，提供与 Cursor 类似的 AI 原生编程体验。\n\n核心创新是 Flow 模式：让 AI 以类似代理的方式，自动执行多步代码变更（如重构、迁移、实现功能），而不是简单的聊天。\n\n提供 AI 命令面板、代码库上下文理解、多语言支持，界面简洁现代，个人使用完全免费。\n\n团队背景为 Codeium，已有多年 AI 编程工具开发经验，产品持续迭代，是 Cursor 的主要竞争对手。","features":["Flow工作流模式创新","AI命令面板快速操作","免费使用额度大","多语言多框架支持","浏览器与桌面双端"],"pros":"Flow模式创新实用，免费额度大","cons":"相对新，生态与模型对比顶级仍有差距","price_info":"💎 免费版：¥0\n  - 大额度免费使用\n  - Flow 工作流模式\n  - 所有核心功能\n\n⚡ Premium 高级版：$15/月（约¥108/月）\n  - 最高优先级队列\n  - 更高级模型能力\n  - 更多智能代理\n  - 年付：$144/年（省 20%）\n\n🏢 企业版：联系销售\n  - 私有化部署选项\n  - 企业级安全\n  - 团队协作功能\n\n🎓 学生优惠：免费升级 Premium（需教育邮箱）","url":"https://codeium.com/windsurf"},
+{"id":23,"name":"Amazon Q","en":"Amazon Q","icon":"🛠️","category":"coding","price":"free","rating":4.3,"scenes":["developer","enterprise"],"likes":189000,"tags":["AWS","AI编程","免费","Amazon","企业"],"desc":"亚马逊 AWS 推出的企业级 AI 编程助手，前身为 Amazon CodeWhisperer，是云厂商中首款完整的 AI 编程工具。\n\n支持 15+ 种编程语言，实时代码补全、安全漏洞扫描、IDE 集成，特别适合 AWS 生态用户。\n\n个人开发者完全免费使用基础功能，企业版提供合规性检查、私有代码库训练、组织级管理。\n\n深度集成 AWS Lambda、CodePipeline、Cloud9 等产品，对 AWS 用户有天然的生态协同优势。","features":["个人用户完全免费","AWS生态深度集成","安全漏洞扫描","多语言支持","企业私有化部署选项"],"pros":"AWS生态完善，个人完全免费","cons":"通用编程能力对比Copilot稍弱","price_info":"💎 个人版：¥0（完全免费）\n  - 实时代码补全（15+ 语言）\n  - 安全漏洞扫描\n  - 代码引用检测\n  - 个人级，无需订阅\n\n⚡ Pro 专业版：$19/用户/月\n  - 组织级代码库索引\n  - 企业级安全与合规\n  - 更高优先级队列\n  - 组织级参考追踪\n\n🏢 企业版：联系销售\n  - 私有化部署选项\n  - 与 AWS 组织集成\n  - 企业级 SLA\n  - 定制训练数据\n\n🔧 开发者工具：\n  - VS Code、JetBrains、Neovim 等插件\n  - AWS Lambda 控制台集成\n  - Amazon CodeCatalyst 集成","url":"https://aws.amazon.com/q/developer"},
+{"id":24,"name":"Cody","en":"Cody","icon":"🐕","category":"coding","price":"free","rating":4.2,"scenes":["developer","opensource"],"likes":142000,"tags":["开源","AI编程","代码库理解","Sourcegraph","免费"],"desc":"Sourcegraph 推出的 AI 编程助手，以代码库深度理解能力为核心优势，是面向专业开发者的 AI 编程工具。\n\n核心能力包括：智能代码补全、代码库索引与问答、跨文件上下文、源码图集成、对代码库的理解深度超过一般工具。\n\n提供开源免费版本，以及企业私有化部署选项，对关注数据隐私和代码安全的团队是最佳选择。\n\nSourcegraph 有多年代码搜索和索引技术积累，Cody 集成了这些优势，特别适合大型代码库项目。","features":["代码库深度理解与索引","开源免费可商用","私有部署选项","代码搜索集成","多IDE插件支持"],"pros":"代码库理解强，开源免费，隐私可控","cons":"界面相对简单，模型能力一般","price_info":"💎 开源版/免费版：¥0\n  - 基础代码补全\n  - 免费的社区模型\n  - 开源可自托管\n\n⚡ Pro 专业版：$9/用户/月（约¥65/月）\n  - 最高级模型能力\n  - 更多代码库上下文\n  - 优先队列\n  - 年付：$90/年（省 17%）\n\n🏢 企业版：联系销售\n  - 企业级 SSO / SAML\n  - 私有化部署（本地或 VPC）\n  - 自定义模型配置\n  - 企业级支持\n\n🔧 插件支持：\n  - VS Code、JetBrains、Neovim、Emacs\n  - 免费使用开源前端社区开发","url":"https://sourcegraph.com/cody"},
+{"id":25,"name":"Devin","en":"Devin","icon":"🧑‍💻","category":"agent","price":"paid","rating":4.5,"scenes":["developer","enterprise"],"likes":356000,"tags":["AI代理","编程","自动化","Cognition","自主"],"desc":"Cognition Labs 推出的 AI 软件工程师，是世界上首个真正意义上的自主编程代理，能够端到端完成从需求到代码的完整任务。\n\n自主规划任务、编写代码、运行测试、修复 Bug、提交 PR，整个流程不需要人工干预，是 AI 编程的新范式。\n\n在 SWE-bench 基准测试中取得了显著优势，被广泛认为是下一代程序员工具的代表。\n\n当前采用限量的企业访问模式，定价较高，适合大型科技公司和研究机构使用。","features":["自主规划与编码能力","端到端项目执行","Bug修复与测试","代码部署与调试","与人类开发者协作"],"pros":"自动化程度高，可独立完成小型任务","cons":"价格昂贵，目前限量访问","price_info":"💎 Cognition Studio（开放版）：$65/月\n  - 基础代码自动完成\n  - 标准任务自动化\n  - 个人/小团队适用\n\n⚡ Pro 专业版：$395/月\n  - 高级任务自动化\n  - 更多 Agent 能力\n  - 更高优先级\n\n🏢 企业版：联系销售\n  - 定制部署方案\n  - 私有化部署选项\n  - 企业级 API 接入\n  - 专属客户支持\n\n⚠️ 注意：\n  - 目前仍在早期阶段\n  - 需申请等待列表\n  - 主要面向企业用户","url":"https://cognition.ai"},
+{"id":26,"name":"AutoGPT","en":"AutoGPT","icon":"🤖","category":"agent","price":"free","rating":4.1,"scenes":["developer","opensource"],"likes":412000,"tags":["开源","AI代理","自动化","自主","Python"],"desc":"开源 AI 代理项目的先驱，首次展示了大型语言模型可以自主设定目标并执行多步任务的能力，引爆了自主 Agent 浪潮。\n\n通过多步思考和工具调用，能够自主完成任务规划、搜索信息、生成代码、执行程序等复杂操作。\n\n完全开源免费可商用，有庞大的社区生态和丰富的插件系统，是学习和实验 AI Agent 的最佳起点。\n\n需要自备 API Key（OpenAI、Anthropic 等），对初学者有一定使用门槛，适合开发者和技术爱好者。","features":["完全开源可定制","多API模型集成支持","任务自动化执行","社区驱动持续更新","插件生态丰富"],"pros":"开源免费，高度可定制","cons":"使用复杂，效果不稳定，需API Key","price_info":"💎 开源软件（OSS）：¥0\n  - 完全免费、可商用\n  - GitHub 开源仓库\n  - 活跃的社区支持\n\n⚠️ 但需自备 API Key：\n  - OpenAI API：按用量计费（GPT-4o 等）\n  - Anthropic API：按用量计费（Claude 等）\n  - Google Gemini：免费额度/API\n  - 本地模型（Llama 等）：免费需硬件\n\n🔧 典型月花费：\n  - 轻度使用：$10-$50/月\n  - 重度使用：$50-$500/月\n  - 取决于任务复杂度\n\n🎓 学习资源：完全免费，有丰富的文档和教程","url":"https://news.agpt.co"},
+{"id":27,"name":"AgentGPT","en":"AgentGPT","icon":"🌐","category":"agent","price":"free+paid","rating":4.2,"scenes":["beginner","enterprise"],"likes":284000,"tags":["AI代理","Web","浏览器","新手","Reworkd"],"desc":"Reworkd AI 推出的浏览器内 AI 代理平台，提供简洁直观的 Web 界面，让普通用户也能创建和运行 AI 代理。\n\n通过简单的界面即可设定目标，系统会自动拆解任务、执行步骤、展示进度，门槛远低于命令行工具。\n\n集成了多种主流 AI 模型（GPT、Claude、Llama 等），支持多 Agent 协作，内置大量实用模板。\n\n适合用于研究、内容创作、任务自动化、数据整理等场景，是 AgentGPT 概念最友好的入门工具。","features":["Web界面友好易用","浏览器内运行无需安装","任务拆解与自动执行","多代理协作支持","模板与预设丰富"],"pros":"上手简单，界面直观，无需本地部署","cons":"深度功能有限，需API Key","price_info":"💎 免费版：¥0\n  - 有限额度使用\n  - 基础模板\n  - 需自备 API Key\n\n⚡ Pro 会员：$12/月（约¥87/月）\n  - 高级额度\n  - 更多 Agent 并发\n  - 高级功能模板\n  - 年付：$120/年（省 17%）\n\n🔧 API Key 费用：\n  - OpenAI API：用户自备（$0.0015/1K tokens 起）\n  - Anthropic API：用户自备\n  - 仅按实际使用量计费，无订阅\n\n🏢 团队版：联系销售\n  - 团队工作区\n  - 高级分享功能\n  - 企业级安全","url":"https://agentgpt.reworkd.ai"},
+{"id":28,"name":"CrewAI","en":"CrewAI","icon":"👥","category":"agent","price":"free","rating":4.4,"scenes":["developer","opensource"],"likes":168000,"tags":["开源","AI代理","多代理","Python","框架"],"desc":"流行的开源多代理协作 Python 框架，专为构建复杂的多角色 AI 团队协作场景而设计。\n\n核心思想是将不同的 AI 角色分配不同职责（如研究员、分析师、写手、审稿人），让它们像真实的团队一样协作完成复杂任务。\n\n支持角色化任务分配、进程管理、工具调用（Web Search、代码执行、文件操作）、灵活的工作流配置。\n\n完全开源免费（MIT 许可证），Python 生态友好，已成为 AI Agent 开发的主流框架之一，社区和案例丰富。","features":["多代理协作架构","角色化任务分配","开源Python框架","工具调用与插件系统","社区示例丰富"],"pros":"开源免费，多代理协作，灵活性高","cons":"需要编程基础，需API Key","price_info":"💎 开源框架（MIT）：¥0\n  - 完全免费可商用\n  - GitHub 开源仓库\n  - 活跃社区支持\n  - 丰富的示例代码\n\n⚠️ 需自备 API Key：\n  - OpenAI：按用量计费\n  - Anthropic：按用量计费\n  - 本地模型（Llama、Mistral）：免费需GPU\n\n⚡ CrewAI+ 官方托管服务：\n  - 官方托管部署\n  - 企业级支持\n  - 联系销售报价\n\n🔧 集成费用（可选）：\n  - 各种 SaaS 工具集成（Google、Slack 等）\n  - 向量数据库（Pinecone 等）\n  - 按各自平台定价","url":"https://www.crewai.com"},
+{"id":29,"name":"Notion AI","en":"Notion AI","icon":"📝","category":"office","price":"free+paid","rating":4.6,"scenes":["enterprise","beginner"],"likes":328000,"tags":["办公","笔记","写作","Notion","总结"],"desc":"Notion 笔记和文档协作平台的 AI 助手，是首个深度集成在文档工具中的 AI 写作能力，覆盖日常办公全场景。\n\n核心功能包括：智能摘要、内容重写、头脑风暴、翻译、润色、问答、信息提取，在文档中即可调用 AI 能力。\n\n与 Notion 的数据库、模板、Wiki 等功能深度整合，能够把 AI 直接融入知识管理和工作流中。\n\n对个人和团队的写作效率提升非常显著，是所有使用 Notion 作为工作平台的团队的标配升级。","features":["笔记与文档智能写作","自动摘要与内容生成","多语言翻译与改写","模板与数据库集成","AI搜索与问答"],"pros":"办公场景深度集成，日常写作效率高","cons":"需要Notion订阅，模型深度能力一般","price_info":"💎 免费版（包含基础 AI 功能）：¥0\n  - 有限 AI 功能\n  - 个人工作区\n  - 基础模板\n\n⚡ Plus 个人版：$10/用户/月（约¥72/月）\n  - 更多 AI 响应额度\n  - 更大上传限制\n  - 数据库块限制提升\n  - 年付：$96/用户/年（省 20%）\n\n🏢 Business 团队版：$18/用户/月（约¥130/月）\n  - 团队协作空间\n  - 更多 AI 额度\n  - 高级权限与安全\n  - 年付：$180/用户/年（省 17%）\n\n🏢 Enterprise 企业版：联系销售\n  - 企业级安全与 SSO\n  - 高级数据管理\n  - 专属客户经理\n\n🎓 学生/教育版：免费（需教育邮箱认证）","url":"https://www.notion.so/product/ai"},
+{"id":30,"name":"腾讯混元","en":"Hunyuan","icon":"🌀","category":"office","price":"free+paid","rating":4.4,"scenes":["chinese","enterprise"],"likes":236000,"tags":["国产","腾讯","大模型","中文","企业"],"desc":"腾讯推出的国产大语言模型系列（Hunyuan），在中文理解、多模态生成和企业级应用方面表现优秀。\n\n支持文本生成、文生图、视频生成等多模态能力，混元大模型在多个中文基准测试中取得优异成绩。\n\n与腾讯微信、QQ、腾讯云、腾讯会议等产品生态深度集成，在企业服务和 API 商业化方面进展迅速。\n\n作为腾讯系产品，对中国市场的适配性强，在企业级落地和行业解决方案方面有天然优势。","features":["优秀的中文理解能力","文生图与多模态支持","腾讯生态多产品集成","企业级API服务","混元视频生成能力"],"pros":"国产精品，中文表现好，生态集成强","cons":"通用对话生态尚在建设","price_info":"💎 免费体验版：¥0\n  - 混元助手（个人对话）\n  - 每日有限额度\n  - 微信/APP 体验\n\n⚡ API 商业版（腾讯云）：\n  - 轻量版：¥0.01/1K tokens 起\n  - 标准版：¥0.02/1K tokens\n  - 大版本：¥0.04/1K tokens\n  - 按实际调用量计费\n\n🏢 企业定制：联系销售\n  - 私有化部署\n  - 企业精调模型\n  - 行业解决方案\n  - 专属客服支持\n\n🔧 多模态 API：\n  - 文生图 API：¥0.2/张起\n  - 视频生成：按秒计费\n  - 语音合成：按分钟计费","url":"https://hunyuan.tencent.com"},
+{"id":31,"name":"Gamma","en":"Gamma","icon":"🎯","category":"office","price":"free+paid","rating":4.5,"scenes":["creator","beginner"],"likes":286000,"tags":["演示","PPT","AI生成","模板","文档"],"desc":"AI 驱动的演示文稿和文档生成平台，通过文字描述即可快速生成精美的幻灯片、文档和网页。\n\n预设多种精美主题和模板，自动排版布局、插入图片和图表，一键生成专业效果，大大降低制作 PPT 的门槛。\n\n支持嵌入视频、交互组件、动画效果，输出格式丰富（PPT、PDF、在线网页），适合快速制作演示材料。\n\n是目前 AI PPT 类产品中综合体验最佳的之一，已被广泛用于商务展示、教学、产品推广等场景。","features":["AI生成精美演示文稿","多种精美模板与主题","支持嵌入视频与交互","文档与网页格式输出","团队协作与分享"],"pros":"模板精美，上手简单，生成质量高","cons":"精细编辑能力有限，高级功能需付费","price_info":"💎 免费版：¥0\n  - 基础模板与主题\n  - 含 Gamma 水印\n  - 400 AI 信用额度\n  - 个人使用\n\n⚡ Pro 专业版：$10/月（约¥72/月）\n  - 无限 AI 生成\n  - 自定义主题与品牌\n  - 高级模板\n  - 去除水印\n  - 年付：$96/年（省 20%）\n\n🏢 Pro+ 团队版：$20/用户/月（约¥145/月）\n  - 团队协作空间\n  - 高级功能\n  - 自定义品牌（白标）\n  - 分析数据\n  - 年付：$192/年（省 20%）\n\n🏢 Enterprise 企业版：联系销售\n  - 企业级 SSO/SAML\n  - 自定义集成\n  - 专属客户经理\n\n🎓 教育优惠：学生/教师免费申请","url":"https://gamma.app"},
+{"id":32,"name":"Zapier","en":"Zapier","icon":"⚡","category":"office","price":"free+paid","rating":4.6,"scenes":["enterprise","creator"],"likes":386000,"tags":["自动化","工作流","集成","Zap","生产力"],"desc":"老牌工作流自动化平台，集成了 6000+ 种 SaaS 应用，被广泛称为『互联网的胶水』，让用户无需代码即可创建自动化工作流。\n\n核心产品是 Zap（自动化流程），可连接 Gmail、Slack、Notion、Airtable、Salesforce 等应用，实现信息在不同工具间自动流转。\n\nAI 增强后，支持用自然语言描述需求自动生成 Zap，并内置 AI 助手帮助优化工作流配置。\n\n对企业和个人提升效率都有显著价值，是全球自动化工具的行业领导者，定价灵活，按需付费。","features":["6000+应用集成","AI驱动的自动化工作流","Zaps可视化流程搭建","多步骤复杂工作流","企业级安全与管理"],"pros":"集成生态最丰富，稳定可靠","cons":"学习成本较高，高级功能价格不菲","price_info":"💎 免费版：¥0\n  - 每月最多 5 个 Zaps\n  - 每月 100 次任务\n  - 单步 Zaps\n  - 5 分钟更新频率\n\n⚡ Starter 入门版：$19.99/月（约¥144/月）\n  - 20 个 Zaps\n  - 5000 次任务/月\n  - 多步 Zaps\n  - 年付：$239.88/年（省 22%）\n\n⚡ Professional 专业版：$49/月（约¥354/月）\n  - 无限 Zaps\n  - 15000 次任务/月\n  - 高级功能（Webhooks、Custom Logic）\n  - 年付：$588/年（省 20%）\n\n🏢 Team 团队版：$299/月（约¥2162/月）\n  - 团队共享工作空间\n  - 50000 次任务/月\n  - 高级权限与 SSO\n\n🏢 Company 企业版：联系销售\n  - 定制配额\n  - 企业 SSO/SAML\n  - 专属客户成功","url":"https://zapier.com"},
+{"id":33,"name":"Grammarly","en":"Grammarly","icon":"✍️","category":"office","price":"free+paid","rating":4.7,"scenes":["beginner"],"likes":512000,"tags":["写作","语法","英文","检查","AI"],"desc":"全球最受欢迎的 AI 语法和写作检查工具，在浏览器、Office、IDE、移动端实现全面覆盖。\n\n核心功能包括：实时语法拼写检查、标点符号优化、风格建议、语气检测、抄袭检测、AI 写作辅助（生成段落、改写、翻译）。\n\nGrammarlyGO 为最新 AI 写作功能，支持在任意文本框中一键生成、改写、完善内容。\n\n主要面向英文写作，对写英文邮件、学术论文、商业文案、日常沟通的用户价值巨大，是出国党和英语从业者必备工具。","features":["实时语法与拼写检查","风格与语气建议","AI写作助手（Generative AI）","浏览器/Office/IDE集成","抄袭检测与多语言支持"],"pros":"写作建议精准，集成广泛，免费功能强","cons":"主要针对英文，中文支持有限","price_info":"💎 免费版：¥0\n  - 基础语法与拼写检查\n  - 简洁性建议\n  - 浏览器和移动端集成\n\n⚡ Premium 高级版：$12/月（约¥87/月）\n  - 完整功能\n  - 风格和语气建议\n  - 抄袭检测\n  - 高级词汇\n  - 年付：$120/年（省 58%，约¥867/年）\n\n🏢 Business 企业版：$15/用户/月\n  - 团队管理与报告\n  - 组织级样式指南\n  - 品牌语气\n  - SSO\n  - 年付：$180/用户/年（省 54%）\n\n🏢 Enterprise 教育版：联系学校/机构\n  - 学校/学院/公司授权\n  - 通常批量采购更便宜\n\n📱 全平台支持：\n  - 浏览器插件（Chrome/Safari/Edge）\n  - Word/Outlook/Google Docs\n  - iOS/Android APP\n  - VS Code 插件","url":"https://www.grammarly.com"},
+{"id":34,"name":"ElevenLabs","en":"ElevenLabs","icon":"🔊","category":"audio","price":"free+paid","rating":4.8,"scenes":["creator","developer"],"likes":412000,"tags":["AI语音","克隆","TTS","合成","多语言"],"desc":"业界领先的 AI 语音合成平台，以超逼真的语音质量和强大的语音克隆能力闻名于创作者社区。\n\n核心能力包括：文本转语音（29+ 种语言、多种声线）、语音克隆（上传音频即可克隆声音）、AI 语音翻译（保留原音色跨语言）。\n\n质量被广泛认为是目前 TTS 领域的顶级水平，对有声书、播客、视频配音、虚拟主播等场景极具价值。\n\n提供 API、SDK 和 Web 界面多种接入方式，适合个人创作者和企业级应用集成。","features":["超逼真语音合成","语音克隆（支持29种语言）","多语言文本转语音","AI语音翻译","API与SDK集成"],"pros":"语音质量顶级，克隆能力强，多语言支持","cons":"免费额度有限，商用需高级订阅","price_info":"💎 免费版：¥0\n  - 每月 10000 字符（约 10 分钟）\n  - 公共语音模型\n  - 可尝试克隆功能（有限）\n\n⚡ Starter 入门版：$5/月（约¥36/月）\n  - 30000 字符/月（约 30 分钟）\n  - 10 种自定义语音克隆\n  - 更多模型\n  - 年付：$48/年（省 20%）\n\n⚡ Creator 创作者版：$22/月（约¥159/月）（推荐）\n  - 100000 字符/月\n  - 30 种自定义语音\n  - 自动翻译功能\n  - 有声书发布许可\n  - 年付：$220/年（省 17%）\n\n🏢 Independent 独立版：$99/月（约¥715/月）\n  - 500000 字符/月\n  - 100+ 自定义语音\n  - 商用发布许可\n\n🏢 Enterprise 企业版：联系销售\n  - 定制字符包\n  - 企业 SSO\n  - API 高并发\n\n🔧 API 按用量：\n  - Turbo v2：$0.18/1K 字符\n  - Multilingual v2：$0.30/1K 字符\n  - Flash v2.5：$0.18/1K 字符","url":"https://elevenlabs.io"},
+{"id":35,"name":"Suno","en":"Suno","icon":"🎵","category":"audio","price":"free+paid","rating":4.7,"scenes":["creator","beginner"],"likes":356000,"tags":["AI音乐","歌曲生成","歌词","创作","V3"],"desc":"革命性的 AI 音乐生成工具，让普通人也能在几分钟内创作包含人声、旋律、和声的完整歌曲。\n\n只需输入描述（如『80年代风格的摇滚情歌』）或直接写歌词，Suno 就能生成带演唱的完整歌曲，效果惊艳。\n\n最新 Suno V3/V4 版本在音乐质量、人声表现、风格多样性方面都达到了专业级水平，支持多语言（含中文）。\n\n在音乐教育、娱乐创作、视频配乐、播客主题曲、独立音乐人灵感等场景极具价值，被视为 AI 音乐的代表作。","features":["AI生成完整歌曲（带人声）","支持自定义歌词与风格","Suno V3高质量音乐","音乐风格多样性强","商业授权使用"],"pros":"生成效果惊艳，支持带人声歌曲","cons":"版权复杂，精细控制力有限","price_info":"💎 免费版：¥0\n  - 每日 50 credits\n  - 基础质量\n  - 需登录\n\n⚡ Basic 基本版：$10/月（约¥72/月）\n  - 500 credits/月\n  - 更优先的生成队列\n  - 更高质量\n  - 年付：$100/年（省 17%）\n\n⚡ Pro 专业版：$30/月（约¥217/月）\n  - 2500 credits/月\n  - 最高优先级\n  - 商业授权\n  - 无损 WAV 下载\n  - 年付：$300/年（省 17%）\n\n🏢 Enterprise 企业版：联系销售\n  - 定制 API 接入\n  - 更高并发额度\n  - 品牌合作\n  - 商用授权扩展\n\n⚠️ 版权声明：\n  - 个人非商用免费使用\n  - 商业使用需 Pro 或 Enterprise\n  - 具体以官网条款为准","url":"https://suno.com"},
+{"id":36,"name":"Udio","en":"Udio","icon":"🎶","category":"audio","price":"free+paid","rating":4.6,"scenes":["creator"],"likes":186000,"tags":["AI音乐","歌曲","创作","专业","社区"],"desc":"专业级 AI 音乐创作平台，由前 DeepMind 团队成员创立，在高保真音质和精细风格控制方面口碑极佳。\n\n用户可以通过自然语言描述创作高质量歌曲，支持多段结构（verse/chorus/bridge 等）、风格延续、多首拼接。\n\n音质相比同类产品更专业，风格控制更精细，对音乐创作者和视频制作人更有价值。\n\n社区生态活跃，用户可以分享和收听他人作品，获取创作灵感，被广泛认为是 Suno 的主要竞争对手。","features":["专业级AI歌曲生成","高音质输出","社区灵感与分享","风格精细控制","多语言歌词支持"],"pros":"音质优秀，风格控制精细","cons":"相对新，生态尚在发展","price_info":"💎 免费版：¥0\n  - 每日有限额度\n  - 基础音质\n  - 社区功能\n\n⚡ 付费订阅：\n  - 请以官网最新价格为准\n  - 提供按月/按年订阅\n  - 包含更高级功能\n\n🏢 企业/商用授权：联系销售\n  - 商用发布授权\n  - API 接入\n  - 品牌合作\n\n⚠️ 说明：\n  - Udio 处于快速发展期\n  - 请以官网最新定价为准\n  - 免费额度可满足日常体验\n\n🎓 学生/创作者：常有折扣活动","url":"https://www.udio.com"},
+{"id":37,"name":"Character.AI","en":"Character.AI","icon":"🧙","category":"plus","price":"free+paid","rating":4.5,"scenes":["beginner","creator"],"likes":423000,"tags":["角色AI","聊天","虚拟人物","社区","角色扮演"],"desc":"基于角色（Character）概念的 AI 聊天平台，用户可以创建自定义的 AI 角色并与之对话，也可以使用社区的海量角色库。\n\n角色种类丰富：虚拟偶像、名人、虚构角色、游戏角色、历史人物、语言老师、心理咨询师等应有尽有。\n\n支持群聊模式和角色扮演式对话，娱乐性强，对角色扮演、创意写作、语言学习等场景特别有价值。\n\n社区活跃，已有上亿用户，是全球最大的角色 AI 平台之一，用户生成内容（UGC）生态繁荣。","features":["自定义AI角色创建","海量社区角色库","角色扮演式对话","多语言支持","群组聊天功能"],"pros":"角色生态丰富，娱乐性强，社区活跃","cons":"深度对话能力一般，部分付费解锁","price_info":"💎 免费版：¥0\n  - 基础功能完整\n  - 大量社区角色\n  - 含等待队列\n\n⚡ Plus 会员：$9.99/月（约¥72/月）\n  - 优先访问（无需等待）\n  - 更多并发对话\n  - 独家功能\n  - 更高质量模型\n  - 年付：$99.99/年（省 17%）\n\n🏢 企业/开发者：联系销售\n  - API 接入\n  - 企业解决方案\n  - 自定义角色开发\n  - 行业解决方案\n\n📱 全平台支持：\n  - 网页\n  - iOS APP\n  - Android APP\n  - 均使用同一账号","url":"https://character.ai"},
+{"id":38,"name":"Meta AI","en":"Meta AI","icon":"🌌","category":"plus","price":"free","rating":4.4,"scenes":["beginner","chinese"],"likes":328000,"tags":["Meta","免费","多模态","Llama","搜索"],"desc":"Meta（Facebook 母公司）推出的免费 AI 助手，基于自家 Llama 3 大模型系列构建，全球多个地区免费使用。\n\n核心能力包括：文本对话、AI 图像生成（Meta Imagine）、实时搜索、聊天机器人、跨平台集成（Facebook、Instagram、WhatsApp）。\n\n完全免费且不限制使用，是对价格敏感用户的极佳选择，中文和英文表现都不错。\n\n不过在中国大陆等地区访问受限，且主要面向普通用户，企业级功能和开发工具相对有限。","features":["完全免费使用","Llama 3大模型驱动","AI图像生成（Imagine）","实时搜索辅助","Meta社交平台集成"],"pros":"完全免费，多语言支持","cons":"部分地区访问受限，中文能力一般","price_info":"💎 个人版：¥0（完全免费）\n  - 无限制对话\n  - AI 图像生成（Imagine）\n  - 实时搜索\n  - 聊天机器人\n  - 无需订阅\n\n🏢 企业版：联系 Meta for Business\n  - 企业级 API\n  - 开发者平台\n  - 商务解决方案\n\n🔧 Llama 开源模型（供开发者）：\n  - 免费下载使用（需接受许可证）\n  - 7B / 8B / 70B / 405B 多种规格\n  - 本地部署（需 GPU 硬件）\n  - 云服务提供商（AWS/GCP/Azure）均有\n\n⚠️ 地区限制：\n  - 中国大陆等地区可能无法直接访问\n  - 请以官网实际可用范围为准","url":"https://ai.meta.com"},
+{"id":39,"name":"xAI Grok","en":"Grok","icon":"🚀","category":"plus","price":"free+paid","rating":4.3,"scenes":["developer","beginner"],"likes":256000,"tags":["xAI","Elon","Grok","幽默","实时"],"desc":"xAI（Elon Musk 旗下公司）推出的 AI 助手，以幽默风趣的回答风格和实时信息能力著称。\n\nGrok-3 是最新模型系列，在数学推理、代码生成、逻辑思维等方面有独特优势，能力对标 GPT-4/Claude 级别。\n\n集成 X（Twitter）平台实时信息，可以给出最新的资讯和事件分析，对金融、科技爱好者很有价值。\n\n需要 X Premium+ 订阅（目前 16 美元/月）才能完整使用高级模型，对 X 重度用户价值高。","features":["Grok-3大模型驱动","X（Twitter）实时信息集成","幽默回答风格","多模态支持","API与IDE集成"],"pros":"实时信息能力强，风格有趣","cons":"中文支持一般，需X Premium订阅","price_info":"💎 免费试用：有限功能\n  - 基础对话（部分免费）\n  - 网页版可用\n\n⚡ X Premium+：$16/月（约¥116/月）\n  - 完整 Grok 高级访问\n  - Grok-3 大模型\n  - X 平台会员福利\n  - 社交媒体增强\n  - 年付：$168/年（省 13%）\n\n🏢 企业版：联系 xAI 销售\n  - 企业级 API\n  - 更高并发额度\n  - 定制解决方案\n\n🔧 开发者 API：\n  - Grok-3：$3/1M tokens 起\n  - 通过 xAI API 调用\n  - 按用量计费\n\n⚠️ 地区限制：\n  - 部分国家/地区可能无法访问","url":"https://x.ai"},
+{"id":40,"name":"Mistral","en":"Mistral","icon":"💨","category":"plus","price":"free+paid","rating":4.6,"scenes":["developer","opensource"],"likes":218000,"tags":["开源","大模型","欧洲","API","Mistral"],"desc":"欧洲领先的开源大模型公司，提供从轻量到企业级的完整模型产品线，被视为欧洲版的 OpenAI。\n\n核心产品包括：Mistral 7B/8x7B/8x22B（开源）、Mixtral 专家混合模型、大型（Large）、最新 Mistral Nemo 等系列。\n\n代码能力突出（特别是 Code 系列），在开发者社区口碑极佳。开源免费可商用，支持本地部署。\n\n提供企业级 La Plateforme 云服务和 API，面向欧洲和全球企业客户，数据隐私和合规性有优势。","features":["开源大模型系列（7B-8x22B等）","商业La Plateforme API","Mixtral专家模型","本地部署与隐私保护","多语言代码能力强"],"pros":"开源免费，性能优秀，隐私可控","cons":"中文能力对比国际顶级稍弱","price_info":"💎 开源模型（MIT/Apache 2.0）：¥0\n  - Mistral 7B、Mixtral 8x7B 等\n  - 完全免费可商用\n  - 本地部署（GPU 需自备）\n  - GitHub 开源\n\n⚡ 云端 API（La Plateforme）：\n  - Mistral 7B：€0.25/1M tokens\n  - Mixtral 8x7B：€0.70/1M tokens\n  - Mistral Large：€2.00/1M tokens\n  - Mistral Nemo：€0.15/1M tokens\n  - 按调用量计费，无订阅\n\n🏢 企业部署：联系销售\n  - 私有化部署选项\n  - 企业级 SLA\n  - 欧洲数据合规\n  - 定制模型训练\n\n🔧 社区版（开发者免费）：\n  - 免费 API 额度\n  - 适合小规模项目","url":"https://mistral.ai"},
+{"id":41,"name":"Llama","en":"Llama","icon":"🦙","category":"plus","price":"free","rating":4.7,"scenes":["developer","opensource","enterprise"],"likes":486000,"tags":["开源","Meta","大模型","本地部署","Llama 3"],"desc":"Meta（Facebook 母公司）推出的开源大语言模型系列，从最初的 Llama 1 发展到 Llama 3.1 405B，是开源大模型的标杆产品。\n\n提供 8B/70B/405B 等多种参数规模选择，Llama 3.1 在代码能力、多语言、工具调用方面均有显著提升，整体接近商业顶级模型水平。\n\n开源免费可商用（需接受许可证），支持本地部署和云端推理，是开发者、企业和研究机构最常使用的开源模型底座。\n\n衍生生态极其丰富：Llama.cpp（本地加速推理）、Alpaca、Vicuna、Ollama 等社区生态繁荣，是 AI 开源社区的基石项目。","features":["完全开源可商用（Llama 3/3.1等）","多种参数规模可选（8B-405B）","本地部署隐私可控","丰富的社区微调模型","多模态支持（Llama 3.2 Vision）"],"pros":"开源免费，生态丰富，隐私可控","cons":"需要硬件资源，中文效果需微调","price_info":"💎 开源版（社区许可证）：¥0\n  - Llama 3/3.1 全系列权重\n  - 免费下载使用\n  - 需 GPU 硬件部署\n  - 大部分场景可商用（以许可证为准）\n\n⚡ 云端托管（各大云厂商）：\n  - AWS Bedrock：按 tokens 计费\n  - GCP Vertex AI：按 tokens 计费\n  - Azure AI：按 tokens 计费\n  - Replicate / Together：按使用量\n\n🏢 企业版：联系 Meta for Business\n  - 企业许可证\n  - 定制微调服务\n  - 企业级支持\n\n🔧 Ollama 本地运行（免费）：\n  - 一键本地部署\n  - 支持 Mac/Win/Linux\n  - 支持众多开源模型\n\n🎓 学生/研究：完全免费","url":"https://llama.meta.com"},
+{"id":42,"name":"Poe","en":"Poe","icon":"📚","category":"plus","price":"free+paid","rating":4.5,"scenes":["beginner","creator"],"likes":312000,"tags":["多模型","聊天","Quora","机器人","集成"],"desc":"Quora 推出的一站式 AI 聊天平台，集成了当前主流的多个顶级大模型（GPT、Claude、Llama、Gemini、DALL-E 等），让用户在一个界面内自由切换。\n\n核心创新是 Bot（机器人）生态：用户可以创建、分享和订阅各种定制机器人，目前已有数百万个社区开发的 Bot。\n\n界面简洁统一，支持网页版和 iOS/Android APP，对话历史云端同步，适合需要频繁切换不同模型的用户。\n\n免费版提供基础模型，高级模型（如 Claude、GPT-4o）需付费订阅 Poe+，是体验当前顶级大模型的最实惠方式之一。","features":["一站式访问多个顶级大模型","自定义机器人（Bot）创建","手机APP与网页端","社区机器人分享","提示词与对话管理"],"pros":"多模型集成方便，机器人生态活跃","cons":"各模型实际需自有订阅，价格叠加","price_info":"💎 免费版：¥0\n  - 基础模型对话\n  - 社区机器人访问\n  - 每日有限额度\n\n⚡ Poe Plus 会员：$19.99/月（约¥144/月）\n  - 高级模型额度\n  - GPT-4o、Claude、Llama、Gemini 等\n  - 优先访问权限\n  - 无广告\n  - 年付：$199.99/年（省 17%）\n\n🏢 企业版：联系销售\n  - 团队管理\n  - 企业 SSO\n  - 定制机器人\n  - 数据隔离\n\n🔧 Bot 开发者：\n  - 免费创建机器人\n  - 社区分享\n  - 开发者奖励计划（Poe Creator Monetization）\n\n📱 全平台：\n  - 网页版\n  - iOS APP\n  - Android APP","url":"https://poe.com"},
+{"id":43,"name":"Pi","en":"Pi","icon":"🧘","category":"plus","price":"free","rating":4.3,"scenes":["beginner"],"likes":186000,"tags":["Inflection","对话","情感","简洁","语音"],"desc":"Inflection AI 推出的个人 AI 助手，以温暖、共情、支持性的对话体验为核心差异化，是市场上最注重『情感连接』的 AI 产品。\n\n与传统 AI 助手不同，Pi 强调陪伴式对话，擅长倾听、鼓励、建议，提供心理健康支持，适合日常倾诉和心理调节。\n\nAI 语音对话质量特别出色，使用 Inflection 自家的高质量语音合成，声音自然流畅，适合语音交互。\n\n个人版完全免费，功能设计简洁，无需复杂学习，是面向大众用户的 AI 陪伴工具代表。","features":["温暖共情的对话风格","高质量AI语音对话","简洁易用的界面","心理健康支持","多平台APP体验"],"pros":"对话温暖，语音优秀，情感支持强","cons":"功能相对简单，生产力工具有限","price_info":"💎 个人版：¥0（完全免费）\n  - 无限制对话\n  - 高质量 AI 语音\n  - 陪伴式聊天\n  - Web/iOS/Android 全平台\n\n⚡ Pi Pro 高级版：$39.99/月（约¥289/月）\n  - 高级语音模型\n  - 更自然的对话能力\n  - 长期记忆与个性化\n  - 高级功能优先体验\n  - 年付：$399.99/年（省 17%）\n\n🏢 企业版：联系 Inflection AI\n  - 企业 API\n  - 定制解决方案\n  - 数据隐私保护\n\n🎓 学生优惠：\n  - Pro 学生折扣\n  - 教育邮箱验证\n\n⚠️ 说明：\n  - 主要面向英语用户\n  - 中文支持逐渐完善","url":"https://pi.ai"},
+{"id":44,"name":"秘塔搜索","en":"Meta AI Search","icon":"🔎","category":"plus","price":"free+paid","rating":4.5,"scenes":["chinese","beginner"],"likes":148000,"tags":["国产","AI搜索","中文","秘塔","专业"],"desc":"秘塔科技推出的中文 AI 搜索引擎，专注中文信息检索，提供结构化、来源可靠的搜索结果，是国产 AI 搜索的代表产品。\n\n核心特点是结果结构化展示（思维导图、要点提炼）、来源标注可靠，对中文信息的理解和提炼优于通用搜索引擎。\n\n与传统搜索引擎相比，能够直接给出答案而非链接列表，节省用户整理信息的时间，特别适合研究、学习场景。\n\n国产精品，中文优化到位，对学术检索、内容创作、信息整理特别有价值，Pro 会员提供更高级的功能。","features":["中文精准搜索理解","AI结构化结果输出","思维导图展示","学术论文检索","企业与专业搜索场景"],"pros":"中文理解精准，结果美观可靠","cons":"国际信息覆盖相对有限","price_info":"💎 免费版：¥0\n  - 基础 AI 搜索\n  - 思维导图\n  - 结构化结果\n\n⚡ Pro 会员：¥39/月\n  - 更强大的搜索能力\n  - 更高质量结果\n  - 更多每日额度\n  - 年付：¥299/年（约 ¥25/月，省 36%）\n\n🏢 企业版：联系销售\n  - 团队协作\n  - 企业级部署\n  - 行业定制\n  - API 接入\n\n🔧 API 开发者：\n  - 按调用量计费\n  - 适合开发者集成\n\n🎓 学生优惠：\n  - Pro 学生专享价\n  - 教育邮箱认证","url":"https://metaso.cn"},
+{"id":45,"name":"360智脑","en":"360 AI Brain","icon":"🧠","category":"plus","price":"free","rating":4.2,"scenes":["chinese","enterprise"],"likes":126000,"tags":["国产","360","大模型","中文","搜索"],"desc":"360 公司推出的国产大模型和 AI 搜索产品，集成了对话、搜索、图像生成等多种 AI 能力，是国内较早大规模商业化的大模型产品之一。\n\n360 AI 搜索类似于 Perplexity，提供带引用来源的实时信息问答，对话助手覆盖日常问答需求，文生图能力也较完善。\n\n与 360 浏览器、安全卫士等产品生态深度集成，对已在使用 360 产品的用户非常友好。\n\n个人使用免费且功能完整，适合中文用户日常信息检索和轻量内容创作。","features":["360大模型驱动","AI搜索与问答","图像生成能力","360生态集成","企业服务与API"],"pros":"国产免费可用，中文搜索集成","cons":"模型深度能力对比顶级稍弱","price_info":"💎 免费版（个人日常）：¥0\n  - AI 搜索与问答\n  - 图像生成\n  - 日常对话\n  - 网页版与 APP\n\n⚡ 360 智脑 Pro：¥19.9/月（约¥144/月）\n  - 更多每日额度\n  - 高级模型优先\n  - 图像生成加量\n  - 无广告\n  - 年付：¥199/年（省 17%）\n\n🏢 企业版：联系销售\n  - 360 大模型 API\n  - 私有化部署\n  - 企业解决方案\n  - 行业定制模型\n\n🔧 API 开发者（360智脑开放平台）：\n  - 按 tokens 计费\n  - 新用户免费额度\n  - 多种模型可选\n\n🎓 新用户：注册赠送体验额度","url":"https://ai.360.cn"},
+{"id":46,"name":"智谱清言","en":"QingYan","icon":"💬","category":"plus","price":"free","rating":4.5,"scenes":["chinese","developer"],"likes":268000,"tags":["国产","智谱","GLM","开源","对话"],"desc":"智谱 AI（Zhipu AI）推出的对话助手产品，基于 GLM-4 等国产大模型构建，是国内最早一批开源大模型的代表产品。\n\n核心能力包括：智能对话、智能体（Agent）市场、文档分析、联网搜索、文生图等，功能丰富，与 ChatGPT 体验接近。\n\n同时提供 GLM 大模型的开源版本（可本地部署）和商业 API 服务，是开发者和企业的热门选择。\n\n对中文语境理解优秀，学术写作和中文创作表现突出，在国内大模型评测中名列前茅。","features":["GLM-4/GLM-3大模型","开源模型可本地部署","智能体市场与应用","API商业服务","多语言与多模态支持"],"pros":"开源免费，国产精品，API友好","cons":"通用能力对比国际顶级仍有差距","price_info":"💎 个人版（智谱清言）：¥0\n  - GLM-4 对话\n  - 智能体市场\n  - 文档分析\n  - 联网搜索\n  - Web/iOS/Android\n\n⚡ API（智谱 AI 开放平台）：\n  - GLM-4：¥0.10/1K tokens\n  - GLM-4 Long：¥0.02/1K tokens（长上下文）\n  - GLM-4V：¥0.10/1K tokens（视觉）\n  - 新用户：免费 18 tokens 额度\n  - 按实际使用计费，无月费\n\n🏢 企业版：联系销售\n  - 私有化部署\n  - 企业 SLA\n  - 定制模型\n  - 行业解决方案\n\n🔧 开源模型（完全免费）：\n  - GLM-4 开源版本\n  - 可商用\n  - HuggingFace 下载\n  - 需 GPU 部署","url":"https://chatglm.cn"},
+{"id":47,"name":"Coze","en":"Coze","icon":"🤖","category":"plus","price":"free","rating":4.4,"scenes":["chinese","creator","beginner"],"likes":198000,"tags":["字节","智能体","Bot","Coze","免费"],"desc":"字节跳动推出的 AI Bot 开发和使用平台，中文品牌名『扣子』，让普通用户无需代码即可创建和分享智能体。\n\n核心是插件化的 AI Bot 构建系统，可通过拖拽、配置、连接插件来构建功能丰富的智能体，已支持数百种第三方插件。\n\nBot 可以一键发布到网页、微信、抖音、APP 等多个渠道，适合企业客服、内容生产、知识问答、个人助手等场景。\n\n免费额度大，功能设计完整，社区生态活跃，是目前国内最受欢迎的 Bot 开发平台之一。","features":["零代码Bot创建","丰富的插件与工具","多平台Bot分发","模板与社区灵感","企业团队协作"],"pros":"上手简单，生态活跃，免费功能强","cons":"深度自定义需要技术知识","price_info":"💎 个人版：¥0（完全免费）\n  - 创建无限 Bot\n  - 基础插件系统\n  - 分享与发布\n  - 日常使用免费\n\n⚡ Pro 会员：¥39/月（约¥28/月年付）\n  - 更多每日额度\n  - 高级插件访问\n  - 优先处理队列\n  - 年付：¥299/年（省 36%）\n\n🏢 企业版：联系销售\n  - 企业管理后台\n  - 团队协作\n  - SSO 与权限\n  - 私有化部署\n  - 品牌定制\n\n🔧 API / 集成：\n  - 开放平台接入\n  - 微信/抖音等多端发布\n  - 按调用量计费（有免费额度）\n\n🎓 学生/教育：常有限时活动","url":"https://www.coze.cn"},
+{"id":48,"name":"Claude Artifacts","en":"Claude Artifacts","icon":"✨","category":"plus","price":"free+paid","rating":4.7,"scenes":["developer","creator"],"likes":236000,"tags":["Anthropic","Claude","生成","代码","文档"],"desc":"Anthropic 推出的创新功能，在 Claude 对话中直接生成和预览交互式应用、文档、代码项目，被誉为『AI 时代的 Figma』。\n\n核心是在对话中生成 Artifact（产物）：可以是完整的网页应用、图表、文档、代码、仪表板等，支持实时预览和编辑。\n\n特别适合快速原型开发、数据分析、内容创作场景，开发者可以一边和 Claude 聊天一边看到可运行的应用生成。\n\n目前需要 Claude Pro 订阅（20 美元/月），是体验下一代 AI 交互的最佳入口之一，功能仍在快速扩展。","features":["对话中生成交互式应用","即时预览与编辑","代码项目实时生成","文档与网站一键创建","嵌入到对话工作流"],"pros":"创新交互方式，代码生成能力强","cons":"需Claude Pro订阅，功能在快速迭代","price_info":"💎 随 Claude Pro 免费包含\n  - 需 Claude Pro 订阅（$20/月）\n  - 在 claude.ai 中即可使用\n  - 免费版也可基础试用\n\n⚡ Claude Pro：$20/月（约¥145/月）\n  - Claude Artifacts 全功能\n  - Claude 3.5 Sonnet 等模型\n  - 每日大量额度\n  - 项目管理\n  - 年付：$200/年（省 17%）\n\n🏢 Team 团队版：$25/用户/月（年付）\n  - 团队共享项目\n  - 协作空间\n  - 管理控制台\n\n🔧 API：按 token 计费\n  - Claude 3.5 Sonnet：$3/1M tokens\n  - Claude 3 Opus：$15/1M tokens\n  - Claude 3.5 Haiku：$0.25/1M tokens\n\n🎓 教育优惠：学生免费申请 Pro","url":"https://claude.ai"},
+{"id":49,"name":"ChatPDF","en":"ChatPDF","icon":"📄","category":"plus","price":"free+paid","rating":4.5,"scenes":["beginner","enterprise"],"likes":218000,"tags":["PDF","文档","问答","AI","专业"],"desc":"专注 PDF 文档处理的 AI 问答工具，用户上传 PDF 后即可通过对话方式理解、问答、分析文档内容。\n\n支持学术论文、书籍、技术文档、研究报告、法律文件等多种 PDF，特别擅长处理表格、数据、引文等结构化内容。\n\n对学术研究、文档分析、读书笔记、快速理解长文档有极大价值，是学生、研究者、知识工作者的效率神器。\n\n界面简洁，上传即用，免费额度大，API 集成完善，已经成为文档处理 AI 工具的代表产品之一。","features":["PDF文档智能问答","支持长文档与表格","批量文档处理","引用与来源标注","API与商用集成"],"pros":"专业文档处理，简单易用","cons":"免费额度有限，支持格式有限","price_info":"💎 免费版：¥0\n  - 每日 3 个 PDF\n  - 每个文档最大 120 页\n  - 每个文档最大 10MB\n  - 基础问答功能\n\n⚡ Plus 会员：$5/月（约¥36/月）\n  - 不限文档数量\n  - 每文档 2000 页 / 500MB\n  - 更高质量回答\n  - 优先处理\n  - 年付：$48/年（省 20%）\n\n🚀 Pro 专业版：$16/月（约¥116/月）\n  - 每文档 2000 页 / 500MB\n  - OCR 扫描文档识别\n  - 团队分享\n  - 更高 API 额度\n  - 年付：$160/年（省 17%）\n\n🏢 企业版：联系销售\n  - 团队管理\n  - 企业 SSO\n  - 批量文档\n  - API 集成\n\n🔧 API 开发者：\n  - 按用量计费\n  - 文档处理 + 对话\n  - 与其他系统集成","url":"https://www.chatpdf.com"},
+{"id":50,"name":"可灵相机","en":"Kling Camera","icon":"📷","category":"plus","price":"free+paid","rating":4.5,"scenes":["chinese","creator","beginner"],"likes":168000,"tags":["国产","快手","AI相机","图像生成","拍照"],"desc":"快手旗下可灵推出的移动端 AI 相机应用，集成了 AI 图像生成、创意滤镜、风格化等多种功能，是国产 AI 相机的代表产品。\n\n支持文生图、图生图、创意风格化、实时滤镜、短视频 AI 效果等多种创作能力，适合移动端内容创作。\n\n与快手短视频生态深度集成，一键生成、一键发布，对短视频创作者和社交媒体用户特别友好。\n\n免费下载，核心功能可免费使用，高级特效需订阅付费，是体验中国国产 AI 图像技术的最佳移动端入口之一。","features":["AI创意滤镜与风格","文生图生成高质量图像","拍摄与编辑一体化","社区灵感与分享","移动端APP体验优秀"],"pros":"移动端体验优秀，中文友好，创意多","cons":"部分高级功能需付费","price_info":"💎 APP 免费下载：¥0\n  - 免费下载安装\n  - 基础 AI 功能\n  - 部分免费特效\n\n⚡ 高级会员：¥30/月\n  - 更多 AI 图像生成\n  - 高级特效与风格\n  - 更高分辨率\n  - 无水印导出\n  - 年付：¥298/年（省 17%）\n\n📱 积分充值（按需）：\n  - ¥9.9 起购买积分\n  - 灵活按需使用\n  - 特定高级功能消耗\n\n🏢 企业/品牌合作：\n  - 定制风格与特效\n  - 品牌联名\n  - API 接入\n\n🎓 新用户：\n  - 注册赠送体验积分\n  - 首次使用引导\n\n⚠️ 说明：\n  - 主要面向中国大陆用户\n  - iOS/Android 均支持","url":"https://klingai.com"}
+];
+
+var categories=[
+{"id":"all","name":"全部","icon":"🌟","desc":"精选所有AI工具"},
+{"id":"text","name":"文本对话","icon":"💬","desc":"大语言模型与对话AI"},
+{"id":"image","name":"图像生成","icon":"🎨","desc":"AI绘画与图像创作"},
+{"id":"video","name":"视频生成","icon":"🎬","desc":"AI视频创作与编辑"},
+{"id":"coding","name":"编程辅助","icon":"💡","desc":"AI代码工具与IDE"},
+{"id":"agent","name":"AI代理","icon":"🤖","desc":"自主任务与工作流"},
+{"id":"office","name":"办公工具","icon":"📝","desc":"办公与生产力AI"},
+{"id":"audio","name":"音频音乐","icon":"🎵","desc":"语音与音乐生成"},
+{"id":"plus","name":"更多精选","icon":"✨","desc":"其他优秀AI工具"}
+];
+var prices={"all":"不限","free":"免费","free+paid":"免费+付费","paid":"付费"};
+var state={category:"all",keyword:"",price:"all",rating:"all",scene:"",favs:[],likes:[],detail:null};
+
+function $(id){var el=document.getElementById(id);if(!el){console.warn("Element #"+id+" not found");return null}return el}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){if(n>=10000)return (n/10000).toFixed(1)+"w";return String(n)}
+function priceClass(p){if(p==="free")return{"cls":"b-free","label":"免费"};if(p==="paid")return{"cls":"b-paid","label":"付费"};return{"cls":"b-freepaid","label":"免费+付费"}}
+function load(){try{var s=localStorage.getItem("ai_nav_favs");if(s)state.favs=JSON.parse(s);var l=localStorage.getItem("ai_nav_likes");if(l)state.likes=JSON.parse(l)}catch(e){}}
+function save(){try{localStorage.setItem("ai_nav_favs",JSON.stringify(state.favs));localStorage.setItem("ai_nav_likes",JSON.stringify(state.likes))}catch(e){}}
+function toast(msg){var c=document.getElementById("toast");var d=document.createElement("div");d.className="toast";d.textContent=msg;c.appendChild(d);setTimeout(function(){d.style.opacity="0";d.style.transform="translateY(-10px)";d.style.transition="all .3s";setTimeout(function(){d.remove()},300)},1800)}
+
+function showPage(name){
+  var pages=document.querySelectorAll(".page");
+  pages.forEach(function(p){p.classList.remove("active")});
+  var target=document.getElementById(name+"Page");
+  if(!target){console.warn("Page #"+name+"Page not found");return}
+  target.classList.add("active");
+  // 移动端底部导航高亮同步
+  document.querySelectorAll(".mob-nav-item").forEach(function(i){
+    i.style.color="#6e7290";i.classList.remove("active");
+    if(i.dataset.page===name){i.style.color="#a78bfa";i.classList.add("active")}
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="home")renderAll();
+  if(name==="fav")renderFavorites();
+  if(name==="rank")renderRank();
+  if(name==="about"){
+    var aboutToolsEl=document.getElementById("aboutTools");
+    if(aboutToolsEl)aboutToolsEl.textContent=tools.length;
+    var aboutCatsEl=document.getElementById("aboutCats");
+    if(aboutCatsEl)aboutCatsEl.textContent=(categories.length-1);
+    var aboutFreeEl=document.getElementById("aboutFree");
+    if(aboutFreeEl)aboutFreeEl.textContent=tools.filter(function(t){return t.price==="free"}).length;
+  }
+}
+
+function filterTools(){
+var kw=state.keyword.trim().toLowerCase();
+return tools.filter(function(t){
+if(state.category!=="all"&&t.category!==state.category)return false;
+if(state.price!=="all"&&t.price!==state.price)return false;
+if(state.rating!=="all"&&t.rating<parseFloat(state.rating))return false;
+if(state.scene&&t.scenes&&t.scenes.indexOf(state.scene)<0)return false;
+if(kw){
+var hay=(t.name+" "+t.en+" "+t.desc+" "+t.tags.join(" ")).toLowerCase();
+if(hay.indexOf(kw)<0)return false;
+}
+return true;
+});
+}
+
+function cardHTML(t){
+var p=priceClass(t.price);
+var fav=state.favs.indexOf(t.id)>=0;
+return '<div class="card" data-id="'+t.id+'">'+
+'<div class="card-header"><div class="card-icon">'+t.icon+'</div>'+
+'<div><div class="card-title">'+esc(t.name)+'</div><div class="card-en">'+esc(t.en)+'</div></div></div>'+
+'<div class="card-desc">'+esc(t.desc)+'</div>'+
+'<div class="card-tags">'+t.tags.slice(0,3).map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join("")+'</div>'+
+'<div class="card-meta"><div><span class="badge '+p.cls+'">'+p.label+'</span> <span class="rating">⭐'+t.rating.toFixed(1)+'</span> <span class="likes">❤'+fmt(t.likes)+'</span></div>'+
+'<div><button class="nav-btn" data-action="detail" data-id="'+t.id+'" style="padding:6px 14px;font-size:12px">查看</button></div></div></div>';
+}
+
+// 搜索联想容器初始化
+var gridEl=document.getElementById("toolGrid");
+if(gridEl){
+  var sugDiv=document.createElement("div");
+  sugDiv.id="searchSuggestions";
+  sugDiv.style.cssText="position:absolute;z-index:100;background:rgba(22,22,42,.98);border:1px solid rgba(124,77,255,.3);border-radius:12px;width:100%;max-width:400px;overflow:hidden;display:none;box-shadow:0 16px 40px rgba(0,0,0,.4)";
+  gridEl.style.position="relative";
+  gridEl.parentElement.style.position="relative";
+  gridEl.parentElement.insertBefore(sugDiv,gridEl);
+}
+
+function renderGrid(){
+var list=filterTools();
+var grid=document.getElementById("toolGrid");
+var hint=document.getElementById("toolCount");
+if(!grid||!hint)return;
+if(list.length===0){
+grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div><div class="empty-title">没有找到匹配的工具</div><div class="empty-desc">试试调整筛选条件或搜索关键词</div></div>';
+hint.innerHTML='共 <strong>0</strong> 个工具';
+return;
+}
+grid.innerHTML=list.map(cardHTML).join("");
+hint.innerHTML='共 <strong>'+list.length+'</strong> 个工具';
+}
+
+function renderDashboard(){
+var d=document.getElementById("dashboard");
+if(!d)return;
+d.innerHTML=categories.map(function(c){
+var count=c.id==="all"?tools.length:tools.filter(function(t){return t.category===c.id}).length;
+return '<div class="dash-card" data-category="'+c.id+'" data-action="cat">'+
+'<span class="dash-icon">'+c.icon+'</span><div class="dash-name">'+esc(c.name)+'</div><div class="dash-desc">'+esc(c.desc)+'</div><div class="dash-count">共 '+count+' 个</div></div>';
+}).join("");
+}
+
+function renderTabs(){
+var d=document.getElementById("categoryTabs");
+if(!d)return;
+d.innerHTML=categories.map(function(c){
+var active=state.category===c.id?"active":"";
+return '<button class="tab '+active+'" data-action="tab" data-category="'+c.id+'">'+c.icon+" "+esc(c.name)+'</button>';
+}).join("");
+}
+
+function renderRank(){
+var list=tools.slice().sort(function(a,b){return b.likes-a.likes});
+var d=document.getElementById("rankContent");
+if(!d)return;
+d.innerHTML=list.slice(0,50).map(function(t,i){
+var rankClass=i===0?"gold":i===1?"silver":i===2?"bronze":"";
+return '<div class="rank-row" data-id="'+t.id+'" data-action="detail">'+
+'<div class="rank-num '+rankClass+'">'+(i+1)+'</div><div class="rank-icon">'+t.icon+'</div>'+
+'<div class="rank-name">'+esc(t.name)+'</div><div class="rank-meta">⭐'+t.rating.toFixed(1)+' ❤'+fmt(t.likes)+'</div></div>';
+}).join("");
+}
+
+function renderTopRank(){
+var rank=document.getElementById("topRank");
+if(!rank)return;
+var topList=tools.slice().sort(function(a,b){return b.likes-a.likes}).slice(0,8);
+rank.innerHTML=topList.map(function(t,i){
+var rc=i===0?"gold":i===1?"silver":i===2?"bronze":"";
+return '<div class="rank-row" data-id="'+t.id+'" data-action="detail"><div class="rank-num '+rc+'">'+(i+1)+'</div><div class="rank-icon">'+t.icon+'</div><div class="rank-name">'+esc(t.name)+'</div><div class="rank-meta">⭐'+t.rating.toFixed(1)+' ❤'+fmt(t.likes)+'</div></div>';
+}).join("");
+}
+
+function renderFavorites(){
+var list=tools.filter(function(t){return state.favs.indexOf(t.id)>=0});
+var d=document.getElementById("favContent");
+var hint=document.getElementById("favCount");
+if(!d||!hint)return;
+hint.textContent="共 "+list.length+" 个";
+if(list.length===0){
+d.innerHTML='<div class="empty"><div class="empty-icon">⭐</div><div class="empty-title">还没有收藏工具</div><div class="empty-desc">浏览首页，点击工具卡片上的收藏按钮开始</div></div>';
+return;
+}
+d.innerHTML='<div class="grid">'+list.map(cardHTML).join("")+'</div>';
+}
+
+function renderDetail(){
+  var t=tools.find(function(x){return x.id===state.detail});
+  if(!t){var detailEl=document.getElementById("detailContent");if(detailEl)detailEl.innerHTML='<div class="empty"><div class="empty-icon">😵</div><div class="empty-title">工具未找到</div><div class="empty-desc">该工具可能已被移除</div></div>';showPage("home");return}
+  var p=priceClass(t.price);
+  var fav=state.favs.indexOf(t.id)>=0;
+  var alts=tools.filter(function(x){return x.category===t.category&&x.id!==t.id}).slice(0,6);
+  var sameCat=tools.filter(function(x){return x.category===t.category&&x.id!==t.id}).slice(0,4);
+  var featureList=t.features.map(function(f){return '<div class="feature-item"><div class="feature-icon">✓</div><div>'+esc(f)+'</div></div>'}).join("");
+  var altList=alts.map(function(a){
+    var ap=priceClass(a.price);
+    return '<div class="alt-card" data-id="'+a.id+'" data-action="detail">'+
+    '<div class="alt-icon">'+a.icon+'</div><div class="alt-info"><div class="alt-name">'+esc(a.name)+'</div><div class="alt-meta">⭐'+a.rating.toFixed(1)+" "+ap.label+'</div></div></div>';
+  }).join("");
+
+  // 解析价格档位（从 price_info 中提取）
+  var priceLines=(t.price_info||"").split("\n").filter(function(l){return l.trim()});
+  var priceTierHtml="";
+  if(priceLines.length>0){
+    priceTierHtml='<div class="price-tier">';
+    priceLines.forEach(function(line){
+      var parts=line.split(/[::：]/);
+      var name=parts[0]?parts[0].trim():"";
+      var detail=parts.slice(1).join(":").trim()||"";
+      if(name && name.length < 30 && detail.length < 60){
+        var isFree=name.indexOf("免费")>=0;
+        var color=isFree?"#6ee7b7":name.indexOf("Plus")>=0||name.indexOf("Pro")>=0||name.indexOf("企业")>=0||name.indexOf("API")>=0||name.indexOf("Max")>=0?"#fbbf24":"#a78bfa";
+        priceTierHtml+='<div class="price-tier-card" style="border-color:'+color+'33"><div class="price-tier-name">'+esc(name)+'</div><div class="price-tier-price" style="color:'+color+'">'+esc(detail)+'</div></div>';
+      }
+    });
+    priceTierHtml+='</div>';
+  }
+
+  // 同类工具对比表（增强版）
+  var compareHtml='<div class="detail-section"><h3 style="margin-top:24px;padding-top:18px;border-top:1px solid rgba(124,77,255,0.12)">🔄 同类工具对比</h3><div class="compare-hint">💡 点击表格任意行查看该工具的详细信息</div><div style="overflow-x:auto;margin-top:12px"><table class="compare-table"><thead><tr><th>工具</th><th style="text-align:center">评分</th><th style="text-align:center">价格</th><th>标签</th></tr></thead><tbody>';
+  sameCat.forEach(function(x){
+    var cp=priceClass(x.price);
+    var cpLabel=cp.label;
+    compareHtml+='<tr data-action="detail" data-id="'+x.id+'"><td><div class="compare-tool"><div class="compare-tool-icon">'+x.icon+'</div><div><div class="compare-tool-name">'+esc(x.name)+'<span class="compare-tool-cat">'+esc(x.en)+'</span></div></div></td><td style="text-align:center"><span class="compare-rating">⭐ '+x.rating.toFixed(1)+'</span></td><td style="text-align:center"><span class="compare-price">'+cpLabel+'</span></td><td><span class="compare-tags">'+esc(x.tags.slice(0,3).join(" · "))+'</span></td></tr>';
+  });
+  compareHtml+='</tbody></table></div></div>';
+
+  var detailEl=document.getElementById("detailContent");
+  if(!detailEl)return;
+  detailEl.innerHTML=
+  '<div class="detail-hero"><div class="detail-top"><div class="detail-icon">'+t.icon+'</div>'+
+  '<div class="detail-info"><div class="detail-name">'+esc(t.name)+'</div>'+
+  '<div class="detail-meta"><span>📦 '+esc(t.en)+'</span><span>⭐ '+t.rating.toFixed(1)+'</span><span>❤ <span id="likeCount">'+fmt(t.likes)+'</span></span><span class="badge '+p.cls+'">'+p.label+'</span></div>'+
+  '<div class="detail-desc">'+esc(t.desc)+'</div>'+
+  '<div class="detail-tags">'+t.tags.map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join("")+'</div>'+
+  '<div class="detail-actions">'+
+  '<a class="btn-primary" href="'+t.url+'" target="_blank" rel="noopener noreferrer" data-action="visit" data-id="'+t.id+'" data-name="'+esc(t.name)+'" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">🚀 打开 '+esc(t.name)+' 官网</a>'+
+  '<button class="btn-secondary '+(fav?"active":"")+'" data-action="fav" data-id="'+t.id+'">'+(fav?"⭐ 已收藏":"☆ 收藏")+'</button>'+
+  '<button class="btn-secondary '+((state.likes&&state.likes.indexOf(t.id)>=0)?"liked":"")+'" data-action="like" data-id="'+t.id+'" id="likeBtn">'+((state.likes&&state.likes.indexOf(t.id)>=0)?"❤️ 已点赞":"👍 点赞")+' <span id="likeNum">'+t.likes+'</span></button>'+
+  '<button class="btn-secondary" data-action="copy" data-id="'+t.id+'" id="copyBtn">🔗 复制链接</button>'+
+  '<button class="btn-secondary" data-action="share" data-id="'+t.id+'" id="shareBtn" style="position:relative">📤 分享</button>'+
+  '</div></div></div></div>'+
+  '<div class="detail-grid"><div>'+
+  '<div class="detail-section"><h3>🎯 核心功能与特性</h3>'+featureList+'</div>'+
+  '<div class="detail-section"><h3>✅ 优势亮点</h3><div class="pros">'+esc(t.pros)+'</div><h3>⚠️ 注意事项</h3><div class="cons">'+esc(t.cons)+'</div></div>'+
+  '</div><div>'+
+  '<div class="detail-section"><h3>💰 价格与订阅方案</h3>'+priceTierHtml+'<div class="price-box" style="margin-top:12px">'+esc(t.price_info)+'</div><a class="price-link" target="_blank" rel="noopener noreferrer" href="'+t.url+'" data-action="visit" data-id="'+t.id+'" data-name="'+esc(t.name)+'">🔗 访问官网获取最新价格：'+esc(t.url)+'</a></div>'+
+  '</div></div>'+
+  compareHtml+
+  '<div class="detail-section"><h3>🧩 你可能还喜欢（同分类工具）</h3><div class="alt-grid">'+altList+'</div></div>';
+
+  // 分享弹窗
+  var sharePop=document.createElement("div");
+  sharePop.className="share-popover hidden";
+  sharePop.id="sharePop";
+  sharePop.innerHTML='<div class="share-title">📤 分享到</div><div class="share-grid"><div class="share-item" data-share="copy"><span>📋</span><span>复制</span></div><div class="share-item" data-share="weibo"><span>📢</span><span>微博</span></div><div class="share-item" data-share="twitter"><span>🐦</span><span>Twitter</span></div><div class="share-item" data-share="wechat"><span>💬</span><span>微信</span></div></div><div class="share-title">🔗 或复制链接</div><div class="share-url"><input type="text" value="'+esc(location.href.split('#')[0])+'#tool/'+t.id+'" readonly><button data-share="copyurl">复制</button></div>';
+  detailEl.appendChild(sharePop);
+
+  // 点赞按钮入场动画
+  var likeBtnEl=document.getElementById("likeBtn");
+  if(likeBtnEl){
+    likeBtnEl.addEventListener("click",function(){
+      likeBtnEl.classList.add("like-burst");
+      setTimeout(function(){likeBtnEl.classList.remove("like-burst")},600);
+    });
+  }
+}
+
+function aiAddMsg(text,isUser){
+var m=document.getElementById("aiMessages");
+if(!m)return;
+var d=document.createElement("div");d.className="ai-msg "+(isUser?"user":"assistant");d.textContent=text;
+m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+// AI 助手：增强版关键词匹配 + 对话状态
+var aiState={context:[],lastCategory:null,turn:0};
+function aiReset(){aiState={context:[],lastCategory:null,turn:0};var m=document.getElementById("aiMessages");if(m)m.innerHTML="";aiGreet()}
+function aiGreet(){setTimeout(function(){aiAddMsg("你好！我是 AI 工具导航助手 🤖\n\n我可以帮你：\n• 按用途推荐工具（如「写代码的AI」「画画的AI」）\n• 按场景筛选（如「学生用」「企业部署」）\n• 介绍具体工具的功能和价格\n\n你可以直接输入需求，或点击下方快捷标签～",false)},300)}
+function aiAnswer(q){
+  var query=q.trim().toLowerCase();
+  aiState.turn+=1;
+  aiState.context.push(query);
+  if(aiState.context.length>5)aiState.context.shift();
+  
+  // 分类关键词（更精细）
+  var categoryMap={
+    "text":["聊天","对话","写作","翻译","问答","问我","助手","聊天机器人","gpt","claude","kimi","豆包","通义","文心","deepseek","gemini","写作","润色","摘要","总结","文案"],
+    "image":["画画","绘画","图像","图片","logo","设计","艺术","插画","midjourney","stable","dall","ideogram","图像生成","生成图","制图"],
+    "video":["视频","短片","电影","广告","视频生成","合成","runway","pika","luma","视频创作","动图"],
+    "coding":["编程","代码","程序员","开发","写代码","coder","github copilot","cursor","codeium","编程助手","代码生成","bug","调试"],
+    "agent":["代理","工作流","自动化","任务","智能体","agent","autonomous","automation"],
+    "office":["办公","文档","ppt","表格","excel","word","slide","note","wps","notion","笔记","效率","会议","纪要"],
+    "audio":["音乐","音频","语音","声音","作曲","歌","tts","音乐生成","配音","suno","udio"]
+  };
+  
+  // 场景关键词
+  var sceneMap={
+    "beginner":["新手","入门","学生","初学者","免费试试","免费体验","小白","零基础"],
+    "chinese":["中文","国产","国内","中文理解","中文模型","本土","百度","阿里","字节","月之暗面"],
+    "developer":["开发者","程序员","开发","工程师","api","私有化","开源","本地部署"],
+    "opensource":["开源","免费商用","mit","开源协议","本地部署","开源模型"],
+    "creator":["创作者","设计师","艺术家","创作","内容","up主","up主","设计师","自媒体"],
+    "enterprise":["企业","团队","公司","商业","商用","部署","私有化","企业级","sla","企业版"]
+  };
+  
+  // 分类识别
+  var matchedCategory=null;
+  var matchedScore=0;
+  Object.keys(categoryMap).forEach(function(cat){
+    var score=0;
+    categoryMap[cat].forEach(function(kw){
+      if(query.indexOf(kw)>=0)score++;
+    });
+    if(score>matchedScore){matchedScore=score;matchedCategory=cat}
+  });
+  
+  // 场景识别
+  var matchedScene=null;
+  var sceneScore=0;
+  Object.keys(sceneMap).forEach(function(sc){
+    var sc2=0;
+    sceneMap[sc].forEach(function(kw){
+      if(query.indexOf(kw)>=0)sc2++;
+    });
+    if(sc2>sceneScore){sceneScore=sc2;matchedScene=sc}
+  });
+  
+  // 特殊问题识别
+  if(query.indexOf("价格")>=0||query.indexOf("多少钱")>=0||query.indexOf("付费")>=0){
+    var paidTools=tools.filter(function(t){return t.price!=="free"}).slice(0,6);
+    return "💰 付费工具的价格概览（点击工具卡片查看详细档位）：\n\n"+paidTools.map(function(t){return t.icon+" "+t.name+"\n  ¥ "+t.price_info.split("\n")[0].replace(/^\S+/,"").trim()}).join("\n\n");
+  }
+  if(query.indexOf("对比")>=0||query.indexOf("哪个好")>=0||query.indexOf("比较")>=0){
+    return "🤔 工具对比建议：\n\n• ChatGPT vs Claude：模型能力接近，Claude 长文档更强\n• Midjourney vs Stable Diffusion：MJ 易用性好，SD 开源可本地部署\n• 国产三强：通义千问/文心一言/豆包，中文表现都很出色\n• DeepSeek：开源 + API 性价比之王\n\n如需更精细对比，请告诉我你的具体使用场景～";
+  }
+  if(query.indexOf("免费")>=0||query.indexOf("不花钱")>=0||query.indexOf("0元")>=0){
+    var free=tools.filter(function(t){return t.price==="free"}).slice(0,8);
+    return "🎁 以下 AI 工具提供免费版本或完全免费：\n\n"+free.map(function(t,i){return (i+1)+". "+t.icon+" "+t.name+"（⭐"+t.rating.toFixed(1)+"）\n   "+t.desc.split("\n")[0]}).join("\n\n")+"\n\n✨ 点击工具卡片查看每个工具的免费额度和功能限制。";
+  }
+  if(query.indexOf("学生")>=0||query.indexOf("教育")>=0||query.indexOf("学习")>=0){
+    var edu=[4,8,7,5].map(function(i){return tools.find(function(t){return t.id===i})}).filter(Boolean);
+    return "🎓 学生/学习推荐工具：\n\n"+edu.map(function(t){return t.icon+" "+t.name+"\n  教育优惠："+(t.price_info.indexOf("教育")>=0?"✅ 有教育优惠":"免费可用")}).join("\n\n")+"\n\n💡 学术研究推荐：Kimi（长文档）、Perplexity（搜索）、DeepSeek（推理）";
+  }
+  if(query.indexOf("编程")>=0||query.indexOf("代码")>=0||query.indexOf("写程序")>=0){
+    var devs=tools.filter(function(t){return t.category==="coding"||(t.features&&t.features.some(function(f){return f.indexOf("编程")>=0||f.indexOf("代码")>=0||f.indexOf("代码")>=0}))}).slice(0,6);
+    return "💻 编程辅助工具推荐：\n\n"+devs.map(function(t,i){return (i+1)+". "+t.icon+" "+t.name+"\n   "+t.desc.split("\n")[0]}).join("\n\n")+"\n\n📌 代码辅助场景推荐：GitHub Copilot（IDE 集成）、Cursor（AI 编辑器）、DeepSeek（推理）";
+  }
+  
+  // 分类推荐（按识别的分类）
+  var matched=[];
+  if(matchedCategory){
+    matched=tools.filter(function(t){return t.category===matchedCategory}).slice(0,6);
+  }
+  if(matchedScene&&matched.length===0){
+    matched=tools.filter(function(t){return t.scenes&&t.scenes.indexOf(matchedScene)>=0}).slice(0,6);
+  }
+  
+  // 上下文记忆：用户问"还有吗"或"更多"
+  if((query.indexOf("还有")>=0||query.indexOf("更多")>=0||query.indexOf("其他")>=0)&&aiState.lastCategory){
+    matched=tools.filter(function(t){return t.category===aiState.lastCategory}).slice(6,12);
+    if(matched.length>0){
+      return "📂 再给你一些同类型工具：\n\n"+matched.map(function(t,i){return (i+1)+". "+t.icon+" "+t.name}).join("\n")+"\n\n想了解哪一个？直接告诉我工具名称即可。";
+    }
+  }
+  
+  if(matchedCategory)aiState.lastCategory=matchedCategory;
+  
+  if(matched.length>0){
+    var catLabel=matchedCategory?(categoryMap[matchedCategory]?matchedCategory[0].toUpperCase()+matchedCategory.slice(1)+"类":""):"热门";
+    return "根据你的需求「"+q+"」，为你推荐"+catLabel+"工具：\n\n"+matched.map(function(t,i){return (i+1)+". "+t.icon+" "+t.name+"（⭐"+t.rating.toFixed(1)+" "+(t.price==="free"?"免费":"付费")+"）\n   "+t.desc.split("\n")[0]}).join("\n\n")+
+    "\n\n💡 你可以：\n• 点击左下角返回首页，搜索或点击卡片查看详情\n• 问我「对比 X 和 Y」了解差异\n• 说「还有吗」获取更多推荐";
+  }
+  
+  // 默认：热门推荐 + 引导提问
+  var top=tools.slice().sort(function(a,b){return b.likes-a.likes}).slice(0,5);
+  return "我不太确定你的需求 😊 可以试试以下热门工具，或告诉我更具体的使用场景：\n\n"+top.map(function(t,i){return (i+1)+". "+t.icon+" "+t.name}).join("\n")+
+  "\n\n例如：「我是学生，需要免费的写作工具」「帮我推荐画画的AI」「可以本地部署的模型有哪些？」";
+}
+
+function renderFAQ(){
+var faqs=[
+{q:"AI工具导航如何使用？",a:"在首页可以按分类浏览、搜索工具。点击卡片或查看按钮进入详情页。支持收藏、筛选、排序等功能。"},
+{q:"这些工具有免费的吗？",a:"有，许多顶级AI工具提供免费版本（如 Gemini、豆包、Llama、Stable Diffusion 等）。您可以使用 '价格' 筛选器来只看免费工具。"},
+{q:"我应该如何选择合适的工具？",a:"根据您的需求：写作对话选文本类（ChatGPT、Claude），画图选图像类（Midjourney、Stable Diffusion），编程选代码类（Cursor、Copilot），音乐选音频类（Suno、ElevenLabs）。"},
+{q:"工具数据是否会更新？",a:"AI领域发展迅速本站会持续关注并更新工具信息。您的收藏会保存在浏览器本地存储中，方便下次访问。"},
+{q:"AI助手如何帮我推荐？",a:"点击右下角的 💬 按钮，输入您的需求（如 '免费AI绘画工具'），我会为您推荐合适的工具。"},
+{q:"为什么收藏没有了？",a:"收藏保存在浏览器本地。如果清除浏览器数据、更换浏览器或设备，可能需要重新收藏。"}
+];
+var container=document.getElementById("faqContainer");
+if(!container)return;
+container.innerHTML=faqs.map(function(f,i){
+return '<div class="faq-item"><div class="faq-q">'+esc(f.q)+' <span>+</span></div><div class="faq-a"><p>'+esc(f.a)+'</p></div></div>';
+}).join("");
+
+var qs=document.querySelectorAll(".faq-q");
+qs.forEach(function(q){q.addEventListener("click",function(){q.parentElement.classList.toggle("expanded")})});
+}
+
+function renderAll(){
+  try{
+    var statsEl=document.getElementById("statTotal");
+    if(statsEl)statsEl.textContent=tools.length;
+    var catsEl=document.getElementById("statCats");
+    if(catsEl)catsEl.textContent=(categories.length-1);
+    var freeEl=document.getElementById("statFree");
+    if(freeEl)freeEl.textContent=tools.filter(function(t){return t.price==="free"}).length;
+    var footerEl=document.getElementById("footerTotal");
+    if(footerEl)footerEl.textContent=tools.length;
+    var favCountEl=document.getElementById("favCount");
+    if(favCountEl)favCountEl.textContent="共 "+state.favs.length+" 个";
+
+    // 搜索联想（增强版：历史记录 + 热门推荐 + 工具名匹配）
+    var searchInputs=[document.getElementById("searchInput"),document.getElementById("heroSearch")].filter(Boolean);
+    searchInputs.forEach(function(inp){
+      var sug=document.createElement("div");
+      sug.className="search-suggest hidden";
+      sug.id="suggest_"+inp.id;
+      var parent=inp.parentNode;
+      if(parent&&parent.style){parent.style.position="relative";}
+      if(parent){parent.appendChild(sug);}
+
+      inp.addEventListener("focus",function(){updateSuggest(sug,inp.value);sug.classList.remove("hidden");});
+      inp.addEventListener("blur",function(){setTimeout(function(){sug.classList.add("hidden");},200);});
+      inp.addEventListener("input",function(){updateSuggest(sug,inp.value);});
+
+      sug.addEventListener("click",function(e){
+        if(e.target.classList.contains("suggest-item")){
+          inp.value=e.target.textContent.trim();
+          state.keyword=inp.value;renderGrid();
+          saveSearchHistory(inp.value);
+          sug.classList.add("hidden");
+        }else if(e.target.classList.contains("suggest-clear")){
+          clearSearchHistory();
+          updateSuggest(sug,"");
+        }
+      });
+    });
+
+    // 分类点击关闭搜索联想
+    var cats=document.querySelectorAll(".category-item,.filter-item");
+    cats.forEach(function(c){c.addEventListener("click",function(){var s=document.querySelectorAll(".search-suggest");s.forEach(function(x){x.classList.add("hidden");});});});
+
+    renderTopRank();
+    renderFAQ();
+    renderDashboard();
+    renderTabs();
+    renderGrid();
+
+    var quickBox=document.getElementById("aiQuick");
+    if(quickBox)quickBox.innerHTML=["推荐免费AI工具","推荐AI绘画工具","AI编程工具推荐","中文AI助手","热门工具排行","帮助"].map(function(x){return '<button class="ai-quick">'+x+'</button>'}).join("");
+  }catch(e){console.error("renderAll error:",e)}
+}
+
+// 搜索历史（全局作用域）
+var searchHistory=[];
+try{var sh=localStorage.getItem("ai_nav_search_history");if(sh)searchHistory=JSON.parse(sh);}catch(e){}
+function saveSearchHistory(kw){
+  kw=(kw||"").trim();if(!kw)return;
+  searchHistory=searchHistory.filter(function(x){return x.toLowerCase()!==kw.toLowerCase();});
+  searchHistory.unshift(kw);
+  if(searchHistory.length>8)searchHistory=searchHistory.slice(0,8);
+  try{localStorage.setItem("ai_nav_search_history",JSON.stringify(searchHistory));}catch(e){}
+}
+function clearSearchHistory(){searchHistory=[];try{localStorage.removeItem("ai_nav_search_history");}catch(e){}}
+function updateSuggest(sugEl,kw){
+  if(!sugEl)return;
+  kw=(kw||"").trim().toLowerCase();
+  var html="";
+  // 热门关键词（静态推荐）
+  var hotKeywords=["ChatGPT","Midjourney","Claude","免费AI","代码助手","图像生成","视频生成","音乐生成","国产大模型","编程工具","AI搜索","智能体","语音合成","AI写作","学术研究"];
+  // 如果有输入，过滤匹配；否则展示推荐+历史
+  if(kw){
+    var matched=hotKeywords.filter(function(k){return k.toLowerCase().indexOf(kw)>=0;}).slice(0,12);
+    if(matched.length>0){
+      html+='<div class="suggest-section"><div class="suggest-label">🔥 热门工具</div><div class="suggest-list">'+matched.map(function(m){return '<div class="suggest-item">'+esc(m)+'</div>'}).join("")+'</div></div>';
+    }
+    // 也搜索工具名匹配
+    var toolMatches=tools.filter(function(t){return t.name.toLowerCase().indexOf(kw)>=0||(t.en&&t.en.toLowerCase().indexOf(kw)>=0)||(t.tags&&t.tags.some(function(tag){return tag.toLowerCase().indexOf(kw)>=0;}));}).slice(0,6);
+    if(toolMatches.length>0){
+      html+='<div class="suggest-section"><div class="suggest-label">🎯 相关工具</div><div class="suggest-list">'+toolMatches.map(function(t){return '<div class="suggest-item">'+esc(t.icon+" "+t.name)+'</div>'}).join("")+'</div></div>';
+    }
+    if(!html){html='<div class="suggest-empty">🔍 未找到匹配的建议，按回车搜索</div>';}
+  }else{
+    // 历史记录
+    if(searchHistory.length>0){
+      html+='<div class="suggest-section"><div style="display:flex;align-items:center"><div class="suggest-label">⏰ 搜索历史</div><button class="suggest-clear">清除</button></div><div class="suggest-list">'+searchHistory.map(function(h){return '<div class="suggest-item history">'+esc(h)+'</div>'}).join("")+'</div></div>';
+    }
+    // 热门推荐
+    html+='<div class="suggest-section"><div class="suggest-label">🔥 热门搜索</div><div class="suggest-list">'+hotKeywords.slice(0,12).map(function(m){return '<div class="suggest-item">'+esc(m)+'</div>'}).join("")+'</div></div>';
+  }
+  sugEl.innerHTML=html;
+}
+
+function attachEvents(){
+document.addEventListener("click",function(e){
+var el=e.target;
+while(el&&el!==document){
+if(el.dataset&&el.dataset.action){
+var act=el.dataset.action;
+var id=el.dataset.id?parseInt(el.dataset.id,10):null;
+if(act==="detail"||!act){
+if(id){state.detail=id;renderDetail();showPage("detail")}
+}
+if(act==="visit"&&id){
+  // <a target="_blank"> 已原生新标签打开，这里只负责埋点 + 状态提示
+  var name=el.dataset.name||"官网";
+  window.aiAnalytics&&window.aiAnalytics.track("tool_visit",{category:"interaction",label:name,tool_id:id});
+  toast("🚀 正在打开 "+name+"...");
+}
+if(act==="fav"&&id){
+  var t=tools.find(function(x){return x.id===id});
+  if(t){
+    window.aiAnalytics.track("tool_fav",{category:"interaction",label:t.name,tool_id:id});
+  }
+  var idx=state.favs.indexOf(id);
+  if(idx>=0){state.favs.splice(idx,1);toast("已取消收藏")}
+  else{state.favs.push(id);toast("⭐ 已收藏："+tools.find(function(x){return x.id===id}).name)}
+  save();
+  if(state.detail===id)renderDetail();
+  renderFavorites();
+}
+if(act==="like"&&id){
+  var t=tools.find(function(x){return x.id===id});
+  if(t){
+    // 防刷：检查是否已点赞
+    if(!state.likes)state.likes=[];
+    if(state.likes.indexOf(id)>=0){
+      toast("✨ 你已点赞过 " + t.name + "，谢谢支持！");
+      return;
+    }
+    t.likes+=1;
+    state.likes.push(id);
+    save();
+    var likeNumEl=document.getElementById("likeNum");
+    var likeCountEl=document.getElementById("likeCount");
+    var likeBtnEl=document.getElementById("likeBtn");
+    if(likeNumEl)likeNumEl.textContent=t.likes;
+    if(likeCountEl)likeCountEl.textContent=fmt(t.likes);
+    if(likeBtnEl){
+      likeBtnEl.textContent="❤️ 已点赞 "+t.likes;
+      likeBtnEl.classList.add("liked","like-burst");
+      setTimeout(function(){likeBtnEl.classList.remove("like-burst")},600);
+    }
+    window.aiAnalytics&&window.aiAnalytics.track("tool_like",{category:"interaction",label:t.name,tool_id:id});
+    toast("👍 已为「"+t.name+"」点赞！(总计 "+t.likes+")");
+  }
+  return;
+}
+if(act==="copy"&&id){
+  var t=tools.find(function(x){return x.id===id});
+  if(t){
+    window.aiAnalytics.track("tool_copy",{category:"interaction",label:t.name,tool_id:id});
+    var ta=document.createElement("textarea");ta.value=t.url;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("🔗 已复制链接")}catch(err){toast(t.url)}
+    ta.remove();
+  }
+}
+if(act==="share"&&id){
+  var pop=document.getElementById("sharePop");
+  if(pop)pop.classList.toggle("hidden");
+  var shBtn=document.getElementById("shareBtn");
+  if(shBtn){
+    // 点击其他地方关闭
+    setTimeout(function(){
+      document.addEventListener("click",function closeShare(e){
+        var p=document.getElementById("sharePop");
+        var b=document.getElementById("shareBtn");
+        if(p&&!p.contains(e.target)&&b&&!b.contains(e.target)){
+          p.classList.add("hidden");
+          document.removeEventListener("click",closeShare);
+        }
+      });
+    },10);
+  }
+}
+// 分享弹窗内按钮
+if(el.dataset&&el.dataset.share){
+  var toolId=state.detail;
+  var toolItem=tools.find(function(x){return x.id===toolId});
+  var shareText=toolItem?("发现了一个超棒的AI工具："+toolItem.name+"（⭐"+toolItem.rating.toFixed(1)+"）"+" - "+toolItem.desc.substring(0,50)+"... 详见："):"发现了一个超棒的AI工具导航网站：";
+  var shareUrl=location.href.split('#')[0]+"#tool/"+(toolId||"");
+
+  if(el.dataset.share==="copy"||el.dataset.share==="copyurl"){
+    var shareInput=document.querySelector("#sharePop input");
+    if(shareInput){
+      shareInput.select();
+      try{document.execCommand("copy");toast("✅ 链接已复制到剪贴板")}
+      catch(err){toast("✅ "+shareUrl)}
+    }else{toast("✅ 链接已复制")}
+    var sp=document.getElementById("sharePop");
+    if(sp)sp.classList.add("hidden");
+  }else if(el.dataset.share==="weibo"){
+    window.open("https://service.weibo.com/share/share.php?url="+encodeURIComponent(shareUrl)+"&title="+encodeURIComponent(shareText),"_blank");
+  }else if(el.dataset.share==="twitter"){
+    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText)+"&url="+encodeURIComponent(shareUrl),"_blank");
+  }else if(el.dataset.share==="wechat"){
+    toast("📲 请截图分享到微信（或复制链接发送）");
+  }
+}
+if(act==="tab"&&el.dataset.category){state.category=el.dataset.category;state.scene="";renderAll();window.scrollTo({top:document.getElementById("toolGrid").offsetTop-100,behavior:"smooth"})}
+if(act==="cat"&&el.dataset.category){state.category=el.dataset.category;renderAll();window.scrollTo({top:document.getElementById("toolGrid").offsetTop-100,behavior:"smooth"})}
+return;
+}
+if(el.dataset&&el.dataset.id&&!el.dataset.action){
+var id=parseInt(el.dataset.id,10);
+if(id&&el.classList.contains("card")){state.detail=id;renderDetail();showPage("detail");return}
+if(id&&el.classList.contains("rank-row")){state.detail=id;renderDetail();showPage("detail");return}
+if(id&&el.classList.contains("alt-card")){state.detail=id;renderDetail();showPage("detail");return}
+}
+if(el.classList&&el.classList.contains("scene-card")&&el.dataset.scene){
+state.scene=el.dataset.scene;state.category="all";renderAll();
+window.scrollTo({top:document.getElementById("toolGrid").offsetTop-100,behavior:"smooth"});
+return;
+}
+if(el.classList&&el.classList.contains("faq-q")){return}
+el=el.parentNode;
+}
+});
+
+document.addEventListener("click",function(e){
+if(e.target.classList&&e.target.classList.contains("filter-btn")){
+var p=e.target.dataset.price,r=e.target.dataset.rating;
+if(p){state.price=p;document.querySelectorAll('[data-price]').forEach(function(b){b.classList.toggle("active",b.dataset.price===p)})}
+if(r){state.rating=r;document.querySelectorAll('[data-rating]').forEach(function(b){b.classList.toggle("active",b.dataset.rating===r)})}
+renderGrid();
+}
+});
+
+var searchTimer=null;
+function doSearch(v){state.keyword=v||"";saveSearchHistory(v);renderGrid()}
+var sInput=document.getElementById("searchInput");var hInput=document.getElementById("heroSearch");
+if(sInput)sInput.addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){doSearch(sInput.value);if(hInput)hInput.value=sInput.value},250)});
+if(hInput)hInput.addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){doSearch(hInput.value);if(sInput)sInput.value=hInput.value},250)});
+
+if(document.getElementById("logoBtn"))document.getElementById("logoBtn").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("navHome"))document.getElementById("navHome").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("navFav"))document.getElementById("navFav").addEventListener("click",function(){showPage("fav")});
+if(document.getElementById("navRank"))document.getElementById("navRank").addEventListener("click",function(){showPage("rank")});
+if(document.getElementById("backBtn"))document.getElementById("backBtn").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("backBtnFav"))document.getElementById("backBtnFav").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("backBtnRank"))document.getElementById("backBtnRank").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("backBtnPolicy"))document.getElementById("backBtnPolicy").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("backBtnTerms"))document.getElementById("backBtnTerms").addEventListener("click",function(){showPage("home")});
+if(document.getElementById("backBtnAbout"))document.getElementById("backBtnAbout").addEventListener("click",function(){showPage("home")});
+
+// 移动端底部导航
+document.querySelectorAll(".mob-nav-item").forEach(function(item){
+  item.addEventListener("click",function(){
+    var p=item.dataset.page;
+    document.querySelectorAll(".mob-nav-item").forEach(function(i){i.style.color="#6e7290";i.classList.remove("active")});
+    item.style.color="#a78bfa";item.classList.add("active");
+    showPage(p);
+  });
+});
+
+var aiBtn=document.getElementById("aiBtn"),aiPanel=document.getElementById("aiPanel"),aiClose=document.getElementById("aiClose"),aiInput=document.getElementById("aiInput"),aiSend=document.getElementById("aiSend");
+if(aiBtn)aiBtn.addEventListener("click",function(){
+  var wasHidden=aiPanel.style.display!=="flex";
+  aiPanel.style.display="flex";
+  if(wasHidden){
+    setTimeout(function(){aiInput.focus();aiGreet()},300);
+  }
+});
+if(aiClose)aiClose.addEventListener("click",function(){aiPanel.style.display="none";aiReset()});
+function sendAI(){if(!aiInput.value.trim())return;aiAddMsg(aiInput.value,true);var reply=aiAnswer(aiInput.value);setTimeout(function(){aiAddMsg(reply,false)},400);aiInput.value=""}
+if(aiSend)aiSend.addEventListener("click",sendAI);
+if(aiInput)aiInput.addEventListener("keydown",function(e){if(e.key==="Enter")sendAI()});
+document.addEventListener("click",function(e){
+if(e.target.classList&&e.target.classList.contains("ai-quick")){
+aiAddMsg(e.target.textContent,true);setTimeout(function(){aiAddMsg(aiAnswer(e.target.textContent),false)},400);
+}
+});
+
+var backTop=document.getElementById("backTop");
+if(backTop){
+window.addEventListener("scroll",function(){backTop.style.display=window.scrollY>400?"flex":"none"});
+backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+}
+}
+
+// === URL路由系统 ===
+var currentRoute={page:'home',params:[]};
+function parseRoute(){
+  var hash=window.location.hash||'#/home';
+  var parts=hash.slice(1).split('/');
+  return {
+    path:hash,
+    page:parts[1]||'home',
+    params:parts.slice(2)
+  };
+}
+function navigateTo(hash){window.location.hash=hash;}
+function handleRoute(){
+  var route=parseRoute();
+  var page=route.page;
+  var params=route.params;
+  
+  // 避免重复渲染
+  if(currentRoute.page===page&&JSON.stringify(currentRoute.params)===JSON.stringify(params))return;
+  currentRoute={page:page,params:params};
+  
+  switch(page){
+    case 'home':
+      showPage('home');
+      break;
+    case 'fav':
+      showPage('fav');
+      break;
+    case 'rank':
+      showPage('rank');
+      break;
+    case 'tool':
+      if(params[0]){
+        var id=parseInt(params[0],10);
+        if(id&&!isNaN(id)){
+          var t=tools.find(function(x){return x.id===id;});
+          if(t){
+            state.detail=id;
+            renderDetail();
+            showPage('detail');
+            return;
+          }
+        }
+      }
+      showPage('home');
+      break;
+    case 'policy':
+      showPage('policy');
+      break;
+    case 'terms':
+      showPage('terms');
+      break;
+    case 'about':
+      showPage('about');
+      break;
+    default:
+      showPage('home');
+  }
+}
+window.addEventListener('hashchange',handleRoute);
+
+// 修改页面跳转时更新URL
+var originalShowPage=showPage;
+showPage=function(page){
+  originalShowPage(page);
+  var newHash='#/'+page;
+  if(page==='detail'&&state.detail){newHash='#/tool/'+state.detail;}
+  if(window.location.hash!==newHash){window.location.hash=newHash;}
+};
+
+// 修改详情页返回按钮，支持返回上一页
+if(document.getElementById("backBtn"))document.getElementById("backBtn").addEventListener("click",function(){
+  history.back();
+});
+
+load();
+attachEvents();
+renderAll();
+// 初始路由处理
+handleRoute();
+})();
+</script>
+</body>
+</html>
