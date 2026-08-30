@@ -1,0 +1,39 @@
+# AI 工具索引 V2
+
+一个从结构化数据生成的静态 AI 工具知识库。V2 将工具记录、数据校验和网页构建分离，并删除了无来源的点赞、评分与详细价格展示。
+
+## 当前边界
+
+- `data/tools.json` 中 50 条记录由 V1 页面迁移而来。
+- 尚未逐条重新核验的记录标记为 `needs_verification`，网页会明确显示“待核验”。
+- `source_url` 当前多数指向官网；后续核验时应填写支撑具体功能说明的官方产品页。
+- 本项目不自动宣称价格、评分或功能保持最新。
+
+## 数据字段
+
+每条记录包含名称、英文名、分类、价格模式、场景、标签、简介、功能、官网、来源、核验日期和状态。正式标记 `verified` 前，必须填写 `verified_at`。
+
+## 构建
+
+```bash
+python3 scripts/validate_data.py
+python3 build_site.py
+python3 -m unittest discover -s tests -v
+python3 run_server.py
+```
+
+然后访问 `http://localhost:8080`。兼容入口 `python3 gen_html.py` 与正式构建命令效果一致。
+
+删除 `index.html` 后再次执行 `python3 build_site.py`，仍可从 `data/tools.json` 完整生成网站。
+
+## 更新流程
+
+1. 在 `data/tools.json` 新增或修改记录。
+2. 使用官方产品页核验易变化信息，并更新 `source_url`、`verified_at`、`status`。
+3. 执行数据校验和单元测试。
+4. 重新生成 `index.html` 并在桌面、移动端检查搜索、筛选、收藏和对比。
+5. 在版本记录中说明新增、更新、归档和仍待核验的项目。
+
+## 隐私
+
+收藏只保存在浏览器 `localStorage`，不会上传服务器。网站为纯静态构建，不包含账号、支付和在线数据库。

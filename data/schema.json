@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Tool Catalogue",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "english_name", "category", "price_mode", "summary", "official_url", "source_url", "verified_at", "status"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "english_name": { "type": "string", "minLength": 1 },
+      "icon": { "type": "string" },
+      "category": { "type": "string", "minLength": 1 },
+      "price_mode": { "enum": ["free", "paid", "free+paid", "unknown"] },
+      "scenes": { "type": "array", "items": { "type": "string" } },
+      "tags": { "type": "array", "items": { "type": "string" } },
+      "summary": { "type": "string", "minLength": 1 },
+      "features": { "type": "array", "items": { "type": "string" } },
+      "official_url": { "type": "string", "format": "uri" },
+      "source_url": { "type": "string", "format": "uri" },
+      "verified_at": { "type": ["string", "null"], "format": "date" },
+      "status": { "enum": ["verified", "needs_verification", "archived"] }
+    },
+    "additionalProperties": false
+  }
+}

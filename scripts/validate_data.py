@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Validate the public AI tool catalogue using only Python's standard library."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ALLOWED_PRICE_MODES = {"free", "paid", "free+paid", "unknown"}
+ALLOWED_STATUSES = {"verified", "needs_verification", "archived"}
+REQUIRED_FIELDS = {
+    "id", "name", "english_name", "category", "price_mode", "summary",
+    "official_url", "source_url", "verified_at", "status",
+}
+
+
+def _valid_http_url(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    parsed = urlparse(value)
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+
+
+def validate_tools(tools: object) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not isinstance(tools, list):
+        return ["root: expected an array"], warnings
+
+    ids: set[object] = set()
+    names: set[str] = set()
+    urls: set[str] = set()
+    for index, tool in enumerate(tools):
+        label = f"tools[{index}]"
+        if not isinstance(tool, dict):
+            errors.append(f"{label}: expected an object")
+            continue
+
+        missing = sorted(REQUIRED_FIELDS - tool.keys())
+        if missing:
+            errors.append(f"{label}: missing fields: {', '.join(missing)}")
+
+        tool_id = tool.get("id")
+        if not isinstance(tool_id, int) or tool_id <= 0:
+            errors.append(f"{label}.id: expected a positive integer")
+        elif tool_id in ids:
+            errors.append(f"{label}.id: duplicate id {tool_id}")
+        ids.add(tool_id)
+
+        name = str(tool.get("name") or "").strip()
+        if not name:
+            errors.append(f"{label}.name: cannot be empty")
+        elif name.casefold() in names:
+            errors.append(f"{label}.name: duplicate name {name}")
+        names.add(name.casefold())
+
+        official_url = tool.get("official_url")
+        source_url = tool.get("source_url")
+        if not _valid_http_url(official_url):
+            errors.append(f"{label}.official_url: invalid HTTP(S) URL")
+        elif official_url in urls:
+            warnings.append(f"{label}.official_url: reused URL {official_url}")
+        urls.add(str(official_url))
+        if not _valid_http_url(source_url):
+            errors.append(f"{label}.source_url: invalid HTTP(S) URL")
+
+        if tool.get("price_mode") not in ALLOWED_PRICE_MODES:
+            errors.append(f"{label}.price_mode: unsupported value {tool.get('price_mode')!r}")
+        if tool.get("status") not in ALLOWED_STATUSES:
+            errors.append(f"{label}.status: unsupported value {tool.get('status')!r}")
+
+        verified_at = tool.get("verified_at")
+        if verified_at is not None:
+            try:
+                parsed_date = date.fromisoformat(verified_at)
+                if parsed_date > date.today():
+                    errors.append(f"{label}.verified_at: cannot be in the future")
+            except (TypeError, ValueError):
+                errors.append(f"{label}.verified_at: expected YYYY-MM-DD or null")
+        if tool.get("status") == "verified" and verified_at is None:
+            errors.append(f"{label}: verified items require verified_at")
+        if verified_at is None:
+            warnings.append(f"{label}: content still needs source verification")
+
+        for field in ("tags", "scenes", "features"):
+            value = tool.get(field, [])
+            if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+                errors.append(f"{label}.{field}: expected an array of strings")
+
+    return errors, warnings
+
+
+def load_tools(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate AI tool catalogue data")
+    parser.add_argument("path", nargs="?", default="data/tools.json")
+    args = parser.parse_args()
+    path = Path(args.path)
+    tools = load_tools(path)
+    errors, warnings = validate_tools(tools)
+    for warning in warnings:
+        print(f"WARNING {warning}")
+    for error in errors:
+        print(f"ERROR {error}")
+    print(f"Validated {len(tools)} tools: {len(errors)} error(s), {len(warnings)} warning(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

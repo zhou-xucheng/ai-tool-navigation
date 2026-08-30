@@ -1,0 +1,1546 @@
+[
+  {
+    "id": 1,
+    "name": "ChatGPT",
+    "english_name": "ChatGPT",
+    "icon": "🤖",
+    "category": "text",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "大模型",
+      "对话AI",
+      "写作",
+      "翻译",
+      "多模态"
+    ],
+    "summary": "OpenAI 推出的最具代表性的 AI 聊天机器人，基于 GPT-4o 多模态大模型构建。",
+    "features": [
+      "GPT-4o多模态模型，支持图像/音频理解",
+      "自定义指令与自定义GPT（Custom GPTs）",
+      "丰富的第三方插件生态",
+      "移动端APP体验优秀，支持语音对话",
+      "联网搜索与文件分析功能"
+    ],
+    "official_url": "https://chat.openai.com",
+    "source_url": "https://chat.openai.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 2,
+    "name": "Claude",
+    "english_name": "Claude",
+    "icon": "🧠",
+    "category": "text",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner",
+      "chinese"
+    ],
+    "tags": [
+      "大模型",
+      "Anthropic",
+      "对话AI",
+      "写作",
+      "长文本"
+    ],
+    "summary": "Anthropic 推出的 AI 助手，以超长上下文窗口（200K tokens）和安全对齐著称。",
+    "features": [
+      "Claude 3.5 Sonnet/Opus 多模态模型",
+      "200K超长上下文窗口",
+      "优秀的长文写作、摘要、分析能力",
+      "支持图片/PDF/代码文件分析",
+      "隐私保护与安全合规优秀"
+    ],
+    "official_url": "https://claude.ai",
+    "source_url": "https://claude.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 3,
+    "name": "Gemini",
+    "english_name": "Gemini",
+    "icon": "💎",
+    "category": "text",
+    "price_mode": "free",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "大模型",
+      "Google",
+      "多模态",
+      "搜索",
+      "免费"
+    ],
+    "summary": "Google 推出的多模态 AI 助手，深度集成 Google 搜索、Gmail、Docs、YouTube 等全家桶生态。",
+    "features": [
+      "Google生态深度集成（Gmail/Docs/Photos）",
+      "Gemini 2.0多模态理解能力",
+      "完全免费使用基础功能",
+      "实时联网搜索增强",
+      "支持代码与数学推理"
+    ],
+    "official_url": "https://gemini.google.com",
+    "source_url": "https://gemini.google.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 4,
+    "name": "Kimi",
+    "english_name": "Kimi",
+    "icon": "🌙",
+    "category": "text",
+    "price_mode": "free",
+    "scenes": [
+      "beginner",
+      "chinese"
+    ],
+    "tags": [
+      "国产",
+      "长文本",
+      "中文",
+      "免费",
+      "月之暗面"
+    ],
+    "summary": "月之暗面（Moonshot AI）推出的国产 AI 助手，以超长上下文（200 万字）和优秀的中文能力著称。",
+    "features": [
+      "200万字超长上下文支持",
+      "优秀的中文理解与创作",
+      "完全免费日常使用",
+      "支持PDF/Word/网页链接分析",
+      "学术论文与书籍批量阅读"
+    ],
+    "official_url": "https://kimi.moonshot.cn",
+    "source_url": "https://kimi.moonshot.cn",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 5,
+    "name": "通义千问",
+    "english_name": "Tongyi Qianwen",
+    "icon": "🌊",
+    "category": "text",
+    "price_mode": "free",
+    "scenes": [
+      "chinese",
+      "enterprise"
+    ],
+    "tags": [
+      "国产",
+      "阿里",
+      "开源",
+      "API",
+      "企业服务"
+    ],
+    "summary": "阿里云推出的大语言模型系列，开源（Qwen2/Qwen2.5）和商业 API 双线并行发展。",
+    "features": [
+      "开源模型Qwen2/Qwen2.5可选",
+      "API接入方便，价格友好",
+      "阿里云生态深度集成",
+      "千问实验室（多种应用模板）",
+      "企业私有化部署支持"
+    ],
+    "official_url": "https://tongyi.aliyun.com",
+    "source_url": "https://tongyi.aliyun.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 6,
+    "name": "文心一言",
+    "english_name": "ERNIE Bot",
+    "icon": "📝",
+    "category": "text",
+    "price_mode": "free+paid",
+    "scenes": [
+      "chinese"
+    ],
+    "tags": [
+      "国产",
+      "百度",
+      "中文",
+      "绘画",
+      "搜索"
+    ],
+    "summary": "百度推出的国产大语言模型，中文理解和文学创作能力突出，深度集成百度搜索生态。",
+    "features": [
+      "优秀的中文创作与搜索理解",
+      "百度搜索生态深度集成",
+      "文心一格AI绘画功能",
+      "企业级服务与API",
+      "支持多轮对话与文件分析"
+    ],
+    "official_url": "https://yiyan.baidu.com",
+    "source_url": "https://yiyan.baidu.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 7,
+    "name": "豆包",
+    "english_name": "Doubao",
+    "icon": "🫛",
+    "category": "text",
+    "price_mode": "free",
+    "scenes": [
+      "chinese",
+      "beginner"
+    ],
+    "tags": [
+      "国产",
+      "字节跳动",
+      "免费",
+      "智能体",
+      "应用"
+    ],
+    "summary": "字节跳动（抖音母公司）推出的 AI 助手，免费功能丰富，搭载豆包大模型。",
+    "features": [
+      "完全免费的日常对话功能",
+      "智能体中心（千万级自定义AI应用）",
+      "语音对话与拍照识图",
+      "iOS/Android APP支持",
+      "抖音/剪映生态集成"
+    ],
+    "official_url": "https://www.doubao.com",
+    "source_url": "https://www.doubao.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 8,
+    "name": "DeepSeek",
+    "english_name": "DeepSeek",
+    "icon": "🔮",
+    "category": "text",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "opensource",
+      "chinese"
+    ],
+    "tags": [
+      "开源",
+      "API",
+      "编程",
+      "国产",
+      "推理"
+    ],
+    "summary": "幻方量化旗下深度求索公司推出的国产开源大模型，DeepSeek-V2/V3/R1 系列在 AI 圈引发轰动。",
+    "features": [
+      "开源模型DeepSeek-V2/R1",
+      "API价格超低（行业领先）",
+      "编程与数学推理能力出色",
+      "支持长文本与工具调用",
+      "R1深度推理模型"
+    ],
+    "official_url": "https://www.deepseek.com",
+    "source_url": "https://www.deepseek.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 9,
+    "name": "Perplexity",
+    "english_name": "Perplexity",
+    "icon": "🔍",
+    "category": "text",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "搜索",
+      "实时",
+      "问答",
+      "引用",
+      "研究"
+    ],
+    "summary": "AI 驱动的答案引擎（Answer Engine），将大语言模型与实时网络搜索相结合。",
+    "features": [
+      "实时网络搜索与来源标注",
+      "Copilot辅助深度研究",
+      "多平台APP与浏览器扩展",
+      "支持文件上传与分析",
+      "学术论文检索能力"
+    ],
+    "official_url": "https://www.perplexity.ai",
+    "source_url": "https://www.perplexity.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 10,
+    "name": "Midjourney",
+    "english_name": "Midjourney",
+    "icon": "🎨",
+    "category": "image",
+    "price_mode": "paid",
+    "scenes": [
+      "creator"
+    ],
+    "tags": [
+      "AI绘画",
+      "图像生成",
+      "设计",
+      "艺术",
+      "顶级"
+    ],
+    "summary": "全球最受欢迎的 AI 图像生成工具，由独立研究实验室 Midjourney, Inc. 开发。",
+    "features": [
+      "V6/V7版本超强图像质量",
+      "多种艺术风格可选",
+      "社区分享与灵感参考",
+      "Niji动漫模型专精",
+      "支持图片编辑与重绘"
+    ],
+    "official_url": "https://www.midjourney.com",
+    "source_url": "https://www.midjourney.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 11,
+    "name": "Stable Diffusion",
+    "english_name": "Stable Diffusion",
+    "icon": "⚡",
+    "category": "image",
+    "price_mode": "free",
+    "scenes": [
+      "opensource",
+      "creator",
+      "developer"
+    ],
+    "tags": [
+      "开源",
+      "本地部署",
+      "AI绘画",
+      "免费",
+      "模型"
+    ],
+    "summary": "最流行的开源 AI 图像生成模型生态系统，由 Stability AI 领导开发，支持完全本地部署和商业化使用。",
+    "features": [
+      "完全开源免费（SDXL/SD 3等）",
+      "本地部署可选（ComfyUI/A1111）",
+      "丰富的社区模型与LoRA资源",
+      "ComfyUI节点化工作流",
+      "ControlNet精准控制"
+    ],
+    "official_url": "https://stability.ai",
+    "source_url": "https://stability.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 12,
+    "name": "DALL-E",
+    "english_name": "DALL-E",
+    "icon": "🖼️",
+    "category": "image",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "OpenAI",
+      "图像生成",
+      "绘画",
+      "设计",
+      "集成"
+    ],
+    "summary": "OpenAI 推出的图像生成系列工具，DALL-E 3 为最新版本，深度集成在 ChatGPT Plus 和 API 服务中。",
+    "features": [
+      "GPT-4o驱动的图像理解与生成",
+      "深度集成在ChatGPT对话中",
+      "支持编辑、修改、重绘",
+      "API支持商用接入",
+      "图片扩展与风格化"
+    ],
+    "official_url": "https://openai.com/dall-e-3",
+    "source_url": "https://openai.com/dall-e-3",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 13,
+    "name": "Ideogram",
+    "english_name": "Ideogram",
+    "icon": "✨",
+    "category": "image",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "chinese"
+    ],
+    "tags": [
+      "AI绘画",
+      "文字生成",
+      "Logo",
+      "海报",
+      "免费"
+    ],
+    "summary": "专注于文字渲染和 Logo 设计的 AI 图像生成工具，能够在图像中生成精确可读的中英文文字，这是同类工具中最强的差异化能力。",
+    "features": [
+      "文字渲染精准（含中英文）",
+      "Logo设计与海报生成能力强",
+      "多种预设艺术风格",
+      "社区广场与灵感参考",
+      "支持AI Remix编辑"
+    ],
+    "official_url": "https://ideogram.ai",
+    "source_url": "https://ideogram.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 14,
+    "name": "Leonardo.AI",
+    "english_name": "Leonardo.ai",
+    "icon": "🎭",
+    "category": "image",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "developer"
+    ],
+    "tags": [
+      "AI绘画",
+      "游戏资产",
+      "动漫",
+      "训练",
+      "模型"
+    ],
+    "summary": "专注于游戏美术和创意内容生产的 AI 生成平台，在游戏资产、概念艺术、角色设计等领域具有独特优势。",
+    "features": [
+      "游戏资产生成专精",
+      "动漫与插画风格丰富",
+      "自定义模型训练",
+      "社区分享与预设",
+      "支持视频与3D资产"
+    ],
+    "official_url": "https://leonardo.ai",
+    "source_url": "https://leonardo.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 15,
+    "name": "Flux",
+    "english_name": "Flux",
+    "icon": "🌟",
+    "category": "image",
+    "price_mode": "free+paid",
+    "scenes": [
+      "opensource",
+      "creator"
+    ],
+    "tags": [
+      "开源",
+      "AI绘画",
+      "Black Forest",
+      "最新模型",
+      "高质量"
+    ],
+    "summary": "Black Forest Labs 推出的新一代图像生成大模型，被广泛认为是目前质量最高的开源图像模型之一，在细节、构图、光照方面表现卓越。",
+    "features": [
+      "Flux Schnell免费快速生成",
+      "Pro版本图像质量超强",
+      "精准的提示词理解",
+      "开源权重可商用",
+      "速度快质量高"
+    ],
+    "official_url": "https://blackforestlabs.ai",
+    "source_url": "https://blackforestlabs.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 16,
+    "name": "Sora",
+    "english_name": "Sora",
+    "icon": "🎬",
+    "category": "video",
+    "price_mode": "paid",
+    "scenes": [
+      "creator"
+    ],
+    "tags": [
+      "OpenAI",
+      "视频生成",
+      "AI",
+      "最新",
+      "电影级"
+    ],
+    "summary": "OpenAI 推出的视频生成大模型，Sora 代表了当前世界顶级的文生视频技术水平，能够生成包含复杂物理交互、多角色、长镜头的高质量视频。",
+    "features": [
+      "最长60秒高质量视频",
+      "物理世界模拟逼真",
+      "多视角与镜头运动",
+      "文生视频与图生视频",
+      "集成于ChatGPT对话中"
+    ],
+    "official_url": "https://openai.com/sora",
+    "source_url": "https://openai.com/sora",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 17,
+    "name": "Runway",
+    "english_name": "Runway",
+    "icon": "🎥",
+    "category": "video",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "enterprise"
+    ],
+    "tags": [
+      "AI视频",
+      "编辑",
+      "特效",
+      "创作",
+      "Gen-2"
+    ],
+    "summary": "全球领先的 AI 视频创作平台，提供从生成到编辑的完整视频工作流解决方案。",
+    "features": [
+      "Gen-2/Gen-3视频生成",
+      "视频编辑与特效处理",
+      "运动笔刷与绿幕抠图",
+      "图片转视频与风格化",
+      "API与商用授权"
+    ],
+    "official_url": "https://runwayml.com",
+    "source_url": "https://runwayml.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 18,
+    "name": "Pika",
+    "english_name": "Pika",
+    "icon": "🎞️",
+    "category": "video",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "beginner"
+    ],
+    "tags": [
+      "AI视频",
+      "简单",
+      "快速",
+      "新手友好",
+      "Pika Labs"
+    ],
+    "summary": "Pika Labs 推出的 AI 视频生成工具，以简洁易用和高口碑著称，最初在 Discord 平台运行，现已推出独立 Web 端和移动端 APP。",
+    "features": [
+      "界面简洁操作简单",
+      "支持图片转视频",
+      "多种预设风格模板",
+      "快速生成适合试错",
+      "Discord社区活跃"
+    ],
+    "official_url": "https://pika.art",
+    "source_url": "https://pika.art",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 19,
+    "name": "可灵",
+    "english_name": "Kling",
+    "icon": "🎬",
+    "category": "video",
+    "price_mode": "free+paid",
+    "scenes": [
+      "chinese",
+      "creator"
+    ],
+    "tags": [
+      "国产",
+      "视频生成",
+      "快手",
+      "AI",
+      "高质量"
+    ],
+    "summary": "快手旗下大模型团队推出的国产 AI 视频生成工具，是中国文生视频领域的代表产品之一。",
+    "features": [
+      "国产视频AI持续更新",
+      "高质量视频生成",
+      "视频风格多样化",
+      "中文提示词精准理解",
+      "社区与模板支持"
+    ],
+    "official_url": "https://klingai.com",
+    "source_url": "https://klingai.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 20,
+    "name": "Cursor",
+    "english_name": "Cursor",
+    "icon": "💡",
+    "category": "coding",
+    "price_mode": "free+paid",
+    "scenes": [
+      "developer",
+      "beginner"
+    ],
+    "tags": [
+      "AI编程",
+      "IDE",
+      "代码补全",
+      "最新",
+      "编辑器"
+    ],
+    "summary": "由 Anysphere 开发的 AI 原生代码编辑器，基于 VS Code 构建但深度集成 AI 能力，被誉为目前最好用的 AI 编程 IDE。",
+    "features": [
+      "AI代码补全与推理",
+      "多文件编辑与代码库理解",
+      "聊天式编程助手",
+      "支持所有主流编程语言",
+      "Tab与Command快速操作"
+    ],
+    "official_url": "https://cursor.sh",
+    "source_url": "https://cursor.sh",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 21,
+    "name": "GitHub Copilot",
+    "english_name": "Copilot",
+    "icon": "🤖",
+    "category": "coding",
+    "price_mode": "paid",
+    "scenes": [
+      "developer",
+      "enterprise"
+    ],
+    "tags": [
+      "AI编程",
+      "GitHub",
+      "代码补全",
+      "Microsoft",
+      "IDE"
+    ],
+    "summary": "微软和 GitHub 联合推出的 AI 编程助手，是全球首款大规模商业化应用的 AI 编程工具。",
+    "features": [
+      "实时代码补全建议",
+      "多语言多框架支持",
+      "IDE深度集成（VS Code/IntelliJ等）",
+      "企业级安全与管理",
+      "Copilot Chat对话编程"
+    ],
+    "official_url": "https://github.com/features/copilot",
+    "source_url": "https://github.com/features/copilot",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 22,
+    "name": "Windsurf",
+    "english_name": "Windsurf",
+    "icon": "🌊",
+    "category": "coding",
+    "price_mode": "free+paid",
+    "scenes": [
+      "developer"
+    ],
+    "tags": [
+      "AI编程",
+      "IDE",
+      "Flow",
+      "免费",
+      "Codeium"
+    ],
+    "summary": "Codeium 团队推出的新一代 AI 编程 IDE，原名 Codeium IDE，提供与 Cursor 类似的 AI 原生编程体验。",
+    "features": [
+      "Flow工作流模式创新",
+      "AI命令面板快速操作",
+      "免费使用额度大",
+      "多语言多框架支持",
+      "浏览器与桌面双端"
+    ],
+    "official_url": "https://codeium.com/windsurf",
+    "source_url": "https://codeium.com/windsurf",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 23,
+    "name": "Amazon Q",
+    "english_name": "Amazon Q",
+    "icon": "🛠️",
+    "category": "coding",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "enterprise"
+    ],
+    "tags": [
+      "AWS",
+      "AI编程",
+      "免费",
+      "Amazon",
+      "企业"
+    ],
+    "summary": "亚马逊 AWS 推出的企业级 AI 编程助手，前身为 Amazon CodeWhisperer，是云厂商中首款完整的 AI 编程工具。",
+    "features": [
+      "个人用户完全免费",
+      "AWS生态深度集成",
+      "安全漏洞扫描",
+      "多语言支持",
+      "企业私有化部署选项"
+    ],
+    "official_url": "https://aws.amazon.com/q/developer",
+    "source_url": "https://aws.amazon.com/q/developer",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 24,
+    "name": "Cody",
+    "english_name": "Cody",
+    "icon": "🐕",
+    "category": "coding",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "opensource"
+    ],
+    "tags": [
+      "开源",
+      "AI编程",
+      "代码库理解",
+      "Sourcegraph",
+      "免费"
+    ],
+    "summary": "Sourcegraph 推出的 AI 编程助手，以代码库深度理解能力为核心优势，是面向专业开发者的 AI 编程工具。",
+    "features": [
+      "代码库深度理解与索引",
+      "开源免费可商用",
+      "私有部署选项",
+      "代码搜索集成",
+      "多IDE插件支持"
+    ],
+    "official_url": "https://sourcegraph.com/cody",
+    "source_url": "https://sourcegraph.com/cody",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 25,
+    "name": "Devin",
+    "english_name": "Devin",
+    "icon": "🧑‍💻",
+    "category": "agent",
+    "price_mode": "paid",
+    "scenes": [
+      "developer",
+      "enterprise"
+    ],
+    "tags": [
+      "AI代理",
+      "编程",
+      "自动化",
+      "Cognition",
+      "自主"
+    ],
+    "summary": "Cognition Labs 推出的 AI 软件工程师，是世界上首个真正意义上的自主编程代理，能够端到端完成从需求到代码的完整任务。",
+    "features": [
+      "自主规划与编码能力",
+      "端到端项目执行",
+      "Bug修复与测试",
+      "代码部署与调试",
+      "与人类开发者协作"
+    ],
+    "official_url": "https://cognition.ai",
+    "source_url": "https://cognition.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 26,
+    "name": "AutoGPT",
+    "english_name": "AutoGPT",
+    "icon": "🤖",
+    "category": "agent",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "opensource"
+    ],
+    "tags": [
+      "开源",
+      "AI代理",
+      "自动化",
+      "自主",
+      "Python"
+    ],
+    "summary": "开源 AI 代理项目的先驱，首次展示了大型语言模型可以自主设定目标并执行多步任务的能力，引爆了自主 Agent 浪潮。",
+    "features": [
+      "完全开源可定制",
+      "多API模型集成支持",
+      "任务自动化执行",
+      "社区驱动持续更新",
+      "插件生态丰富"
+    ],
+    "official_url": "https://news.agpt.co",
+    "source_url": "https://news.agpt.co",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 27,
+    "name": "AgentGPT",
+    "english_name": "AgentGPT",
+    "icon": "🌐",
+    "category": "agent",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner",
+      "enterprise"
+    ],
+    "tags": [
+      "AI代理",
+      "Web",
+      "浏览器",
+      "新手",
+      "Reworkd"
+    ],
+    "summary": "Reworkd AI 推出的浏览器内 AI 代理平台，提供简洁直观的 Web 界面，让普通用户也能创建和运行 AI 代理。",
+    "features": [
+      "Web界面友好易用",
+      "浏览器内运行无需安装",
+      "任务拆解与自动执行",
+      "多代理协作支持",
+      "模板与预设丰富"
+    ],
+    "official_url": "https://agentgpt.reworkd.ai",
+    "source_url": "https://agentgpt.reworkd.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 28,
+    "name": "CrewAI",
+    "english_name": "CrewAI",
+    "icon": "👥",
+    "category": "agent",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "opensource"
+    ],
+    "tags": [
+      "开源",
+      "AI代理",
+      "多代理",
+      "Python",
+      "框架"
+    ],
+    "summary": "流行的开源多代理协作 Python 框架，专为构建复杂的多角色 AI 团队协作场景而设计。",
+    "features": [
+      "多代理协作架构",
+      "角色化任务分配",
+      "开源Python框架",
+      "工具调用与插件系统",
+      "社区示例丰富"
+    ],
+    "official_url": "https://www.crewai.com",
+    "source_url": "https://www.crewai.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 29,
+    "name": "Notion AI",
+    "english_name": "Notion AI",
+    "icon": "📝",
+    "category": "office",
+    "price_mode": "free+paid",
+    "scenes": [
+      "enterprise",
+      "beginner"
+    ],
+    "tags": [
+      "办公",
+      "笔记",
+      "写作",
+      "Notion",
+      "总结"
+    ],
+    "summary": "Notion 笔记和文档协作平台的 AI 助手，是首个深度集成在文档工具中的 AI 写作能力，覆盖日常办公全场景。",
+    "features": [
+      "笔记与文档智能写作",
+      "自动摘要与内容生成",
+      "多语言翻译与改写",
+      "模板与数据库集成",
+      "AI搜索与问答"
+    ],
+    "official_url": "https://www.notion.so/product/ai",
+    "source_url": "https://www.notion.so/product/ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 30,
+    "name": "腾讯混元",
+    "english_name": "Hunyuan",
+    "icon": "🌀",
+    "category": "office",
+    "price_mode": "free+paid",
+    "scenes": [
+      "chinese",
+      "enterprise"
+    ],
+    "tags": [
+      "国产",
+      "腾讯",
+      "大模型",
+      "中文",
+      "企业"
+    ],
+    "summary": "腾讯推出的国产大语言模型系列（Hunyuan），在中文理解、多模态生成和企业级应用方面表现优秀。",
+    "features": [
+      "优秀的中文理解能力",
+      "文生图与多模态支持",
+      "腾讯生态多产品集成",
+      "企业级API服务",
+      "混元视频生成能力"
+    ],
+    "official_url": "https://hunyuan.tencent.com",
+    "source_url": "https://hunyuan.tencent.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 31,
+    "name": "Gamma",
+    "english_name": "Gamma",
+    "icon": "🎯",
+    "category": "office",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "beginner"
+    ],
+    "tags": [
+      "演示",
+      "PPT",
+      "AI生成",
+      "模板",
+      "文档"
+    ],
+    "summary": "AI 驱动的演示文稿和文档生成平台，通过文字描述即可快速生成精美的幻灯片、文档和网页。",
+    "features": [
+      "AI生成精美演示文稿",
+      "多种精美模板与主题",
+      "支持嵌入视频与交互",
+      "文档与网页格式输出",
+      "团队协作与分享"
+    ],
+    "official_url": "https://gamma.app",
+    "source_url": "https://gamma.app",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 32,
+    "name": "Zapier",
+    "english_name": "Zapier",
+    "icon": "⚡",
+    "category": "office",
+    "price_mode": "free+paid",
+    "scenes": [
+      "enterprise",
+      "creator"
+    ],
+    "tags": [
+      "自动化",
+      "工作流",
+      "集成",
+      "Zap",
+      "生产力"
+    ],
+    "summary": "老牌工作流自动化平台，集成了 6000+ 种 SaaS 应用，被广泛称为『互联网的胶水』，让用户无需代码即可创建自动化工作流。",
+    "features": [
+      "6000+应用集成",
+      "AI驱动的自动化工作流",
+      "Zaps可视化流程搭建",
+      "多步骤复杂工作流",
+      "企业级安全与管理"
+    ],
+    "official_url": "https://zapier.com",
+    "source_url": "https://zapier.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 33,
+    "name": "Grammarly",
+    "english_name": "Grammarly",
+    "icon": "✍️",
+    "category": "office",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "写作",
+      "语法",
+      "英文",
+      "检查",
+      "AI"
+    ],
+    "summary": "全球最受欢迎的 AI 语法和写作检查工具，在浏览器、Office、IDE、移动端实现全面覆盖。",
+    "features": [
+      "实时语法与拼写检查",
+      "风格与语气建议",
+      "AI写作助手（Generative AI）",
+      "浏览器/Office/IDE集成",
+      "抄袭检测与多语言支持"
+    ],
+    "official_url": "https://www.grammarly.com",
+    "source_url": "https://www.grammarly.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 34,
+    "name": "ElevenLabs",
+    "english_name": "ElevenLabs",
+    "icon": "🔊",
+    "category": "audio",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "developer"
+    ],
+    "tags": [
+      "AI语音",
+      "克隆",
+      "TTS",
+      "合成",
+      "多语言"
+    ],
+    "summary": "业界领先的 AI 语音合成平台，以超逼真的语音质量和强大的语音克隆能力闻名于创作者社区。",
+    "features": [
+      "超逼真语音合成",
+      "语音克隆（支持29种语言）",
+      "多语言文本转语音",
+      "AI语音翻译",
+      "API与SDK集成"
+    ],
+    "official_url": "https://elevenlabs.io",
+    "source_url": "https://elevenlabs.io",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 35,
+    "name": "Suno",
+    "english_name": "Suno",
+    "icon": "🎵",
+    "category": "audio",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator",
+      "beginner"
+    ],
+    "tags": [
+      "AI音乐",
+      "歌曲生成",
+      "歌词",
+      "创作",
+      "V3"
+    ],
+    "summary": "革命性的 AI 音乐生成工具，让普通人也能在几分钟内创作包含人声、旋律、和声的完整歌曲。",
+    "features": [
+      "AI生成完整歌曲（带人声）",
+      "支持自定义歌词与风格",
+      "Suno V3高质量音乐",
+      "音乐风格多样性强",
+      "商业授权使用"
+    ],
+    "official_url": "https://suno.com",
+    "source_url": "https://suno.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 36,
+    "name": "Udio",
+    "english_name": "Udio",
+    "icon": "🎶",
+    "category": "audio",
+    "price_mode": "free+paid",
+    "scenes": [
+      "creator"
+    ],
+    "tags": [
+      "AI音乐",
+      "歌曲",
+      "创作",
+      "专业",
+      "社区"
+    ],
+    "summary": "专业级 AI 音乐创作平台，由前 DeepMind 团队成员创立，在高保真音质和精细风格控制方面口碑极佳。",
+    "features": [
+      "专业级AI歌曲生成",
+      "高音质输出",
+      "社区灵感与分享",
+      "风格精细控制",
+      "多语言歌词支持"
+    ],
+    "official_url": "https://www.udio.com",
+    "source_url": "https://www.udio.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 37,
+    "name": "Character.AI",
+    "english_name": "Character.AI",
+    "icon": "🧙",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner",
+      "creator"
+    ],
+    "tags": [
+      "角色AI",
+      "聊天",
+      "虚拟人物",
+      "社区",
+      "角色扮演"
+    ],
+    "summary": "基于角色（Character）概念的 AI 聊天平台，用户可以创建自定义的 AI 角色并与之对话，也可以使用社区的海量角色库。",
+    "features": [
+      "自定义AI角色创建",
+      "海量社区角色库",
+      "角色扮演式对话",
+      "多语言支持",
+      "群组聊天功能"
+    ],
+    "official_url": "https://character.ai",
+    "source_url": "https://character.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 38,
+    "name": "Meta AI",
+    "english_name": "Meta AI",
+    "icon": "🌌",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "beginner",
+      "chinese"
+    ],
+    "tags": [
+      "Meta",
+      "免费",
+      "多模态",
+      "Llama",
+      "搜索"
+    ],
+    "summary": "Meta（Facebook 母公司）推出的免费 AI 助手，基于自家 Llama 3 大模型系列构建，全球多个地区免费使用。",
+    "features": [
+      "完全免费使用",
+      "Llama 3大模型驱动",
+      "AI图像生成（Imagine）",
+      "实时搜索辅助",
+      "Meta社交平台集成"
+    ],
+    "official_url": "https://ai.meta.com",
+    "source_url": "https://ai.meta.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 39,
+    "name": "xAI Grok",
+    "english_name": "Grok",
+    "icon": "🚀",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "developer",
+      "beginner"
+    ],
+    "tags": [
+      "xAI",
+      "Elon",
+      "Grok",
+      "幽默",
+      "实时"
+    ],
+    "summary": "xAI（Elon Musk 旗下公司）推出的 AI 助手，以幽默风趣的回答风格和实时信息能力著称。",
+    "features": [
+      "Grok-3大模型驱动",
+      "X（Twitter）实时信息集成",
+      "幽默回答风格",
+      "多模态支持",
+      "API与IDE集成"
+    ],
+    "official_url": "https://x.ai",
+    "source_url": "https://x.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 40,
+    "name": "Mistral",
+    "english_name": "Mistral",
+    "icon": "💨",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "developer",
+      "opensource"
+    ],
+    "tags": [
+      "开源",
+      "大模型",
+      "欧洲",
+      "API",
+      "Mistral"
+    ],
+    "summary": "欧洲领先的开源大模型公司，提供从轻量到企业级的完整模型产品线，被视为欧洲版的 OpenAI。",
+    "features": [
+      "开源大模型系列（7B-8x22B等）",
+      "商业La Plateforme API",
+      "Mixtral专家模型",
+      "本地部署与隐私保护",
+      "多语言代码能力强"
+    ],
+    "official_url": "https://mistral.ai",
+    "source_url": "https://mistral.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 41,
+    "name": "Llama",
+    "english_name": "Llama",
+    "icon": "🦙",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "developer",
+      "opensource",
+      "enterprise"
+    ],
+    "tags": [
+      "开源",
+      "Meta",
+      "大模型",
+      "本地部署",
+      "Llama 3"
+    ],
+    "summary": "Meta（Facebook 母公司）推出的开源大语言模型系列，从最初的 Llama 1 发展到 Llama 3.1 405B，是开源大模型的标杆产品。",
+    "features": [
+      "完全开源可商用（Llama 3/3.1等）",
+      "多种参数规模可选（8B-405B）",
+      "本地部署隐私可控",
+      "丰富的社区微调模型",
+      "多模态支持（Llama 3.2 Vision）"
+    ],
+    "official_url": "https://llama.meta.com",
+    "source_url": "https://llama.meta.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 42,
+    "name": "Poe",
+    "english_name": "Poe",
+    "icon": "📚",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner",
+      "creator"
+    ],
+    "tags": [
+      "多模型",
+      "聊天",
+      "Quora",
+      "机器人",
+      "集成"
+    ],
+    "summary": "Quora 推出的一站式 AI 聊天平台，集成了当前主流的多个顶级大模型（GPT、Claude、Llama、Gemini、DALL-E 等），让用户在一个界面内自由切换。",
+    "features": [
+      "一站式访问多个顶级大模型",
+      "自定义机器人（Bot）创建",
+      "手机APP与网页端",
+      "社区机器人分享",
+      "提示词与对话管理"
+    ],
+    "official_url": "https://poe.com",
+    "source_url": "https://poe.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 43,
+    "name": "Pi",
+    "english_name": "Pi",
+    "icon": "🧘",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "beginner"
+    ],
+    "tags": [
+      "Inflection",
+      "对话",
+      "情感",
+      "简洁",
+      "语音"
+    ],
+    "summary": "Inflection AI 推出的个人 AI 助手，以温暖、共情、支持性的对话体验为核心差异化，是市场上最注重『情感连接』的 AI 产品。",
+    "features": [
+      "温暖共情的对话风格",
+      "高质量AI语音对话",
+      "简洁易用的界面",
+      "心理健康支持",
+      "多平台APP体验"
+    ],
+    "official_url": "https://pi.ai",
+    "source_url": "https://pi.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 44,
+    "name": "秘塔搜索",
+    "english_name": "Meta AI Search",
+    "icon": "🔎",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "chinese",
+      "beginner"
+    ],
+    "tags": [
+      "国产",
+      "AI搜索",
+      "中文",
+      "秘塔",
+      "专业"
+    ],
+    "summary": "秘塔科技推出的中文 AI 搜索引擎，专注中文信息检索，提供结构化、来源可靠的搜索结果，是国产 AI 搜索的代表产品。",
+    "features": [
+      "中文精准搜索理解",
+      "AI结构化结果输出",
+      "思维导图展示",
+      "学术论文检索",
+      "企业与专业搜索场景"
+    ],
+    "official_url": "https://metaso.cn",
+    "source_url": "https://metaso.cn",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 45,
+    "name": "360智脑",
+    "english_name": "360 AI Brain",
+    "icon": "🧠",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "chinese",
+      "enterprise"
+    ],
+    "tags": [
+      "国产",
+      "360",
+      "大模型",
+      "中文",
+      "搜索"
+    ],
+    "summary": "360 公司推出的国产大模型和 AI 搜索产品，集成了对话、搜索、图像生成等多种 AI 能力，是国内较早大规模商业化的大模型产品之一。",
+    "features": [
+      "360大模型驱动",
+      "AI搜索与问答",
+      "图像生成能力",
+      "360生态集成",
+      "企业服务与API"
+    ],
+    "official_url": "https://ai.360.cn",
+    "source_url": "https://ai.360.cn",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 46,
+    "name": "智谱清言",
+    "english_name": "QingYan",
+    "icon": "💬",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "chinese",
+      "developer"
+    ],
+    "tags": [
+      "国产",
+      "智谱",
+      "GLM",
+      "开源",
+      "对话"
+    ],
+    "summary": "智谱 AI（Zhipu AI）推出的对话助手产品，基于 GLM-4 等国产大模型构建，是国内最早一批开源大模型的代表产品。",
+    "features": [
+      "GLM-4/GLM-3大模型",
+      "开源模型可本地部署",
+      "智能体市场与应用",
+      "API商业服务",
+      "多语言与多模态支持"
+    ],
+    "official_url": "https://chatglm.cn",
+    "source_url": "https://chatglm.cn",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 47,
+    "name": "Coze",
+    "english_name": "Coze",
+    "icon": "🤖",
+    "category": "plus",
+    "price_mode": "free",
+    "scenes": [
+      "chinese",
+      "creator",
+      "beginner"
+    ],
+    "tags": [
+      "字节",
+      "智能体",
+      "Bot",
+      "Coze",
+      "免费"
+    ],
+    "summary": "字节跳动推出的 AI Bot 开发和使用平台，中文品牌名『扣子』，让普通用户无需代码即可创建和分享智能体。",
+    "features": [
+      "零代码Bot创建",
+      "丰富的插件与工具",
+      "多平台Bot分发",
+      "模板与社区灵感",
+      "企业团队协作"
+    ],
+    "official_url": "https://www.coze.cn",
+    "source_url": "https://www.coze.cn",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 48,
+    "name": "Claude Artifacts",
+    "english_name": "Claude Artifacts",
+    "icon": "✨",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "developer",
+      "creator"
+    ],
+    "tags": [
+      "Anthropic",
+      "Claude",
+      "生成",
+      "代码",
+      "文档"
+    ],
+    "summary": "Anthropic 推出的创新功能，在 Claude 对话中直接生成和预览交互式应用、文档、代码项目，被誉为『AI 时代的 Figma』。",
+    "features": [
+      "对话中生成交互式应用",
+      "即时预览与编辑",
+      "代码项目实时生成",
+      "文档与网站一键创建",
+      "嵌入到对话工作流"
+    ],
+    "official_url": "https://claude.ai",
+    "source_url": "https://claude.ai",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 49,
+    "name": "ChatPDF",
+    "english_name": "ChatPDF",
+    "icon": "📄",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "beginner",
+      "enterprise"
+    ],
+    "tags": [
+      "PDF",
+      "文档",
+      "问答",
+      "AI",
+      "专业"
+    ],
+    "summary": "专注 PDF 文档处理的 AI 问答工具，用户上传 PDF 后即可通过对话方式理解、问答、分析文档内容。",
+    "features": [
+      "PDF文档智能问答",
+      "支持长文档与表格",
+      "批量文档处理",
+      "引用与来源标注",
+      "API与商用集成"
+    ],
+    "official_url": "https://www.chatpdf.com",
+    "source_url": "https://www.chatpdf.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": 50,
+    "name": "可灵相机",
+    "english_name": "Kling Camera",
+    "icon": "📷",
+    "category": "plus",
+    "price_mode": "free+paid",
+    "scenes": [
+      "chinese",
+      "creator",
+      "beginner"
+    ],
+    "tags": [
+      "国产",
+      "快手",
+      "AI相机",
+      "图像生成",
+      "拍照"
+    ],
+    "summary": "快手旗下可灵推出的移动端 AI 相机应用，集成了 AI 图像生成、创意滤镜、风格化等多种功能，是国产 AI 相机的代表产品。",
+    "features": [
+      "AI创意滤镜与风格",
+      "文生图生成高质量图像",
+      "拍摄与编辑一体化",
+      "社区灵感与分享",
+      "移动端APP体验优秀"
+    ],
+    "official_url": "https://klingai.com",
+    "source_url": "https://klingai.com",
+    "verified_at": null,
+    "status": "needs_verification"
+  }
+]
