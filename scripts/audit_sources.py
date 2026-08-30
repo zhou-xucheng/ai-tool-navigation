@@ -51,7 +51,11 @@ def check_url(url: str, timeout: float = 8.0) -> dict[str, object]:
 
 
 def audit(tools: list[dict], timeout: float = 8.0, workers: int = 8) -> dict[str, object]:
-    urls = sorted({tool[field] for tool in tools for field in ("official_url", "source_url")})
+    urls = sorted({
+        url
+        for tool in tools
+        for url in [tool["official_url"], tool["source_url"], *tool.get("evidence_urls", [])]
+    })
     with ThreadPoolExecutor(max_workers=workers) as executor:
         results = list(executor.map(lambda url: check_url(url, timeout), urls))
     reachable = sum(bool(result["reachable"]) for result in results)

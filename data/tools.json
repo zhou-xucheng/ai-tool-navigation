@@ -16,18 +16,22 @@
       "翻译",
       "多模态"
     ],
-    "summary": "OpenAI 推出的最具代表性的 AI 聊天机器人，基于 GPT-4o 多模态大模型构建。",
+    "summary": "OpenAI 推出的通用 AI 助手，可用于问答、写作、学习、规划、编程以及图像和文件分析。",
     "features": [
-      "GPT-4o多模态模型，支持图像/音频理解",
-      "自定义指令与自定义GPT（Custom GPTs）",
-      "丰富的第三方插件生态",
-      "移动端APP体验优秀，支持语音对话",
-      "联网搜索与文件分析功能"
+      "支持问答解释、起草改写、总结、创意构思与翻译",
+      "可搜索网络获取近期信息，并在回答中提供来源",
+      "可上传图像和文档进行理解、提取与问答",
+      "可运行代码分析并可视化表格、CSV 等结构化数据",
+      "语音、图像生成、Canvas 与记忆等能力会因套餐和设置而异"
     ],
-    "official_url": "https://chat.openai.com",
-    "source_url": "https://chat.openai.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://chatgpt.com/",
+    "source_url": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+    "evidence_urls": [
+      "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+      "https://openai.com/chatgpt/pricing/"
+    ],
+    "verified_at": "2026-08-30",
+    "status": "verified"
   },
   {
     "id": 2,
@@ -47,18 +51,24 @@
       "写作",
       "长文本"
     ],
-    "summary": "Anthropic 推出的 AI 助手，以超长上下文窗口（200K tokens）和安全对齐著称。",
+    "summary": "Anthropic 推出的通用 AI 助手，面向学习、编程、研究、分析与创作，可在网页、桌面和移动端使用。",
     "features": [
-      "Claude 3.5 Sonnet/Opus 多模态模型",
-      "200K超长上下文窗口",
-      "优秀的长文写作、摘要、分析能力",
-      "支持图片/PDF/代码文件分析",
-      "隐私保护与安全合规优秀"
+      "可上传 PDF、Word、Excel 与图像进行分析",
+      "Artifacts 可将内容整理为文档、代码、网站、图表或交互组件",
+      "付费套餐的 Projects 可保存项目知识、文件和专属指令",
+      "付费套餐可使用 Research 进行多步网络检索并生成带引用的回答",
+      "提供免费个人套餐及 Pro、Max、Team、Enterprise 等付费套餐"
     ],
-    "official_url": "https://claude.ai",
-    "source_url": "https://claude.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://claude.ai/",
+    "source_url": "https://claude.com/product/overview",
+    "evidence_urls": [
+      "https://claude.com/product/overview",
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11049762-choose-a-claude-plan"
+    ],
+    "verified_at": "2026-08-30",
+    "status": "verified"
   },
   {
     "id": 3,
@@ -66,7 +76,7 @@
     "english_name": "Gemini",
     "icon": "💎",
     "category": "text",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "beginner"
     ],
@@ -75,20 +85,24 @@
       "Google",
       "多模态",
       "搜索",
-      "免费"
+      "Deep Research"
     ],
-    "summary": "Google 推出的多模态 AI 助手，深度集成 Google 搜索、Gmail、Docs、YouTube 等全家桶生态。",
+    "summary": "Google 推出的 AI 助手，支持对话、文件分析和 Deep Research，并可按用户授权连接 Google Search、Gmail 与 Drive 等来源。",
     "features": [
-      "Google生态深度集成（Gmail/Docs/Photos）",
-      "Gemini 2.0多模态理解能力",
-      "完全免费使用基础功能",
-      "实时联网搜索增强",
-      "支持代码与数学推理"
+      "Deep Research 可制定研究计划并综合多来源生成报告",
+      "Deep Research 默认使用 Google Search，也可按授权加入 Gmail 与 Drive",
+      "支持上传文件、图像以及加入 NotebookLM 笔记本作为研究来源",
+      "研究报告可分享、复制或导出到 Google Docs",
+      "基础访问与 Google AI 付费套餐并存，付费套餐提供更高使用限额"
     ],
-    "official_url": "https://gemini.google.com",
-    "source_url": "https://gemini.google.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://gemini.google.com/",
+    "source_url": "https://support.google.com/gemini/answer/15719111",
+    "evidence_urls": [
+      "https://support.google.com/gemini/answer/15719111",
+      "https://one.google.com/about/"
+    ],
+    "verified_at": "2026-08-30",
+    "status": "verified"
   },
   {
     "id": 4,
@@ -96,7 +110,7 @@
     "english_name": "Kimi",
     "icon": "🌙",
     "category": "text",
-    "price_mode": "free",
+    "price_mode": "paid",
     "scenes": [
       "beginner",
       "chinese"
@@ -105,21 +119,25 @@
       "国产",
       "长文本",
       "中文",
-      "免费",
+      "Agent",
       "月之暗面"
     ],
-    "summary": "月之暗面（Moonshot AI）推出的国产 AI 助手，以超长上下文（200 万字）和优秀的中文能力著称。",
+    "summary": "Moonshot 自研的 AI 助手，支持联网搜索、深度思考、多模态推理和超长文本对话，并提供网页、App 与开放平台。",
     "features": [
-      "200万字超长上下文支持",
-      "优秀的中文理解与创作",
-      "完全免费日常使用",
-      "支持PDF/Word/网页链接分析",
-      "学术论文与书籍批量阅读"
+      "可根据问题自动决定是否联网搜索",
+      "支持深度思考、多模态推理与超长文本对话",
+      "提供面向聊天、Agent 任务及大规模搜索/批处理的多种模型",
+      "可通过网页、移动 App 使用，开发者可接入开放平台 API",
+      "会员采用共享额度池，覆盖 Deep Research、PPT、代码与网站部署等功能"
     ],
-    "official_url": "https://kimi.moonshot.cn",
-    "source_url": "https://kimi.moonshot.cn",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.kimi.com/",
+    "source_url": "https://www.kimi.com/en/help/new-user-guide/overview",
+    "evidence_urls": [
+      "https://www.kimi.com/en/help/new-user-guide/overview",
+      "https://www.kimi.com/en/help/membership/membership-overview"
+    ],
+    "verified_at": "2026-08-30",
+    "status": "verified"
   },
   {
     "id": 5,

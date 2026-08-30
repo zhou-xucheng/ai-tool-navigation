@@ -91,6 +91,20 @@ def validate_tools(tools: object) -> tuple[list[str], list[str]]:
         if verified_at is None:
             warnings.append(f"{label}: content still needs source verification")
 
+        evidence_urls = tool.get("evidence_urls")
+        if evidence_urls is not None:
+            if not isinstance(evidence_urls, list) or not evidence_urls:
+                errors.append(f"{label}.evidence_urls: expected a non-empty array")
+            elif any(not _valid_http_url(url) for url in evidence_urls):
+                errors.append(f"{label}.evidence_urls: every item must be a valid HTTP(S) URL")
+            elif len(evidence_urls) != len(set(evidence_urls)):
+                errors.append(f"{label}.evidence_urls: duplicate URL")
+        if tool.get("status") == "verified":
+            if not evidence_urls:
+                errors.append(f"{label}: verified items require evidence_urls")
+            elif source_url not in evidence_urls:
+                errors.append(f"{label}: source_url must be included in evidence_urls")
+
         summary = str(tool.get("summary") or "").strip()
         if not 12 <= len(summary) <= 500:
             errors.append(f"{label}.summary: expected 12-500 characters")

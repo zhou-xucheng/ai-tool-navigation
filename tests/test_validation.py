@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_data import load_tools, validate_tools  # noqa: E402
-from audit_sources import check_url  # noqa: E402
+from audit_sources import audit, check_url  # noqa: E402
 
 
 class ValidationTests(unittest.TestCase):
@@ -35,9 +35,22 @@ class ValidationTests(unittest.TestCase):
 
     def test_unverified_item_cannot_claim_a_verification_date(self):
         tools = copy.deepcopy(self.tools[:1])
+        tools[0]["status"] = "needs_verification"
         tools[0]["verified_at"] = "2026-08-30"
         errors, _ = validate_tools(tools)
         self.assertTrue(any("must not carry verified_at" in error for error in errors))
+
+    def test_verified_item_requires_traceable_evidence_urls(self):
+        tools = copy.deepcopy(self.tools[:1])
+        tools[0].pop("evidence_urls")
+        errors, _ = validate_tools(tools)
+        self.assertTrue(any("require evidence_urls" in error for error in errors))
+
+    def test_verified_source_must_appear_in_evidence_urls(self):
+        tools = copy.deepcopy(self.tools[:1])
+        tools[0]["source_url"] = "https://example.com/not-in-evidence"
+        errors, _ = validate_tools(tools)
+        self.assertTrue(any("source_url must be included" in error for error in errors))
 
     def test_source_audit_records_redirected_reachable_url(self):
         class Handler(BaseHTTPRequestHandler):
@@ -68,6 +81,13 @@ class ValidationTests(unittest.TestCase):
             permanent = check_url(f"http://127.0.0.1:{server.server_port}/permanent-without-location")
             self.assertTrue(permanent["reachable"])
             self.assertEqual(308, permanent["status"])
+            report = audit([{
+                "official_url": f"http://127.0.0.1:{server.server_port}/ok",
+                "source_url": f"http://127.0.0.1:{server.server_port}/ok",
+                "evidence_urls": [f"http://127.0.0.1:{server.server_port}/evidence"],
+            }], timeout=1, workers=1)
+            self.assertEqual(2, report["total_urls"])
+            self.assertEqual(2, report["reachable"])
         finally:
             server.shutdown()
             server.server_close()
