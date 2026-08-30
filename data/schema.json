@@ -4,7 +4,7 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "name", "english_name", "category", "price_mode", "summary", "official_url", "source_url", "verified_at", "status"],
+    "required": ["id", "name", "english_name", "icon", "category", "price_mode", "scenes", "tags", "summary", "features", "official_url", "source_url", "verified_at", "status"],
     "properties": {
       "id": { "type": "integer", "minimum": 1 },
       "name": { "type": "string", "minLength": 1 },

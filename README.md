@@ -17,6 +17,7 @@
 
 ```bash
 python3 scripts/validate_data.py
+python3 scripts/audit_sources.py
 python3 build_site.py
 python3 -m unittest discover -s tests -v
 python3 run_server.py
@@ -30,10 +31,18 @@ python3 run_server.py
 
 1. 在 `data/tools.json` 新增或修改记录。
 2. 使用官方产品页核验易变化信息，并更新 `source_url`、`verified_at`、`status`。
-3. 执行数据校验和单元测试。
+3. 执行数据校验、来源 URL 在线审计和单元测试。
 4. 重新生成 `index.html` 并在桌面、移动端检查搜索、筛选、收藏和对比。
 5. 在版本记录中说明新增、更新、归档和仍待核验的项目。
 
 ## 隐私
 
 收藏只保存在浏览器 `localStorage`，不会上传服务器。网站为纯静态构建，不包含账号、支付和在线数据库。
+
+## 三类证据不要混用
+
+- `validate_data.py` 只证明字段、日期、URL 格式和状态组合符合本项目规则。
+- `audit_sources.py` 只证明运行时 HTTP 可达性；403、超时或反爬也会如实记录到 `work/source-audit.json`。
+- 只有维护者阅读能支撑具体功能主张的官方页面后，才可填写 `verified_at` 并把状态改为 `verified`。
+
+网页筛选条件会同步到 URL，便于复核者共享同一搜索结果。`archived` 记录保留在数据文件中，但默认不进入公开页面。

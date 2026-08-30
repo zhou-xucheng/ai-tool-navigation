@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -13,8 +13,10 @@ ALLOWED_PRICE_MODES = {"free", "paid", "free+paid", "unknown"}
 ALLOWED_STATUSES = {"verified", "needs_verification", "archived"}
 REQUIRED_FIELDS = {
     "id", "name", "english_name", "category", "price_mode", "summary",
-    "official_url", "source_url", "verified_at", "status",
+    "icon", "scenes", "tags", "features", "official_url", "source_url",
+    "verified_at", "status",
 }
+FRESHNESS_WINDOW = timedelta(days=180)
 
 
 def _valid_http_url(value: object) -> bool:
@@ -78,12 +80,20 @@ def validate_tools(tools: object) -> tuple[list[str], list[str]]:
                 parsed_date = date.fromisoformat(verified_at)
                 if parsed_date > date.today():
                     errors.append(f"{label}.verified_at: cannot be in the future")
+                elif date.today() - parsed_date > FRESHNESS_WINDOW:
+                    warnings.append(f"{label}.verified_at: older than 180 days")
             except (TypeError, ValueError):
                 errors.append(f"{label}.verified_at: expected YYYY-MM-DD or null")
         if tool.get("status") == "verified" and verified_at is None:
             errors.append(f"{label}: verified items require verified_at")
+        if tool.get("status") == "needs_verification" and verified_at is not None:
+            errors.append(f"{label}: needs_verification items must not carry verified_at")
         if verified_at is None:
             warnings.append(f"{label}: content still needs source verification")
+
+        summary = str(tool.get("summary") or "").strip()
+        if not 12 <= len(summary) <= 500:
+            errors.append(f"{label}.summary: expected 12-500 characters")
 
         for field in ("tags", "scenes", "features"):
             value = tool.get(field, [])
@@ -101,6 +111,7 @@ def load_tools(path: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate AI tool catalogue data")
     parser.add_argument("path", nargs="?", default="data/tools.json")
+    parser.add_argument("--strict-warnings", action="store_true", help="Return non-zero when warnings exist")
     args = parser.parse_args()
     path = Path(args.path)
     tools = load_tools(path)
@@ -110,7 +121,7 @@ def main() -> int:
     for error in errors:
         print(f"ERROR {error}")
     print(f"Validated {len(tools)} tools: {len(errors)} error(s), {len(warnings)} warning(s)")
-    return 1 if errors else 0
+    return 1 if errors or (args.strict_warnings and warnings) else 0
 
 
 if __name__ == "__main__":

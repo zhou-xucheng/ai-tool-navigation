@@ -1,12 +1,15 @@
 import copy
 import sys
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_data import load_tools, validate_tools  # noqa: E402
+from audit_sources import check_url  # noqa: E402
 
 
 class ValidationTests(unittest.TestCase):
@@ -29,6 +32,45 @@ class ValidationTests(unittest.TestCase):
         tools[0]["official_url"] = ""
         errors, _ = validate_tools(tools)
         self.assertTrue(any("official_url" in error for error in errors))
+
+    def test_unverified_item_cannot_claim_a_verification_date(self):
+        tools = copy.deepcopy(self.tools[:1])
+        tools[0]["verified_at"] = "2026-08-30"
+        errors, _ = validate_tools(tools)
+        self.assertTrue(any("must not carry verified_at" in error for error in errors))
+
+    def test_source_audit_records_redirected_reachable_url(self):
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802
+                if self.path == "/redirect":
+                    self.send_response(302)
+                    self.send_header("Location", "/ok")
+                    self.end_headers()
+                elif self.path == "/permanent-without-location":
+                    self.send_response(308)
+                    self.end_headers()
+                else:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html")
+                    self.end_headers()
+                    self.wfile.write(b"ok")
+
+            def log_message(self, *_args):
+                return
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            result = check_url(f"http://127.0.0.1:{server.server_port}/redirect")
+            self.assertTrue(result["reachable"])
+            self.assertTrue(str(result["final_url"]).endswith("/ok"))
+            permanent = check_url(f"http://127.0.0.1:{server.server_port}/permanent-without-location")
+            self.assertTrue(permanent["reachable"])
+            self.assertEqual(308, permanent["status"])
+        finally:
+            server.shutdown()
+            server.server_close()
 
 
 if __name__ == "__main__":

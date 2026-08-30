@@ -23,6 +23,7 @@ CATEGORY_NAMES = {
 
 
 def render_html(tools: list[dict]) -> str:
+    tools = [tool for tool in tools if tool.get("status") != "archived"]
     payload = json.dumps(tools, ensure_ascii=False).replace("</", "<\\/")
     build_date = date.today().isoformat()
     return f'''<!doctype html>
@@ -93,7 +94,9 @@ def render_html(tools: list[dict]) -> str:
   <script>
     const tools=JSON.parse(document.getElementById('tool-data').textContent);
     const categoryNames={json.dumps(CATEGORY_NAMES, ensure_ascii=False)};
-    const state={{query:'',category:'all',price:'all',favoritesOnly:false,favorites:new Set(JSON.parse(localStorage.getItem('ai-directory-favorites')||'[]')),compare:new Set()}};
+    const params=new URLSearchParams(location.search);
+    const storedFavorites=(()=>{{try{{const value=JSON.parse(localStorage.getItem('ai-directory-favorites')||'[]');return Array.isArray(value)?value:[]}}catch{{return []}}}})();
+    const state={{query:params.get('q')||'',category:params.get('category')||'all',price:params.get('price')||'all',favoritesOnly:false,favorites:new Set(storedFavorites),compare:new Set()}};
     const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[ch]));
     const byId=id=>tools.find(tool=>tool.id===Number(id));
     const statusLabel=tool=>tool.status==='verified'&&tool.verified_at?`已核验 · ${{tool.verified_at}}`:'待核验';
@@ -106,8 +109,10 @@ def render_html(tools: list[dict]) -> str:
     }}
     function showDetail(tool){{document.getElementById('dialogTitle').textContent=tool.name;document.getElementById('dialogBody').innerHTML=`<p>${{esc(tool.summary)}}</p><h3>记录中的功能</h3><ul>${{tool.features.map(x=>`<li>${{esc(x)}}</li>`).join('')}}</ul><p><strong>核验状态：</strong>${{statusLabel(tool)}}</p><p><strong>来源：</strong><a href="${{esc(tool.source_url)}}" target="_blank" rel="noopener noreferrer">${{esc(tool.source_url)}}</a></p><p>待核验记录仅表示从 V1 迁移，功能和价格应以官网当前信息为准。</p>`;document.getElementById('dialog').showModal();}}
     function showCompare(){{const selected=[...state.compare].map(byId).filter(Boolean);document.getElementById('dialogTitle').textContent='工具对比';document.getElementById('dialogBody').innerHTML=`<div style="overflow:auto"><table><thead><tr><th>字段</th>${{selected.map(x=>`<th>${{esc(x.name)}}</th>`).join('')}}</tr></thead><tbody><tr><th>分类</th>${{selected.map(x=>`<td>${{esc(categoryNames[x.category]||x.category)}}</td>`).join('')}}</tr><tr><th>价格模式</th>${{selected.map(x=>`<td>${{esc(x.price_mode)}}</td>`).join('')}}</tr><tr><th>标签</th>${{selected.map(x=>`<td>${{x.tags.map(esc).join('、')}}</td>`).join('')}}</tr><tr><th>核验</th>${{selected.map(x=>`<td>${{statusLabel(x)}}</td>`).join('')}}</tr><tr><th>来源</th>${{selected.map(x=>`<td><a href="${{esc(x.source_url)}}" target="_blank" rel="noopener">查看</a></td>`).join('')}}</tr></tbody></table></div>`;document.getElementById('dialog').showModal();}}
+    function syncUrl(){{const next=new URLSearchParams();if(state.query)next.set('q',state.query);if(state.category!=='all')next.set('category',state.category);if(state.price!=='all')next.set('price',state.price);history.replaceState(null,'',next.toString()?`?${{next}}`:location.pathname)}}
     const categories=[...new Set(tools.map(x=>x.category))].sort();document.getElementById('category').insertAdjacentHTML('beforeend',categories.map(id=>`<option value="${{esc(id)}}">${{esc(categoryNames[id]||id)}}</option>`).join(''));
-    document.getElementById('search').addEventListener('input',event=>{{state.query=event.target.value.trim();render()}});document.getElementById('category').addEventListener('change',event=>{{state.category=event.target.value;render()}});document.getElementById('price').addEventListener('change',event=>{{state.price=event.target.value;render()}});
+    document.getElementById('search').value=state.query;document.getElementById('category').value=categories.includes(state.category)?state.category:'all';state.category=document.getElementById('category').value;document.getElementById('price').value=['free','free+paid','paid','unknown'].includes(state.price)?state.price:'all';state.price=document.getElementById('price').value;
+    document.getElementById('search').addEventListener('input',event=>{{state.query=event.target.value.trim();syncUrl();render()}});document.getElementById('category').addEventListener('change',event=>{{state.category=event.target.value;syncUrl();render()}});document.getElementById('price').addEventListener('change',event=>{{state.price=event.target.value;syncUrl();render()}});
     document.getElementById('favorites').addEventListener('click',event=>{{state.favoritesOnly=!state.favoritesOnly;event.currentTarget.setAttribute('aria-pressed',state.favoritesOnly);event.currentTarget.textContent=state.favoritesOnly?'显示全部':'只看收藏';render()}});
     document.getElementById('list').addEventListener('click',event=>{{const detail=event.target.closest('[data-detail]'),fav=event.target.closest('[data-favorite]'),compare=event.target.closest('[data-compare]');if(detail)showDetail(byId(detail.dataset.detail));if(fav){{const id=Number(fav.dataset.favorite);state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);localStorage.setItem('ai-directory-favorites',JSON.stringify([...state.favorites]));render()}}if(compare){{const id=Number(compare.dataset.compare);state.compare.has(id)?state.compare.delete(id):state.compare.add(id);render()}}}});
     document.getElementById('openCompare').addEventListener('click',showCompare);document.getElementById('clearCompare').addEventListener('click',()=>{{state.compare.clear();render()}});document.getElementById('closeDialog').addEventListener('click',()=>document.getElementById('dialog').close());document.getElementById('dialog').addEventListener('click',event=>{{if(event.target===event.currentTarget)event.currentTarget.close()}});render();
