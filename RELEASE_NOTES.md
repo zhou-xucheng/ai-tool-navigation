@@ -30,6 +30,8 @@
 - 完成第 37–40 条记录的官方来源复核：Character.AI、Meta AI、Grok 与 Mistral Vibe；当前公开工具共 38 条已核验，另有 2 条已核验归档。
 - Character.AI 补充未满 18 岁用户停止开放式 AI 聊天的边界；Meta AI 更新为 Muse Spark 和部分市场的研究/任务能力，因官网没有可直接复核的统一套餐结论而将价格模式标为 `unknown`。
 - Grok 删除旧 Grok-3、人物归属和“幽默著称”等过时或主观表述，更新到 Build、Automations 与 Grok 4.5；Mistral 记录从泛指模型公司改为由 Le Chat 更名升级的 Vibe 工作与编程代理。
+- 完成第 41–44 条记录的官方来源复核：Llama、Poe、Pi 与秘塔AI搜索；当前公开工具共 42 条已核验，另有 2 条已核验归档，剩余 6 条待核验。
+- Llama 更新为 Llama 4 Scout/Maverick 并明确自定义 Community License；Poe 补齐每日免费积分、订阅与 API 机器人；Pi 删除心理健康支持和主观排名；秘塔删除“来源可靠”保证并补充官方结果核实边界。
 
 ### 证据边界
 

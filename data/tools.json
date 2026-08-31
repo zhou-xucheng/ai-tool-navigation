@@ -1437,24 +1437,29 @@
       "enterprise"
     ],
     "tags": [
-      "开源",
+      "开放权重",
       "Meta",
       "大模型",
       "本地部署",
-      "Llama 3"
+      "Llama 4"
     ],
-    "summary": "Meta（Facebook 母公司）推出的开源大语言模型系列，从最初的 Llama 1 发展到 Llama 3.1 405B，是开源大模型的标杆产品。",
+    "summary": "Meta 面向开发者、研究者和企业提供的开放权重模型系列；当前官方入口列出 Llama 4 Scout 与 Maverick，可直接或通过合作伙伴获取，但使用受 Llama 4 Community License 和可接受使用政策约束。",
     "features": [
-      "完全开源可商用（Llama 3/3.1等）",
-      "多种参数规模可选（8B-405B）",
-      "本地部署隐私可控",
-      "丰富的社区微调模型",
-      "多模态支持（Llama 3.2 Vision）"
+      "Llama 4 Scout 与 Maverick 两种混合专家模型",
+      "原生处理文本与图像输入，输出文本与代码",
+      "Scout 最高 10M 上下文，Maverick 最高 1M 上下文",
+      "可从 Meta、Hugging Face、Kaggle 或云端合作伙伴获取",
+      "采用自定义 Community License，并非无条件开源许可"
     ],
-    "official_url": "https://llama.meta.com",
-    "source_url": "https://llama.meta.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://ai.meta.com/llama/",
+    "source_url": "https://ai.meta.com/llama/get-started/",
+    "evidence_urls": [
+      "https://ai.meta.com/llama/get-started/",
+      "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 42,
@@ -1474,18 +1479,23 @@
       "机器人",
       "集成"
     ],
-    "summary": "Quora 推出的一站式 AI 聊天平台，集成了当前主流的多个顶级大模型（GPT、Claude、Llama、Gemini、DALL-E 等），让用户在一个界面内自由切换。",
+    "summary": "Poe 是 Quora 平台的一部分，在一个界面中提供官方及用户创建的 AI 机器人与应用，覆盖文本、图像、音频和视频等模型；非付费用户有每日重置积分，订阅与加购积分提供更高用量。",
     "features": [
-      "一站式访问多个顶级大模型",
-      "自定义机器人（Bot）创建",
-      "手机APP与网页端",
-      "社区机器人分享",
-      "提示词与对话管理"
+      "浏览并使用多家模型提供方及用户创建的机器人",
+      "支持文本、图像、音频和视频生成机器人",
+      "可创建提示词机器人和接入自有端点的 API 机器人",
+      "网页、iOS、Android、Mac 与 Windows 多端使用",
+      "免费每日积分、订阅积分和加购积分共存"
     ],
     "official_url": "https://poe.com",
-    "source_url": "https://poe.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs",
+    "evidence_urls": [
+      "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs",
+      "https://creator.poe.com/docs/api-bots/overview",
+      "https://creator.poe.com/docs/external-applications/openai-compatible-api"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 43,
@@ -1493,34 +1503,40 @@
     "english_name": "Pi",
     "icon": "🧘",
     "category": "plus",
-    "price_mode": "free",
+    "price_mode": "unknown",
     "scenes": [
       "beginner"
     ],
     "tags": [
       "Inflection",
       "对话",
-      "情感",
+      "个人智能",
       "简洁",
       "语音"
     ],
-    "summary": "Inflection AI 推出的个人 AI 助手，以温暖、共情、支持性的对话体验为核心差异化，是市场上最注重『情感连接』的 AI 产品。",
+    "summary": "Inflection AI 的个人智能伙伴，官方将其定位为具有人本、共情和上下文感知能力的对话产品；当前可通过网页使用，并有 iOS 与 Android 端语音交互说明。",
     "features": [
-      "温暖共情的对话风格",
-      "高质量AI语音对话",
-      "简洁易用的界面",
-      "心理健康支持",
-      "多平台APP体验"
+      "面向个人对话的人本、共情和上下文感知体验",
+      "网页、iOS 与 Android 支持语音输入和朗读",
+      "可跨对话保存、编辑或清除长期偏好记忆",
+      "支持好奇探索、日常反思和持续对话",
+      "当前帮助中心说明默认使用 Inflection-2，不能自行切换模型"
     ],
     "official_url": "https://pi.ai",
-    "source_url": "https://pi.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://inflection.ai/",
+    "evidence_urls": [
+      "https://inflection.ai/",
+      "https://help.pi.ai/en/articles/13171336-how-do-i-use-voice-to-talk-with-pi",
+      "https://help.pi.ai/en/articles/15425697-pi-s-memory",
+      "https://help.pi.ai/en/articles/13171529-how-do-i-choose-which-large-language-model-powers-pi"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 44,
     "name": "秘塔搜索",
-    "english_name": "Meta AI Search",
+    "english_name": "MetaSo AI Search",
     "icon": "🔎",
     "category": "plus",
     "price_mode": "free+paid",
@@ -1533,20 +1549,26 @@
       "AI搜索",
       "中文",
       "秘塔",
-      "专业"
+      "深度研究"
     ],
-    "summary": "秘塔科技推出的中文 AI 搜索引擎，专注中文信息检索，提供结构化、来源可靠的搜索结果，是国产 AI 搜索的代表产品。",
+    "summary": "上海秘塔网络科技有限公司提供的智能检索服务，可从公开网页或用户上传内容中检索并基于相关链接与文档生成回答；官方协议明确提醒结果可能不准确，仍需用户自行核实。",
     "features": [
-      "中文精准搜索理解",
-      "AI结构化结果输出",
-      "思维导图展示",
-      "学术论文检索",
-      "企业与专业搜索场景"
+      "支持全网、文库和学术检索范围及文献分区筛选",
+      "提供深度研究、先想后搜和先搜后扩模式",
+      "可上传文件并建立专题与知识岛",
+      "提供幻灯片及学习内容生成入口",
+      "搜索、读取网页和问答 API 已支持 MCP 协议"
     ],
     "official_url": "https://metaso.cn",
-    "source_url": "https://metaso.cn",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://metaso.cn/",
+    "evidence_urls": [
+      "https://metaso.cn/",
+      "https://metaso.cn/about-us",
+      "https://metaso.cn/search-api/playground",
+      "https://metaso.cn/meta-user-policy"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 45,
