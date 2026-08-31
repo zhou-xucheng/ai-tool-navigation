@@ -1144,22 +1144,27 @@
     "tags": [
       "写作",
       "语法",
-      "英文",
-      "检查",
-      "AI"
+      "多语言",
+      "AI",
+      "云端"
     ],
-    "summary": "全球最受欢迎的 AI 语法和写作检查工具，在浏览器、Office、IDE、移动端实现全面覆盖。",
+    "summary": "Superhuman 产品套件中的云端 AI 写作产品，可在网页、桌面和移动端提供写作建议与生成式 AI 辅助。",
     "features": [
-      "实时语法与拼写检查",
-      "风格与语气建议",
-      "AI写作助手（Generative AI）",
-      "浏览器/Office/IDE集成",
-      "抄袭检测与多语言支持"
+      "写作建议分为正确性、清晰度、吸引力和表达效果四类",
+      "提供网页编辑器、Windows/Mac、浏览器扩展与移动端入口；产品依赖联网使用",
+      "生成式 AI 可用于起草、构思、改写和回复，具体入口因客户端而异",
+      "除英语外支持中文、日语、韩语、西班牙语等多种语言的建议，所有套餐均可使用多语言建议",
+      "Grammarly Free 可长期使用，也提供 Pro、Plus、Business 等付费订阅"
     ],
-    "official_url": "https://www.grammarly.com",
-    "source_url": "https://www.grammarly.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.grammarly.com/",
+    "source_url": "https://support.grammarly.com/hc/en-us/articles/19812297751053-Get-started-with-Grammarly",
+    "evidence_urls": [
+      "https://support.grammarly.com/hc/en-us/articles/19812297751053-Get-started-with-Grammarly",
+      "https://support.grammarly.com/hc/en-us/articles/40707200788493-What-is-Superhuman",
+      "https://support.grammarly.com/hc/en-us/articles/115000090971-Does-Grammarly-support-languages-other-than-English"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 34,
@@ -1179,18 +1184,24 @@
       "合成",
       "多语言"
     ],
-    "summary": "业界领先的 AI 语音合成平台，以超逼真的语音质量和强大的语音克隆能力闻名于创作者社区。",
+    "summary": "面向创作者和开发者的 AI 音频平台，覆盖文本转语音、语音克隆、跨语言配音及 API 接入。",
     "features": [
-      "超逼真语音合成",
-      "语音克隆（支持29种语言）",
-      "多语言文本转语音",
-      "AI语音翻译",
-      "API与SDK集成"
+      "提供文本转语音、语音转文字、语音变换、音效和音乐等网页及 API 能力",
+      "语音克隆从 Starter 套餐起开放；免费套餐的自定义音色位仅可用于 Voice Design",
+      "自动配音支持 90 多种语言，并保留说话者情绪、时序、音色特征与背景音",
+      "Dubbing v2 的免费配音自动带水印，付费配音不带水印",
+      "付费套餐生成内容带商业使用权；免费套餐仅限署名的非商业使用"
     ],
-    "official_url": "https://elevenlabs.io",
-    "source_url": "https://elevenlabs.io",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://elevenlabs.io/",
+    "source_url": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+    "evidence_urls": [
+      "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+      "https://elevenlabs.io/docs/overview/administration/billing",
+      "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning",
+      "https://elevenlabs.io/pricing/api"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 35,
@@ -1208,20 +1219,26 @@
       "歌曲生成",
       "歌词",
       "创作",
-      "V3"
+      "编辑"
     ],
-    "summary": "革命性的 AI 音乐生成工具，让普通人也能在几分钟内创作包含人声、旋律、和声的完整歌曲。",
+    "summary": "面向歌曲生成与后续编辑的 AI 音乐服务，提供免费额度和付费套餐，并按生成时的套餐区分使用权。",
     "features": [
-      "AI生成完整歌曲（带人声）",
-      "支持自定义歌词与风格",
-      "Suno V3高质量音乐",
-      "音乐风格多样性强",
-      "商业授权使用"
+      "免费套餐每天补充 50 credits；Pro 和 Premier 提供更高月度额度",
+      "Song Editor 可替换片段、编辑歌词、延长歌曲、裁剪并添加淡入淡出",
+      "Personas 可保存歌曲的人声与风格特征，并在 Custom 模式的新歌曲中调用",
+      "付费订阅期间生成的歌曲可按服务条款进行商业使用",
+      "免费套餐生成的歌曲只允许非商业使用；扩展他人作品时也不应假定拥有原始素材权利"
     ],
-    "official_url": "https://suno.com",
-    "source_url": "https://suno.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://suno.com/",
+    "source_url": "https://help.suno.com/en/articles/2410049",
+    "evidence_urls": [
+      "https://help.suno.com/en/articles/2410049",
+      "https://help.suno.com/en/articles/2871105",
+      "https://help.suno.com/en/articles/6141505",
+      "https://help.suno.com/en/articles/3484161"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 36,
@@ -1237,21 +1254,27 @@
       "AI音乐",
       "歌曲",
       "创作",
-      "专业",
-      "社区"
+      "编辑",
+      "音频上传"
     ],
-    "summary": "专业级 AI 音乐创作平台，由前 DeepMind 团队成员创立，在高保真音质和精细风格控制方面口碑极佳。",
+    "summary": "提供歌曲生成、延长、混音和局部编辑的 AI 音乐服务；核心创作可免费使用，但当前已停用音视频及分轨下载。",
     "features": [
-      "专业级AI歌曲生成",
-      "高音质输出",
-      "社区灵感与分享",
-      "风格精细控制",
-      "多语言歌词支持"
+      "创建音乐需要账号，核心创作体验可免费使用",
+      "免费账号有每日 10 credits 和额外每月 100 credits；Standard 与 Pro 提供更高月度额度",
+      "Create、Extend、Remix、Inpaint 与 Edit 均按生成次数消耗 credits",
+      "付费用户可上传自有音频进行 Extend、Inpaint、Session、Remix 或 Style，并须确认拥有相应权利",
+      "自 2026 年 2 月官方说明起，音频、视频和 stems 下载均处于停用状态"
     ],
-    "official_url": "https://www.udio.com",
-    "source_url": "https://www.udio.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.udio.com/",
+    "source_url": "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+    "evidence_urls": [
+      "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+      "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
+      "https://help.udio.com/en/articles/10739104-creating-a-udio-account",
+      "https://help.udio.com/en/articles/10754328-create-music-with-your-own-audio"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 37,

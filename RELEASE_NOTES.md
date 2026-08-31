@@ -24,6 +24,9 @@
 - 完成第 29–32 条记录的官方来源复核：Notion AI、腾讯混元、Gamma 与 Zapier。
 - Notion AI 更新为 Agent、企业搜索、研究和会议纪要的当前形态；腾讯混元明确旧平台迁移 TokenHub 及一次性免费资源包/付费 API 边界。
 - Gamma 补齐文档、网站、导入文本重排和多格式导出；Zapier 更新为包含 Zaps、Tables、Forms、MCP 的 AI 编排平台及 8,000+ 应用生态。
+- 完成第 33–36 条记录的官方来源复核：Grammarly、ElevenLabs、Suno 与 Udio；当前公开工具共 34 条已核验，另有 2 条已核验归档。
+- Grammarly 补充 Superhuman 品牌变更与多语言建议；ElevenLabs 删除旧“语音克隆支持 29 种语言”表述，改为配音能力支持 90+ 语言并拆清免费/付费授权。
+- Suno 删除 V3 和“革命性”等过期或主观描述，并按生成时套餐说明商业使用边界；Udio 明确当前音频、视频和 stems 下载均已停用。
 
 ### 证据边界
 
