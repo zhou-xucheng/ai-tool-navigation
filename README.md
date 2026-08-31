@@ -64,6 +64,18 @@ python3 run_server.py
 
 搜索、分类、价格和收藏组合筛选集中在 `site_logic.mjs`。生成页面以 ES module 方式直接导入这一实现，Node 测试也调用同一模块，避免测试一套、浏览器运行另一套。测试覆盖中英文及大小写搜索、名称/简介/标签/功能字段，以及分类、价格和仅收藏条件的组合结果；Python 构建测试同时固定生成页必须导入共享模块。
 
+## 实际浏览器截图
+
+以下截图由本地生成后的 `index.html` 通过 Playwright 驱动真实 Chrome/Chromium 采集，并由 `docs/browser-evidence.json` 记录图片尺寸、浏览器 `innerWidth`、文档 `scrollWidth`、可见条目、移动端操作区最小高度、URL 状态与 SHA-256。先执行 `npm install --ignore-scripts`，再运行 `npm run capture:evidence`；需要本机 Chrome/Chromium，也可用 `BROWSER_EVIDENCE_CHROME` 和 `BROWSER_EVIDENCE_NODE` 指定路径。
+
+![桌面端完整目录](docs/images/catalogue-desktop.png)
+
+![390px 移动端布局](docs/images/catalogue-mobile.png)
+
+![视频分类与价格筛选结果](docs/images/catalogue-filtered.png)
+
+截图清单会拒绝横向溢出、伪视口尺寸和低于 44px 的移动端操作按钮。它只证明本地页面在这三个 Chromium 视口和 URL 状态下渲染成功，不证明 GitHub Pages 已部署、公网可访问、其他浏览器兼容、物理手机行为或用户已经验收。
+
 ## 更新流程
 
 1. 在 `data/tools.json` 新增或修改记录。

@@ -1,0 +1,75 @@
+{
+  "format": "ai-tool-navigation-browser-evidence",
+  "version": 2,
+  "captured_at": "2026-08-31T06:25:26.646077+00:00",
+  "browser": "Google Chrome",
+  "screenshots": [
+    {
+      "path": "docs/images/catalogue-desktop.png",
+      "url_path": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "layout": {
+        "inner_width": 1440,
+        "document_client_width": 1440,
+        "document_scroll_width": 1440,
+        "body_scroll_width": 1440,
+        "minimum_action_height": 33.59375,
+        "visible_tool_count": 47,
+        "result_text": "显示 47 / 47 条工具",
+        "http_status": 200,
+        "console_error_count": 0
+      },
+      "sha256": "497f383c83c0eb0e137db6aa5ab3efbe3ed294fe58002f548bb7903c91de1cc3",
+      "byte_length": 186067,
+      "expected_state": "47 / 47 tools, unfiltered desktop list"
+    },
+    {
+      "path": "docs/images/catalogue-mobile.png",
+      "url_path": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "inner_width": 390,
+        "document_client_width": 390,
+        "document_scroll_width": 390,
+        "body_scroll_width": 390,
+        "minimum_action_height": 44,
+        "visible_tool_count": 47,
+        "result_text": "显示 47 / 47 条工具",
+        "http_status": 200,
+        "console_error_count": 0
+      },
+      "sha256": "428f1c2e1ed4529ef40979e144305152c9b7ff51f2f564514d1683a45ccc4ba4",
+      "byte_length": 79023,
+      "expected_state": "47 / 47 tools, single-column mobile controls"
+    },
+    {
+      "path": "docs/images/catalogue-filtered.png",
+      "url_path": "/?category=video&price=free%2Bpaid",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "layout": {
+        "inner_width": 1440,
+        "document_client_width": 1440,
+        "document_scroll_width": 1440,
+        "body_scroll_width": 1440,
+        "minimum_action_height": 33.59375,
+        "visible_tool_count": 2,
+        "result_text": "显示 2 / 47 条工具",
+        "http_status": 200,
+        "console_error_count": 0
+      },
+      "sha256": "11d19679061a5489df22739aa805201e36f3bc89b05785bef746c3de2956d12f",
+      "byte_length": 140970,
+      "expected_state": "2 / 47 tools: Runway and Pika"
+    }
+  ],
+  "evidence_boundary": "These files prove a local generated page rendered without horizontal overflow at the recorded Chromium viewports and URLs. They do not prove GitHub Pages deployment, public reachability, other browsers, physical-device behavior, or user acceptance."
+}

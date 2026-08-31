@@ -1,0 +1,10 @@
+{
+  "name": "traceable-ai-tool-navigation",
+  "private": true,
+  "scripts": {
+    "capture:evidence": "python3 scripts/capture_browser_evidence.py"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
