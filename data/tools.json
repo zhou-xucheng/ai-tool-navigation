@@ -427,28 +427,32 @@
     "category": "image",
     "price_mode": "free+paid",
     "scenes": [
-      "creator",
-      "chinese"
+      "creator"
     ],
     "tags": [
       "AI绘画",
       "文字生成",
       "Logo",
       "海报",
-      "免费"
+      "Canvas"
     ],
-    "summary": "专注于文字渲染和 Logo 设计的 AI 图像生成工具，能够在图像中生成精确可读的中英文文字，这是同类工具中最强的差异化能力。",
+    "summary": "提供文字到图像、图中文字排版和编辑工作流的 AI 创作工具，当前文档列出的最新主模型为 Ideogram 3.0。",
     "features": [
-      "文字渲染精准（含中英文）",
-      "Logo设计与海报生成能力强",
-      "多种预设艺术风格",
-      "社区广场与灵感参考",
-      "支持AI Remix编辑"
+      "官方将图中文字能力用于 Logo、品牌、按需印刷和设计版式等场景",
+      "Ideogram 3.0 支持文字到图像、风格与提示词控制",
+      "Character Reference 可用一张参考图维持角色一致性",
+      "Canvas 支持生成、Remix、局部重绘、扩图、文字排版与导出",
+      "提供免费套餐及 Plus、Pro、Team 等付费套餐，部分编辑和批量功能受套餐限制"
     ],
-    "official_url": "https://ideogram.ai",
-    "source_url": "https://ideogram.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://ideogram.ai/",
+    "source_url": "https://docs.ideogram.ai/",
+    "evidence_urls": [
+      "https://docs.ideogram.ai/",
+      "https://docs.ideogram.ai/canvas-and-editing/canvas/canvas-overview",
+      "https://docs.ideogram.ai/plans-and-pricing/available-plans"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 14,
@@ -468,49 +472,62 @@
       "训练",
       "模型"
     ],
-    "summary": "专注于游戏美术和创意内容生产的 AI 生成平台，在游戏资产、概念艺术、角色设计等领域具有独特优势。",
+    "summary": "面向创意内容生产的生成式 AI 套件，覆盖图像生成与编辑、视频、放大、去背景和自定义模型等工作流。",
     "features": [
-      "游戏资产生成专精",
-      "动漫与插画风格丰富",
-      "自定义模型训练",
-      "社区分享与预设",
-      "支持视频与3D资产"
+      "可从文字或参考图生成图像，并选择模型或自动匹配",
+      "Omni 编辑、Canvas、图像引导和放大工具支持进一步调整结果",
+      "提供文字到视频和图片到视频工作流",
+      "可训练自定义模型，但官方说明当前不支持下载已训练模型",
+      "免费用户有每日 Token 配额，付费套餐按月提供额度和高级功能"
     ],
-    "official_url": "https://leonardo.ai",
-    "source_url": "https://leonardo.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://leonardo.ai/",
+    "source_url": "https://leonardo.ai/ai-image-generator",
+    "evidence_urls": [
+      "https://leonardo.ai/ai-image-generator",
+      "https://leonardo.ai/ai-video-generator",
+      "https://intercom.help/leonardo-ai/en/articles/8044033-token-usage",
+      "https://intercom.help/leonardo-ai/en/articles/7051613-frequently-asked-questions"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 15,
-    "name": "Flux",
-    "english_name": "Flux",
+    "name": "FLUX.2",
+    "english_name": "FLUX.2",
     "icon": "🌟",
     "category": "image",
     "price_mode": "free+paid",
     "scenes": [
-      "opensource",
-      "creator"
+      "creator",
+      "developer",
+      "opensource"
     ],
     "tags": [
-      "开源",
+      "开放权重",
       "AI绘画",
-      "Black Forest",
-      "最新模型",
-      "高质量"
+      "Black Forest Labs",
+      "图像编辑",
+      "API"
     ],
-    "summary": "Black Forest Labs 推出的新一代图像生成大模型，被广泛认为是目前质量最高的开源图像模型之一，在细节、构图、光照方面表现卓越。",
+    "summary": "Black Forest Labs 当前推荐的图像生成与编辑模型家族，包含 API 商业型号和具有不同开放许可的 FLUX.2 [klein] 权重。",
     "features": [
-      "Flux Schnell免费快速生成",
-      "Pro版本图像质量超强",
-      "精准的提示词理解",
-      "开源权重可商用",
-      "速度快质量高"
+      "FLUX.2 统一支持文字到图像和多参考图编辑",
+      "API 提供 max、pro、flex、klein 等面向不同速度与控制需求的型号",
+      "Playground 与 API 采用按量付费，FLUX.2 [dev] 可免费本地开发但限非商业用途",
+      "FLUX.2 [klein] 4B 权重采用 Apache 2.0，9B 权重采用非商业许可",
+      "固定快照端点可用于需要模型版本可复现的工作流"
     ],
-    "official_url": "https://blackforestlabs.ai",
-    "source_url": "https://blackforestlabs.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://blackforestlabs.ai/",
+    "source_url": "https://docs.bfl.ai/quick_start/introduction",
+    "evidence_urls": [
+      "https://docs.bfl.ai/quick_start/introduction",
+      "https://docs.bfl.ai/flux_2/flux2_overview",
+      "https://docs.bfl.ai/quick_start/pricing",
+      "https://docs.bfl.ai/quick_start/generating_images"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 16,
@@ -518,29 +535,32 @@
     "english_name": "Sora",
     "icon": "🎬",
     "category": "video",
-    "price_mode": "paid",
+    "price_mode": "unknown",
     "scenes": [
       "creator"
     ],
     "tags": [
       "OpenAI",
-      "视频生成",
-      "AI",
-      "最新",
-      "电影级"
+      "已停止服务",
+      "数据导出",
+      "API退役"
     ],
-    "summary": "OpenAI 推出的视频生成大模型，Sora 代表了当前世界顶级的文生视频技术水平，能够生成包含复杂物理交互、多角色、长镜头的高质量视频。",
+    "summary": "OpenAI 已停止提供的历史视频生成产品：Sora 网页版和应用端已于 2026-04-26 停止服务，API 计划于 2026-09-24 停止。",
     "features": [
-      "最长60秒高质量视频",
-      "物理世界模拟逼真",
-      "多视角与镜头运动",
-      "文生视频与图生视频",
-      "集成于ChatGPT对话中"
+      "Sora 网页版和应用端已停止服务，不再作为可用产品展示",
+      "Sora API 官方计划于 2026-09-24 停止服务",
+      "历史用户可前往官方 sunset 页面申请导出已创建内容",
+      "官方说明最终导出窗口结束后会永久删除相关 Sora 数据",
+      "本记录保留退役事实和迁移提示，不再宣传历史生成能力"
     ],
-    "official_url": "https://openai.com/sora",
-    "source_url": "https://openai.com/sora",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://sora.chatgpt.com/sunset",
+    "source_url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+    "evidence_urls": [
+      "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+      "https://openai.com/index/sora-2-system-card/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "archived"
   },
   {
     "id": 17,

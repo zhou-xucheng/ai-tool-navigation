@@ -9,6 +9,9 @@
 - 完成第 9–12 条记录的官方来源复核：Perplexity、Midjourney、Stable Diffusion 与 ChatGPT Images。
 - 按官方文档将 Midjourney 默认版本更新为 V8.2，将 Stable Diffusion 的使用边界改为 Community/Enterprise 许可，并删除“完全开源免费”的笼统结论。
 - 将过期的 DALL-E 记录更新为 ChatGPT Images；明确官方 DALL·E GPT 已于 2026-08-30 退役，并补充当前 GPT-Image-2 API 模型证据。
+- 完成第 13–16 条记录的官方来源复核：Ideogram、Leonardo.Ai、FLUX.2 与 Sora。
+- 删除“文字渲染最强”“游戏资产专精”“质量最高开源模型”“电影级”等无法由当前官方资料客观证明的表述。
+- 按官方退役说明归档 Sora：网页和应用端已于 2026-04-26 停止服务，API 计划于 2026-09-24 停止；公开目录不再把它作为可用工具展示。
 
 ### 证据边界
 
