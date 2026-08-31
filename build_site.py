@@ -8,10 +8,12 @@ from datetime import date
 from pathlib import Path
 
 from scripts.validate_data import load_tools, validate_tools
+from scripts.verification_summary import summarize_verification, write_summary
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "tools.json"
 OUTPUT_PATH = ROOT / "index.html"
+SUMMARY_PATH = ROOT / "work" / "verification-summary.json"
 
 CATEGORY_NAMES = {
     "text": "文本对话", "image": "图像生成", "video": "视频生成",
@@ -23,6 +25,7 @@ CATEGORY_NAMES = {
 
 
 def render_html(tools: list[dict]) -> str:
+    verification_summary = summarize_verification(tools, as_of=date.today())
     tools = [tool for tool in tools if tool.get("status") != "archived"]
     verified_count = sum(tool.get("status") == "verified" for tool in tools)
     payload = json.dumps(tools, ensure_ascii=False).replace("</", "<\\/")
@@ -77,7 +80,7 @@ def render_html(tools: list[dict]) -> str:
   </style>
 </head>
 <body>
-  <header><div class="shell"><div class="eyebrow">Traceable AI Directory · V2</div><h1>AI 工具索引</h1><p class="intro">按用途寻找工具，也能看见每条信息的来源与核验状态。这里不展示无来源的评分、点赞或实时价格。</p><div class="notice">核验进度：{verified_count} / {len(tools)} 条已按官方来源复核；其余迁移内容统一标记为“待核验”，不能视作当前事实。</div></div></header>
+  <header><div class="shell"><div class="eyebrow">Traceable AI Directory · V2</div><h1>AI 工具索引</h1><p class="intro">按用途寻找工具，也能看见每条信息的来源与核验状态。这里不展示无来源的评分、点赞或实时价格。</p><div class="notice">核验进度：{verified_count} / {len(tools)} 条已按官方来源复核；{verification_summary['stale_after_days']} 天内仍属新鲜：{verification_summary['fresh_verified_public_records']} 条，过期待复核：{verification_summary['stale_verified_public_records']} 条。日期新鲜不代表产品内容未变化。</div></div></header>
   <main class="shell">
     <div class="toolbar" aria-label="工具筛选">
       <input id="search" type="search" placeholder="搜索名称、简介或标签" aria-label="搜索工具">
@@ -129,8 +132,13 @@ def build(output: Path = OUTPUT_PATH) -> Path:
         raise ValueError("Data validation failed:\n" + "\n".join(errors))
     for warning in warnings:
         print(f"WARNING {warning}")
+    summary = summarize_verification(tools, as_of=date.today())
+    write_summary(summary, SUMMARY_PATH)
     output.write_text(render_html(tools), encoding="utf-8")
-    print(f"Built {output} from {len(tools)} structured records")
+    print(
+        f"Built {output} from {len(tools)} structured records; "
+        f"freshness summary: {SUMMARY_PATH}"
+    )
     return output
 
 

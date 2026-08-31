@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_data import load_tools, validate_tools  # noqa: E402
 from audit_sources import audit, check_url  # noqa: E402
+from verification_summary import summarize_verification  # noqa: E402
 
 
 class ValidationTests(unittest.TestCase):
@@ -27,6 +28,32 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(all(tool["status"] == "verified" for tool in public))
         self.assertTrue(all(tool.get("verified_at") for tool in public))
         self.assertTrue(all(tool.get("evidence_urls") for tool in public))
+
+    def test_verification_freshness_summary_is_complete_as_of_release_date(self):
+        from datetime import date
+
+        summary = summarize_verification(self.tools, as_of=date(2026, 8, 31))
+        self.assertEqual(50, summary["total_records"])
+        self.assertEqual(47, summary["public_records"])
+        self.assertEqual(3, summary["archived_records"])
+        self.assertEqual(47, summary["verified_public_records"])
+        self.assertEqual(47, summary["fresh_verified_public_records"])
+        self.assertEqual(0, summary["stale_verified_public_records"])
+        self.assertEqual(0, summary["needs_verification_public_records"])
+        self.assertEqual("2026-08-30", summary["oldest_verified_at"])
+        self.assertEqual("2026-08-31", summary["newest_verified_at"])
+        self.assertTrue(summary["freshness_gate_passed"])
+
+    def test_verification_freshness_summary_lists_stale_public_record(self):
+        from datetime import date
+
+        tools = copy.deepcopy(self.tools[:1])
+        tools[0]["verified_at"] = "2026-01-01"
+        summary = summarize_verification(tools, as_of=date(2026, 8, 31))
+        self.assertEqual(1, summary["stale_verified_public_records"])
+        self.assertEqual(0, summary["fresh_verified_public_records"])
+        self.assertEqual(tools[0]["id"], summary["stale_items"][0]["id"])
+        self.assertFalse(summary["freshness_gate_passed"])
 
     def test_duplicate_name_is_rejected(self):
         tools = copy.deepcopy(self.tools[:2])

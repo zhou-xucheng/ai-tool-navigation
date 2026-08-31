@@ -16,7 +16,7 @@ REQUIRED_FIELDS = {
     "icon", "scenes", "tags", "features", "official_url", "source_url",
     "verified_at", "status",
 }
-FRESHNESS_WINDOW = timedelta(days=180)
+FRESHNESS_WINDOW = timedelta(days=90)
 
 
 def _valid_http_url(value: object) -> bool:
@@ -81,7 +81,7 @@ def validate_tools(tools: object) -> tuple[list[str], list[str]]:
                 if parsed_date > date.today():
                     errors.append(f"{label}.verified_at: cannot be in the future")
                 elif date.today() - parsed_date > FRESHNESS_WINDOW:
-                    warnings.append(f"{label}.verified_at: older than 180 days")
+                    warnings.append(f"{label}.verified_at: older than 90 days")
             except (TypeError, ValueError):
                 errors.append(f"{label}.verified_at: expected YYYY-MM-DD or null")
         if tool.get("status") == "verified" and verified_at is None:

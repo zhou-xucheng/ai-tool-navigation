@@ -8,6 +8,7 @@
 - 后续新增但尚未逐条核验的记录仍必须标记为 `needs_verification`，网页会明确显示“待核验”。
 - `source_url` 当前多数指向官网；后续核验时应填写支撑具体功能说明的官方产品页。
 - 本项目不自动宣称价格、评分或功能保持最新。
+- 构建时会按 90 天窗口生成 `work/verification-summary.json`，并在页面显示新鲜/过期数量；“新鲜”只表示记录的人工核验日期仍在窗口内，不证明官网可达、功能可用或产品内容没有变化。
 
 2026-08-31 的第二批核验同步纠正了过期品牌/型号：通义千问入口更新为 Qwen Studio，文心一言入口更新为百度文心助手，DeepSeek 功能描述更新到官网当前 V4 系列；豆包仅保留官方功能说明能够直接支持的主张。
 
@@ -41,6 +42,7 @@
 
 ```bash
 python3 scripts/validate_data.py
+python3 scripts/verification_summary.py
 python3 scripts/audit_sources.py
 python3 build_site.py
 python3 -m unittest discover -s tests -v
@@ -55,7 +57,7 @@ python3 run_server.py
 
 1. 在 `data/tools.json` 新增或修改记录。
 2. 使用官方产品页核验易变化信息，并更新 `source_url`、`evidence_urls`、`verified_at`、`status`。
-3. 执行数据校验、来源 URL 在线审计和单元测试。
+3. 执行数据校验、新鲜度摘要、来源 URL 在线审计和单元测试；90 天以上未复核的公开记录会进入过期清单。
 4. 重新生成 `index.html` 并在桌面、移动端检查搜索、筛选、收藏和对比。
 5. 在版本记录中说明新增、更新、归档和仍待核验的项目。
 
@@ -66,6 +68,7 @@ python3 run_server.py
 ## 三类证据不要混用
 
 - `validate_data.py` 只证明字段、日期、URL 格式和状态组合符合本项目规则。
+- `verification_summary.py` 只按记录日期和窗口计算新鲜/过期计数，不会读取网页，也不证明产品信息仍然正确。
 - `audit_sources.py` 只证明运行时 HTTP 可达性；403、超时或反爬也会如实记录到 `work/source-audit.json`。
 - 只有维护者阅读能支撑具体功能主张的官方页面后，才可填写 `verified_at` 并把状态改为 `verified`。
 
