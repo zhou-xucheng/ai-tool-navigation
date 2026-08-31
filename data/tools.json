@@ -660,7 +660,7 @@
       "Video 3.0 Omni 可用参考视频保持角色视觉与声音特征",
       "多镜头故事板可控制各镜头时长、景别、视角、内容和运镜"
     ],
-    "official_url": "https://kling.ai/app/",
+    "official_url": "https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/keling30xiliemoxingquanmianshangxian?mobile=1",
     "source_url": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be",
     "evidence_urls": [
       "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be",
@@ -1732,49 +1732,57 @@
       "AI",
       "专业"
     ],
-    "summary": "专注 PDF 文档处理的 AI 问答工具，用户上传 PDF 后即可通过对话方式理解、问答、分析文档内容。",
+    "summary": "面向学生、研究者和专业人士的文档对话工具，可总结、比较和问答文件，并用可点击引用定位到原文来源。",
     "features": [
-      "PDF文档智能问答",
-      "支持长文档与表格",
-      "批量文档处理",
-      "引用与来源标注",
-      "API与商用集成"
+      "无需账号即可试用核心文档问答，免费方案当前按每日文档数限制使用",
+      "支持 PDF、Word、PowerPoint、Markdown 和纯文本文件，并可跨语言提问",
+      "账号用户可保存历史，并用文件夹组织多文件对话、比较不同来源",
+      "回答提供可点击的文档引用，帮助回到相应原文位置复核",
+      "官方后端 API 支持从文件或公开 URL 添加 PDF、连续问答、页码引用和删除来源"
     ],
-    "official_url": "https://www.chatpdf.com",
-    "source_url": "https://www.chatpdf.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.chatpdf.com/",
+    "source_url": "https://www.chatpdf.com/",
+    "evidence_urls": [
+      "https://www.chatpdf.com/",
+      "https://www.chatpdf.com/docs/api/backend"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 50,
-    "name": "可灵相机",
-    "english_name": "Kling Camera",
+    "name": "可灵相机（旧迁移记录）",
+    "english_name": "Kling Camera (legacy record)",
     "icon": "📷",
     "category": "plus",
-    "price_mode": "free+paid",
+    "price_mode": "unknown",
     "scenes": [
       "chinese",
       "creator",
       "beginner"
     ],
     "tags": [
-      "国产",
+      "旧迁移",
+      "重复记录",
+      "可灵AI",
       "快手",
-      "AI相机",
-      "图像生成",
-      "拍照"
+      "已归档"
     ],
-    "summary": "快手旗下可灵推出的移动端 AI 相机应用，集成了 AI 图像生成、创意滤镜、风格化等多种功能，是国产 AI 相机的代表产品。",
+    "summary": "V1 把可灵 AI 误写成独立的“可灵相机”产品；当前快手官方资料支持的是可灵 AI 的网页端、独立 App、图片与视频生成平台，因此本重复记录归档。",
     "features": [
-      "AI创意滤镜与风格",
-      "文生图生成高质量图像",
-      "拍摄与编辑一体化",
-      "社区灵感与分享",
-      "移动端APP体验优秀"
+      "官方当前产品名称为可灵 AI，而不是可灵相机",
+      "可灵 AI 已有网页端和独立 App，另有快手应用内入口",
+      "当前 3.0 系列包含视频、视频 Omni、图片和图片 Omni 模型",
+      "官方说明的工作流覆盖文本、图像、音频和视频输入输出及生成编辑",
+      "对应能力已由数据集中的可灵主记录收录，本条不再进入公开列表"
     ],
-    "official_url": "https://klingai.com",
-    "source_url": "https://klingai.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://kling.ai/app/",
+    "source_url": "https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/keling30xiliemoxingquanmianshangxian?mobile=1",
+    "evidence_urls": [
+      "https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/keling30xiliemoxingquanmianshangxian?mobile=1",
+      "https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kuaishou-technology-announces-fourth-quarter-and-full-year-2024"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "archived"
   }
 ]

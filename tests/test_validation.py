@@ -21,6 +21,13 @@ class ValidationTests(unittest.TestCase):
         errors, _ = validate_tools(self.tools)
         self.assertEqual([], errors)
 
+    def test_every_public_record_has_completed_official_source_verification(self):
+        public = [tool for tool in self.tools if tool["status"] != "archived"]
+        self.assertEqual(47, len(public))
+        self.assertTrue(all(tool["status"] == "verified" for tool in public))
+        self.assertTrue(all(tool.get("verified_at") for tool in public))
+        self.assertTrue(all(tool.get("evidence_urls") for tool in public))
+
     def test_duplicate_name_is_rejected(self):
         tools = copy.deepcopy(self.tools[:2])
         tools[1]["name"] = tools[0]["name"]
