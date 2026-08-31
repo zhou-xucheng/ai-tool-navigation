@@ -141,42 +141,47 @@
   },
   {
     "id": 5,
-    "name": "通义千问",
-    "english_name": "Tongyi Qianwen",
+    "name": "通义千问（Qwen Studio）",
+    "english_name": "Qwen Studio",
     "icon": "🌊",
     "category": "text",
     "price_mode": "free",
     "scenes": [
       "chinese",
-      "enterprise"
+      "developer",
+      "multimodal"
     ],
     "tags": [
       "国产",
-      "阿里",
-      "开源",
+      "Qwen",
+      "多模态",
       "API",
-      "企业服务"
+      "搜索"
     ],
-    "summary": "阿里云推出的大语言模型系列，开源（Qwen2/Qwen2.5）和商业 API 双线并行发展。",
+    "summary": "Qwen 系列模型驱动的通用 AI 助手，官网提供免费网页端和多端应用，并覆盖搜索、文件分析、多模态理解、内容生成与开发者 API。",
     "features": [
-      "开源模型Qwen2/Qwen2.5可选",
-      "API接入方便，价格友好",
-      "阿里云生态深度集成",
-      "千问实验室（多种应用模板）",
-      "企业私有化部署支持"
+      "支持推理、创意写作与联网搜索",
+      "可分析 CSV、Excel、文本等文件并生成摘要和可视化",
+      "可理解音频、图片和视频，也可生成图片与视频",
+      "提供 Web、iOS、Android、macOS 与 Windows 入口",
+      "开发者平台提供 OpenAI 兼容 API、实时 API 与批处理 API"
     ],
-    "official_url": "https://tongyi.aliyun.com",
-    "source_url": "https://tongyi.aliyun.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://qwen.ai/qwenchat",
+    "source_url": "https://qwen.ai/qwenchat",
+    "evidence_urls": [
+      "https://qwen.ai/qwenchat",
+      "https://qwen.ai/apiplatform"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 6,
-    "name": "文心一言",
-    "english_name": "ERNIE Bot",
+    "name": "百度文心助手",
+    "english_name": "Baidu ERNIE Assistant",
     "icon": "📝",
     "category": "text",
-    "price_mode": "free+paid",
+    "price_mode": "unknown",
     "scenes": [
       "chinese"
     ],
@@ -184,21 +189,25 @@
       "国产",
       "百度",
       "中文",
-      "绘画",
+      "创作",
       "搜索"
     ],
-    "summary": "百度推出的国产大语言模型，中文理解和文学创作能力突出，深度集成百度搜索生态。",
+    "summary": "百度当前统一的网页端 AI 助手入口，承接原文心一言相关服务，覆盖智能对话、内容创作、学习办公、信息查询和深度搜索等场景。",
     "features": [
-      "优秀的中文创作与搜索理解",
-      "百度搜索生态深度集成",
-      "文心一格AI绘画功能",
-      "企业级服务与API",
-      "支持多轮对话与文件分析"
+      "支持智能对话与信息查询",
+      "提供内容创作和学习办公能力",
+      "官网列出深度搜索与可信文创",
+      "官网列出条漫生成与修图娱乐",
+      "原文心一言网页服务已引导迁移到百度文心网站"
     ],
-    "official_url": "https://yiyan.baidu.com",
-    "source_url": "https://yiyan.baidu.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://wenxin.baidu.com/",
+    "source_url": "https://www.wenxiaoyan.com/app",
+    "evidence_urls": [
+      "https://www.wenxiaoyan.com/app",
+      "https://wenxin.baidu.com/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 7,
@@ -206,30 +215,33 @@
     "english_name": "Doubao",
     "icon": "🫛",
     "category": "text",
-    "price_mode": "free",
+    "price_mode": "unknown",
     "scenes": [
       "chinese",
       "beginner"
     ],
     "tags": [
       "国产",
-      "字节跳动",
-      "免费",
+      "对话",
+      "语音",
       "智能体",
-      "应用"
+      "创作"
     ],
-    "summary": "字节跳动（抖音母公司）推出的 AI 助手，免费功能丰富，搭载豆包大模型。",
+    "summary": "面向日常问答、建议与创作的 AI 助手，官方功能说明重点列出语音输入、自然语音回答和可定制智能体。",
     "features": [
-      "完全免费的日常对话功能",
-      "智能体中心（千万级自定义AI应用）",
-      "语音对话与拍照识图",
-      "iOS/Android APP支持",
-      "抖音/剪映生态集成"
+      "支持自由聊天、问题解答与建议",
+      "可用于创作和灵感辅助",
+      "提供语音转文字输入",
+      "提供多种音色的自然语音输出，并支持随时打断",
+      "可按说话风格、技能和背景创建及定制智能体"
     ],
     "official_url": "https://www.doubao.com",
-    "source_url": "https://www.doubao.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://www.doubao.com/legal/feature_intro",
+    "evidence_urls": [
+      "https://www.doubao.com/legal/feature_intro"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 8,
@@ -237,7 +249,7 @@
     "english_name": "DeepSeek",
     "icon": "🔮",
     "category": "text",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
       "opensource",
@@ -250,18 +262,23 @@
       "国产",
       "推理"
     ],
-    "summary": "幻方量化旗下深度求索公司推出的国产开源大模型，DeepSeek-V2/V3/R1 系列在 AI 圈引发轰动。",
+    "summary": "深度求索提供的 AI 模型与助手服务；官网可免费对话，开发者可通过付费 API 接入当前 DeepSeek V4 系列。",
     "features": [
-      "开源模型DeepSeek-V2/R1",
-      "API价格超低（行业领先）",
-      "编程与数学推理能力出色",
-      "支持长文本与工具调用",
-      "R1深度推理模型"
+      "网页端提供免费对话，并提供官方移动 App",
+      "当前官网主推 DeepSeek-V4-Pro 与 V4-Flash",
+      "API 同时兼容 OpenAI 与 Anthropic 格式",
+      "V4 API 支持思考与非思考模式，官方标注 1M 上下文",
+      "API 文档列出 JSON 输出、工具调用、文件与 Responses API 等能力"
     ],
     "official_url": "https://www.deepseek.com",
-    "source_url": "https://www.deepseek.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://www.deepseek.com/",
+    "evidence_urls": [
+      "https://www.deepseek.com/",
+      "https://api-docs.deepseek.com/",
+      "https://api-docs.deepseek.com/quick_start/pricing"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 9,
