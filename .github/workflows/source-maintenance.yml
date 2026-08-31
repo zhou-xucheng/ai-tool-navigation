@@ -1,0 +1,44 @@
+name: Audit AI directory sources
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate catalogue
+        run: python3 scripts/validate_data.py
+      - name: Audit recorded source reachability
+        run: python3 scripts/audit_sources.py --output work/source-audit.json
+      - name: Calculate 90-day verification freshness
+        id: freshness
+        continue-on-error: true
+        run: >-
+          python3 scripts/verification_summary.py
+          --as-of "$(date -u +%F)"
+          --output work/verification-summary.json
+      - name: Upload maintenance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-directory-source-maintenance
+          path: |
+            work/source-audit.json
+            work/verification-summary.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Enforce freshness gate
+        if: always()
+        run: test "${{ steps.freshness.outcome }}" = "success"

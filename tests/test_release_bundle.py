@@ -12,6 +12,37 @@ from scripts.package_release import package_release, verify_release  # noqa: E40
 
 
 class ReleaseBundleTests(unittest.TestCase):
+    def test_scheduled_source_workflow_keeps_reports_and_enforces_freshness(self):
+        workflow = (ROOT / ".github" / "workflows" / "source-maintenance.yml").read_text(
+            encoding="utf-8"
+        )
+        for expected in (
+            "cron: '17 3 * * 1'",
+            "workflow_dispatch:",
+            "contents: read",
+            "actions/checkout@v6",
+            "actions/setup-python@v6",
+            "python3 scripts/validate_data.py",
+            "python3 scripts/audit_sources.py --output work/source-audit.json",
+            "python3 scripts/verification_summary.py",
+            "--as-of \"$(date -u +%F)\"",
+            "continue-on-error: true",
+            "actions/upload-artifact@v4",
+            "work/source-audit.json",
+            "work/verification-summary.json",
+            "retention-days: 14",
+            'test "${{ steps.freshness.outcome }}" = "success"',
+        ):
+            self.assertIn(expected, workflow)
+        self.assertLess(
+            workflow.index("python3 scripts/audit_sources.py"),
+            workflow.index("actions/upload-artifact@v4"),
+        )
+        self.assertLess(
+            workflow.index("actions/upload-artifact@v4"),
+            workflow.index('test "${{ steps.freshness.outcome }}" = "success"'),
+        )
+
     def test_pages_workflow_builds_verified_dist_before_upload(self):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         for expected in (
