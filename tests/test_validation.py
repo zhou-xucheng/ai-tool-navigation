@@ -22,6 +22,11 @@ class ValidationTests(unittest.TestCase):
         errors, _ = validate_tools(self.tools)
         self.assertEqual([], errors)
 
+    def test_built_page_imports_the_shared_filter_module(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("import { filterTools } from './site_logic.mjs'", html)
+        self.assertIn("filterTools(tools,state)", html)
+
     def test_every_public_record_has_completed_official_source_verification(self):
         public = [tool for tool in self.tools if tool["status"] != "archived"]
         self.assertEqual(47, len(public))

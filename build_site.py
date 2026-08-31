@@ -95,7 +95,8 @@ def render_html(tools: list[dict]) -> str:
   <dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle">工具详情</h2><button id="closeDialog" aria-label="关闭">×</button></div><div id="dialogBody" class="dialog-body"></div></dialog>
   <footer><div class="shell">数据源：<code>data/tools.json</code> · 构建：<code>python3 build_site.py</code> · 信息可能随产品更新发生变化，请以官方来源为准。</div></footer>
   <script id="tool-data" type="application/json">{payload}</script>
-  <script>
+  <script type="module">
+    import {{ filterTools }} from './site_logic.mjs';
     const tools=JSON.parse(document.getElementById('tool-data').textContent);
     const categoryNames={json.dumps(CATEGORY_NAMES, ensure_ascii=False)};
     const params=new URLSearchParams(location.search);
@@ -104,8 +105,7 @@ def render_html(tools: list[dict]) -> str:
     const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[ch]));
     const byId=id=>tools.find(tool=>tool.id===Number(id));
     const statusLabel=tool=>tool.status==='verified'&&tool.verified_at?`已核验 · ${{tool.verified_at}}`:'待核验';
-    const haystack=tool=>[tool.name,tool.english_name,tool.summary,...tool.tags,...tool.features].join(' ').toLowerCase();
-    function filtered(){{return tools.filter(tool=>{{const q=state.query.toLowerCase();return (!q||haystack(tool).includes(q))&&(state.category==='all'||tool.category===state.category)&&(state.price==='all'||tool.price_mode===state.price)&&(!state.favoritesOnly||state.favorites.has(tool.id));}})}}
+    function filtered(){{return filterTools(tools,state)}}
     function render(){{
       const rows=filtered(); document.getElementById('count').textContent=`显示 ${{rows.length}} / ${{tools.length}} 条工具`;
       document.getElementById('list').innerHTML=rows.length?rows.map(tool=>`<article class="tool"><div class="icon" aria-hidden="true">${{esc(tool.icon)}}</div><div><div class="title-row"><button class="title" data-detail="${{tool.id}}">${{esc(tool.name)}}</button><span class="english">${{esc(tool.english_name)}}</span></div><p class="summary-text">${{esc(tool.summary)}}</p><div class="tags">${{tool.tags.slice(0,5).map(tag=>`<span class="tag">${{esc(tag)}}</span>`).join('')}}</div></div><div class="meta"><div><strong>分类</strong> ${{esc(categoryNames[tool.category]||tool.category)}}</div><div><strong>价格模式</strong> ${{esc(tool.price_mode)}}</div><div class="state ${{tool.status==='verified'?'verified':'pending'}}">${{statusLabel(tool)}}</div></div><div class="actions"><a href="${{esc(tool.official_url)}}" target="_blank" rel="noopener noreferrer">访问官网</a><button class="secondary" data-favorite="${{tool.id}}">${{state.favorites.has(tool.id)?'取消收藏':'收藏'}}</button><button class="secondary" data-compare="${{tool.id}}" ${{state.compare.size>=3&&!state.compare.has(tool.id)?'disabled':''}}>${{state.compare.has(tool.id)?'移出对比':'加入对比'}}</button></div></article>`).join(''):'<div class="empty">没有匹配结果。试试减少筛选条件。</div>';
