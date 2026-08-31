@@ -21,6 +21,9 @@
 - 完成第 25–28 条记录的官方来源复核：Devin、AutoGPT、AgentGPT 与 CrewAI。
 - Devin 价格模式修正为免费加付费；AutoGPT 不再笼统写成“完全开源免费”，改为托管付费、自托管无许可费以及 Platform/Classic 混合许可边界。
 - AgentGPT 官方仓库已于 2026-01-28 归档并转为只读，记录改为 `archived`；CrewAI 更新为 MIT 框架、免费基础云方案与定制 Enterprise 平台并存。
+- 完成第 29–32 条记录的官方来源复核：Notion AI、腾讯混元、Gamma 与 Zapier。
+- Notion AI 更新为 Agent、企业搜索、研究和会议纪要的当前形态；腾讯混元明确旧平台迁移 TokenHub 及一次性免费资源包/付费 API 边界。
+- Gamma 补齐文档、网站、导入文本重排和多格式导出；Zapier 更新为包含 Zaps、Tables、Forms、MCP 的 AI 编排平台及 8,000+ 应用生态。
 
 ### 证据边界
 

@@ -4,7 +4,7 @@
 
 ## 当前边界
 
-- `data/tools.json` 中 50 条记录由 V1 页面迁移而来；26 条当前工具已于 2026-08-30 至 2026-08-31 按官方页面复核，另有 Sora、AgentGPT 2 条退役记录已核验并归档。
+- `data/tools.json` 中 50 条记录由 V1 页面迁移而来；30 条当前工具已于 2026-08-30 至 2026-08-31 按官方页面复核，另有 Sora、AgentGPT 2 条退役记录已核验并归档。
 - 尚未逐条重新核验的记录标记为 `needs_verification`，网页会明确显示“待核验”。
 - `source_url` 当前多数指向官网；后续核验时应填写支撑具体功能说明的官方产品页。
 - 本项目不自动宣称价格、评分或功能保持最新。
@@ -20,6 +20,8 @@
 第六批核验覆盖 GitHub Copilot、Windsurf、Amazon Q Developer 与 Cody：补充 Copilot Free，更新 Windsurf 当前 Cognition/Devin 协作形态，记录 Amazon Q Developer IDE 插件的 2027 年退役计划，并将 Cody 从已失效的个人免费产品纠正为仍受支持的 Enterprise 产品。
 
 第七批核验覆盖 Devin、AutoGPT、AgentGPT 与 CrewAI：Devin 修正为含 Free 的当前套餐；AutoGPT 拆清托管付费、自托管成本及 Platform/Classic 许可差异；AgentGPT 因官方仓库已于 2026-01-28 归档而退出公开列表；CrewAI 拆清 MIT 框架、免费基础云方案与企业治理平台。
+
+第八批核验覆盖 Notion AI、腾讯混元、Gamma 与 Zapier：更新 Notion AI 当前 Agent/企业搜索和套餐边界；记录腾讯混元旧平台向 TokenHub 迁移；补齐 Gamma 的演示、文档、网站及导入导出边界；把 Zapier 从“6000+ 应用”更新为当前 AI 编排平台与 8000+ 应用生态。
 
 ## 数据字段
 

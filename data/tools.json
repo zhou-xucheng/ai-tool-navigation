@@ -999,24 +999,29 @@
       "beginner"
     ],
     "tags": [
-      "办公",
-      "笔记",
-      "写作",
-      "Notion",
-      "总结"
+      "Notion Agent",
+      "企业搜索",
+      "会议纪要",
+      "文档写作",
+      "数据库"
     ],
-    "summary": "Notion 笔记和文档协作平台的 AI 助手，是首个深度集成在文档工具中的 AI 写作能力，覆盖日常办公全场景。",
+    "summary": "内置于 Notion 工作区的 AI 助手与 Agent，可结合有权限的页面、数据库和已连接应用，完成内容处理、知识检索、会议记录及工作区编辑任务。",
     "features": [
-      "笔记与文档智能写作",
-      "自动摘要与内容生成",
-      "多语言翻译与改写",
-      "模板与数据库集成",
-      "AI搜索与问答"
+      "Notion Agent 可读取工作区和连接应用上下文，并创建或编辑页面、数据库与图表",
+      "Enterprise Search 与 AI Connectors 可检索 Slack、Google Drive 等已授权来源并附引用",
+      "Research Mode 可处理开放式研究任务，AI Meeting Notes 可转录、总结会议并提取信息",
+      "页面内支持写作、改写、翻译、AI Block、数据库 Autofill 和公式辅助",
+      "Free 与 Plus 仅含有限体验次数；持续 AI 能力主要包含在 Business 与 Enterprise，并受用量额度约束"
     ],
-    "official_url": "https://www.notion.so/product/ai",
-    "source_url": "https://www.notion.so/product/ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.notion.com/product/ai",
+    "source_url": "https://www.notion.com/help/notion-ai-faqs",
+    "evidence_urls": [
+      "https://www.notion.com/help/notion-ai-faqs",
+      "https://www.notion.com/help/notion-ai-connectors",
+      "https://www.notion.com/help/upgrade-or-downgrade-your-plan"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 30,
@@ -1030,24 +1035,29 @@
       "enterprise"
     ],
     "tags": [
-      "国产",
-      "腾讯",
-      "大模型",
-      "中文",
-      "企业"
+      "腾讯云",
+      "API",
+      "多模态",
+      "生图",
+      "TokenHub"
     ],
-    "summary": "腾讯推出的国产大语言模型系列（Hunyuan），在中文理解、多模态生成和企业级应用方面表现优秀。",
+    "summary": "腾讯自研的混元模型与 API 服务，覆盖文本、图像理解和图像生成；原腾讯混元大模型平台正逐步迁移到 TokenHub，新接入需关注当前平台与模型可购状态。",
     "features": [
-      "优秀的中文理解能力",
-      "文生图与多模态支持",
-      "腾讯生态多产品集成",
-      "企业级API服务",
-      "混元视频生成能力"
+      "文本模型覆盖内容创作、逻辑推理、代码、多轮对话和长文本等场景",
+      "多模态模型支持图像分析、文档表格理解及视频内容理解等输入",
+      "混元生图提供文生图、提示词扩写、预置风格与多轮调整能力",
+      "腾讯云提供标准 API、SDK 与在线调试，混元 API 可选 AI 搜索联网插件",
+      "首次开通部分生文模型有一次性免费资源包，之后按资源包或 token 计费；旧平台正迁移至 TokenHub"
     ],
-    "official_url": "https://hunyuan.tencent.com",
-    "source_url": "https://hunyuan.tencent.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://cloud.tencent.com/product/tclm",
+    "source_url": "https://cloud.tencent.com/document/product/1729/104753",
+    "evidence_urls": [
+      "https://cloud.tencent.com/document/product/1729/104753",
+      "https://cloud.tencent.com/document/product/1729/97731",
+      "https://cloud.tencent.com/document/faq/1823/130104"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 31,
@@ -1061,24 +1071,29 @@
       "beginner"
     ],
     "tags": [
-      "演示",
-      "PPT",
-      "AI生成",
-      "模板",
-      "文档"
+      "演示文稿",
+      "文档",
+      "网站",
+      "AI Agent",
+      "导入导出"
     ],
-    "summary": "AI 驱动的演示文稿和文档生成平台，通过文字描述即可快速生成精美的幻灯片、文档和网页。",
+    "summary": "AI 内容创作工作区，可用主题生成、粘贴文本或导入文件来制作演示文稿、文档、网页与社交内容，并继续人工或 AI 编辑。",
     "features": [
-      "AI生成精美演示文稿",
-      "多种精美模板与主题",
-      "支持嵌入视频与交互",
-      "文档与网页格式输出",
-      "团队协作与分享"
+      "Generate、Paste 与 Import 三种创建模式分别用于起草、排版已有文字和转换文件或网页",
+      "卡片可容纳文本、图片、媒体与嵌入内容，并随内容调整布局",
+      "可导入 PowerPoint、Word、PDF、网页等来源；官方说明导入主要保留文本，原样式和布局需重新处理",
+      "可导出 PDF、PNG、PPTX，并通过 PPTX 转入 Google Slides；也可发布到 Gamma 子域名",
+      "提供 Free、Plus、Pro 与 Ultra 等方案；Pro 含详细分析、自定义域名、API 和工作区模板"
     ],
-    "official_url": "https://gamma.app",
-    "source_url": "https://gamma.app",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://gamma.app/",
+    "source_url": "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
+    "evidence_urls": [
+      "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
+      "https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma",
+      "https://gamma.app/pricing"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 32,
@@ -1092,24 +1107,29 @@
       "creator"
     ],
     "tags": [
-      "自动化",
-      "工作流",
-      "集成",
-      "Zap",
-      "生产力"
+      "AI编排",
+      "Zaps",
+      "Tables",
+      "Forms",
+      "MCP"
     ],
-    "summary": "老牌工作流自动化平台，集成了 6000+ 种 SaaS 应用，被广泛称为『互联网的胶水』，让用户无需代码即可创建自动化工作流。",
+    "summary": "无代码自动化与 AI 编排平台，通过 Zaps 连接 8,000+ 应用，并把工作流、结构化数据、表单和 AI 动作层组合在同一平台。",
     "features": [
-      "6000+应用集成",
-      "AI驱动的自动化工作流",
-      "Zaps可视化流程搭建",
-      "多步骤复杂工作流",
-      "企业级安全与管理"
+      "8,000+ 应用连接覆盖触发器、动作和数据流转，无需为常见连接编写代码",
+      "Zaps 提供可视化工作流；Free 支持两步流程，付费方案支持多步骤、路径、过滤与 Webhook",
+      "平台同时包含 Zapier Tables、Forms、Copilot、AI by Zapier 与 Zapier MCP 等能力",
+      "Team 提供共享工作流、文件夹和应用连接，Enterprise 增加高级权限、应用控制与可观测性",
+      "Free 每月含有限任务数，Professional、Team 与 Enterprise 按任务量和协作治理能力分级"
     ],
-    "official_url": "https://zapier.com",
-    "source_url": "https://zapier.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://zapier.com/",
+    "source_url": "https://zapier.com/pricing",
+    "evidence_urls": [
+      "https://zapier.com/pricing",
+      "https://zapier.com/apps",
+      "https://help.zapier.com/hc/en-us"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 33,
