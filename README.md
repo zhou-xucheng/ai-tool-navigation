@@ -58,6 +58,10 @@ python3 run_server.py
 
 `package_release.py package` 在目录不存在时原子生成发布包，包含 `index.html`、浏览器实际导入的 `site_logic.mjs`、结构化数据副本和 `release-manifest.json`。清单记录每个部署文件的字节数和 SHA-256，并要求公开记录的新鲜度门禁通过；`verify` 会拒绝文件缺失、新增或内容变化。发布到 GitHub Pages 或其他静态托管时必须整体上传 `dist/` 内的文件和目录，不能只上传 HTML。重新打包前应先人工保留或移走旧 `dist/`，命令不会覆盖既有发布证据。
 
+### GitHub Pages 发布
+
+仓库已提供 `.github/workflows/pages.yml`：推送到 `main` 或手动运行时，先执行数据校验、Node/Python 测试和可验证发布包生成，再上传整个 `dist/` 并交给 GitHub Pages 部署。首次使用仍需维护者在仓库 Settings → Pages 中把发布来源设为 **GitHub Actions**；工作流留在本地或开发分支不等于已经触发，只有远端 Actions 成功且 Pages URL 可访问后才有线上部署证据。官方流程说明见 [GitHub Pages 自定义工作流文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+
 搜索、分类、价格和收藏组合筛选集中在 `site_logic.mjs`。生成页面以 ES module 方式直接导入这一实现，Node 测试也调用同一模块，避免测试一套、浏览器运行另一套。测试覆盖中英文及大小写搜索、名称/简介/标签/功能字段，以及分类、价格和仅收藏条件的组合结果；Python 构建测试同时固定生成页必须导入共享模块。
 
 ## 更新流程
@@ -79,6 +83,7 @@ python3 run_server.py
 - `audit_sources.py` 只证明运行时 HTTP 可达性；403、超时或反爬也会如实记录到 `work/source-audit.json`。
 - `test_site_logic.mjs` 只证明纯筛选函数和组合条件结果；它不等于目标托管平台上的浏览器兼容性、性能或真实用户验收。
 - `release-manifest.json` 只证明本地发布目录内文件身份和日期门禁；它不证明已经上传、公开 URL 可访问、官网内容仍未变化或真实用户已经验收。
+- `.github/workflows/pages.yml` 及其本地测试只证明发布流程已写入并满足仓库断言，不证明远端 Actions 已运行、GitHub Pages 已启用或公网地址可达。
 - 只有维护者阅读能支撑具体功能主张的官方页面后，才可填写 `verified_at` 并把状态改为 `verified`。
 
 网页筛选条件会同步到 URL，便于复核者共享同一搜索结果。`archived` 记录保留在数据文件中，但默认不进入公开页面。

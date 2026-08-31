@@ -12,6 +12,27 @@ from scripts.package_release import package_release, verify_release  # noqa: E40
 
 
 class ReleaseBundleTests(unittest.TestCase):
+    def test_pages_workflow_builds_verified_dist_before_upload(self):
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        for expected in (
+            "branches: [main]",
+            "actions/checkout@v6",
+            "actions/setup-python@v6",
+            "python3 scripts/package_release.py package dist",
+            "python3 scripts/package_release.py verify dist",
+            "actions/configure-pages@v5",
+            "actions/upload-pages-artifact@v4",
+            "path: dist",
+            "actions/deploy-pages@v4",
+            "pages: write",
+            "id-token: write",
+        ):
+            self.assertIn(expected, workflow)
+        self.assertLess(
+            workflow.index("python3 scripts/package_release.py verify dist"),
+            workflow.index("actions/upload-pages-artifact@v4"),
+        )
+
     def test_release_bundle_contains_runtime_files_data_and_checksums(self):
         with TemporaryDirectory() as temporary:
             output = Path(temporary) / "release"
