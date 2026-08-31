@@ -15,6 +15,9 @@
 - 完成第 17–20 条记录的官方来源复核：Runway、Pika、可灵与 Cursor。
 - 将旧 Gen-2/Gen-3、Discord 社区和主观排名表述更新为当前官方可证的 Gen-4.5、Pika 2.5、Kling AI 3.0、Cursor Agent/Tab/云端代理能力；Cursor 官网由 `cursor.sh` 迁移到 `cursor.com`。
 - 可灵官网当前套餐信息无法在未登录的官方页面直接复核，因此价格模式暂标为 `unknown`，不沿用旧价格结论。
+- 完成第 21–24 条记录的官方来源复核：GitHub Copilot、Windsurf、Amazon Q Developer 与 Cody。
+- Copilot 价格模式修正为免费加付费；Windsurf 更新到 Cognition 旗下并整合 Devin 的当前形态；Amazon Q Developer 补充 IDE 插件 2027-04-30 停止支持的迁移提醒。
+- 删除 Cody“开源免费可商用”的错误表述：个人 Free/Pro 与 Enterprise Starter 已于 2025-07-23 停止，当前目录只描述仍受支持的 Cody Enterprise。
 
 ### 证据边界
 

@@ -110,7 +110,7 @@
     "english_name": "Kimi",
     "icon": "🌙",
     "category": "text",
-    "price_mode": "paid",
+    "price_mode": "free+paid",
     "scenes": [
       "beginner",
       "chinese"
@@ -710,7 +710,7 @@
     "english_name": "Copilot",
     "icon": "🤖",
     "category": "coding",
-    "price_mode": "paid",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
       "enterprise"
@@ -719,21 +719,25 @@
       "AI编程",
       "GitHub",
       "代码补全",
-      "Microsoft",
-      "IDE"
+      "Agent",
+      "代码审查"
     ],
-    "summary": "微软和 GitHub 联合推出的 AI 编程助手，是全球首款大规模商业化应用的 AI 编程工具。",
+    "summary": "GitHub 的 AI 编程助手，覆盖编辑器补全、聊天、Agent、代码审查和云端代理，并提供个人与组织套餐。",
     "features": [
-      "实时代码补全建议",
-      "多语言多框架支持",
-      "IDE深度集成（VS Code/IntelliJ等）",
-      "企业级安全与管理",
-      "Copilot Chat对话编程"
+      "编辑器内提供实时代码补全和下一处编辑建议",
+      "Copilot Chat 可在 IDE、GitHub、移动端等入口使用",
+      "Agent mode、MCP 和 Copilot cloud agent 支持代理式任务",
+      "代码审查、拉取请求摘要和 Copilot CLI 覆盖更多开发环节",
+      "提供有限额度的 Copilot Free，以及个人、组织和企业付费套餐"
     ],
     "official_url": "https://github.com/features/copilot",
-    "source_url": "https://github.com/features/copilot",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://docs.github.com/en/copilot/get-started/plans",
+    "evidence_urls": [
+      "https://docs.github.com/en/copilot/get-started/plans",
+      "https://github.com/features/copilot"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 22,
@@ -747,31 +751,36 @@
     ],
     "tags": [
       "AI编程",
-      "IDE",
-      "Flow",
-      "免费",
-      "Codeium"
+      "Agentic IDE",
+      "Cascade",
+      "Devin",
+      "Agent Command Center"
     ],
-    "summary": "Codeium 团队推出的新一代 AI 编程 IDE，原名 Codeium IDE，提供与 Cursor 类似的 AI 原生编程体验。",
+    "summary": "Cognition 旗下的代理式代码编辑器，整合本地代理、Agent Command Center 与 Devin 云端代理协作。",
     "features": [
-      "Flow工作流模式创新",
-      "AI命令面板快速操作",
-      "免费使用额度大",
-      "多语言多框架支持",
-      "浏览器与桌面双端"
+      "Cascade 提供 Code/Chat 模式、工具调用、检查点和实时上下文感知",
+      "Agent Command Center 统一查看本地与云端代理任务",
+      "可将本地规划一键交接给运行在独立虚拟机中的 Devin",
+      "支持 Web 搜索、终端、MCP、规则、工作流和应用部署",
+      "当前提供 Free、Pro、Max、Teams 与 Enterprise 等方案"
     ],
-    "official_url": "https://codeium.com/windsurf",
-    "source_url": "https://codeium.com/windsurf",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://windsurf.com/",
+    "source_url": "https://windsurf.com/switch/cursor",
+    "evidence_urls": [
+      "https://windsurf.com/switch/cursor",
+      "https://docs.devin.ai/desktop/cascade/cascade",
+      "https://docs.devin.ai/desktop/accounts/usage"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 23,
-    "name": "Amazon Q",
-    "english_name": "Amazon Q",
+    "name": "Amazon Q Developer",
+    "english_name": "Amazon Q Developer",
     "icon": "🛠️",
     "category": "coding",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
       "enterprise"
@@ -779,22 +788,27 @@
     "tags": [
       "AWS",
       "AI编程",
-      "免费",
-      "Amazon",
-      "企业"
+      "代码扫描",
+      "CLI",
+      "IDE插件退役计划"
     ],
-    "summary": "亚马逊 AWS 推出的企业级 AI 编程助手，前身为 Amazon CodeWhisperer，是云厂商中首款完整的 AI 编程工具。",
+    "summary": "AWS 的生成式 AI 开发助手，可在 AWS 控制台、IDE 和 CLI 中辅助理解、构建、升级与运维应用。",
     "features": [
-      "个人用户完全免费",
-      "AWS生态深度集成",
-      "安全漏洞扫描",
-      "多语言支持",
-      "企业私有化部署选项"
+      "在 IDE 中支持代码聊天、行内补全、生成新代码和改进现有代码",
+      "可扫描 Python、Java 和 JavaScript 项目的安全漏洞",
+      "在 AWS 控制台中回答架构、资源、成本和常见错误问题",
+      "提供有月度上限的 Free Tier 与按用户订阅的 Pro Tier",
+      "官方计划于 2027-04-30 停止支持 Amazon Q Developer IDE 插件，并引导相近编码能力迁往 Kiro"
     ],
-    "official_url": "https://aws.amazon.com/q/developer",
-    "source_url": "https://aws.amazon.com/q/developer",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://aws.amazon.com/q/developer/",
+    "source_url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+    "evidence_urls": [
+      "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+      "https://aws.amazon.com/q/developer/pricing/",
+      "https://aws.amazon.com/q/developer/faqs/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 24,
@@ -802,30 +816,34 @@
     "english_name": "Cody",
     "icon": "🐕",
     "category": "coding",
-    "price_mode": "free",
+    "price_mode": "paid",
     "scenes": [
       "developer",
       "opensource"
     ],
     "tags": [
-      "开源",
       "AI编程",
       "代码库理解",
       "Sourcegraph",
-      "免费"
+      "Enterprise",
+      "Amp迁移"
     ],
-    "summary": "Sourcegraph 推出的 AI 编程助手，以代码库深度理解能力为核心优势，是面向专业开发者的 AI 编程工具。",
+    "summary": "Sourcegraph 的企业级 AI 编程助手；Free、Pro 与 Enterprise Starter 已于 2025-07-23 停止，当前保留 Cody Enterprise。",
     "features": [
-      "代码库深度理解与索引",
-      "开源免费可商用",
-      "私有部署选项",
-      "代码搜索集成",
-      "多IDE插件支持"
+      "Cody Enterprise 继续面向安全、协作和大规模团队维护",
+      "使用 Sourcegraph 搜索和代码智能获取本地及远程代码库上下文",
+      "提供聊天、代码补全、代码编辑和可定制提示词",
+      "可接入 GitHub、GitLab、VS Code、JetBrains 和 Visual Studio",
+      "个人 Free/Pro 用户的官方迁移方向为 Sourcegraph Amp"
     ],
     "official_url": "https://sourcegraph.com/cody",
-    "source_url": "https://sourcegraph.com/cody",
-    "verified_at": null,
-    "status": "needs_verification"
+    "source_url": "https://7.3.sourcegraph.com/cody/faq",
+    "evidence_urls": [
+      "https://7.3.sourcegraph.com/cody/faq",
+      "https://6.3.sourcegraph.com/cody"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 25,
