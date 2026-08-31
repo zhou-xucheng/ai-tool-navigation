@@ -851,30 +851,35 @@
     "english_name": "Devin",
     "icon": "🧑‍💻",
     "category": "agent",
-    "price_mode": "paid",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
       "enterprise"
     ],
     "tags": [
-      "AI代理",
-      "编程",
-      "自动化",
+      "AI软件工程师",
+      "代码执行",
+      "PR",
       "Cognition",
-      "自主"
+      "Agent模式"
     ],
-    "summary": "Cognition Labs 推出的 AI 软件工程师，是世界上首个真正意义上的自主编程代理，能够端到端完成从需求到代码的完整任务。",
+    "summary": "Cognition 的自主 AI 软件工程师，可在受控会话中编写、运行和测试代码，并让用户通过 IDE、Shell 与浏览器查看或接管过程。",
     "features": [
-      "自主规划与编码能力",
-      "端到端项目执行",
-      "Bug修复与测试",
-      "代码部署与调试",
-      "与人类开发者协作"
+      "Ask 模式用于代码库问答和任务规划，Agent 模式执行代码变更",
+      "可实现功能、修复 Bug、运行测试和创建拉取请求",
+      "会话提供嵌入式 IDE、Shell 与交互式浏览器供人工复核和接管",
+      "可连接 GitHub，并支持 Slack、Linear、MCP 等工作流集成",
+      "提供有限用量 Free 以及 Pro、Max、Teams 和 Enterprise 方案"
     ],
-    "official_url": "https://cognition.ai",
-    "source_url": "https://cognition.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://devin.ai/",
+    "source_url": "https://docs.devin.ai/get-started/devin-intro",
+    "evidence_urls": [
+      "https://docs.devin.ai/get-started/devin-intro",
+      "https://docs.devin.ai/get-started/first-run",
+      "https://docs.devin.ai/admin/billing/self-serve"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 26,
@@ -882,30 +887,34 @@
     "english_name": "AutoGPT",
     "icon": "🤖",
     "category": "agent",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
       "opensource"
     ],
     "tags": [
-      "开源",
-      "AI代理",
-      "自动化",
-      "自主",
-      "Python"
+      "AI代理平台",
+      "可视化构建",
+      "自托管",
+      "工作流",
+      "混合许可"
     ],
-    "summary": "开源 AI 代理项目的先驱，首次展示了大型语言模型可以自主设定目标并执行多步任务的能力，引爆了自主 Agent 浪潮。",
+    "summary": "用于构建、部署和运行持续型 AI 代理的平台，提供托管付费服务与自行承担模型和基础设施成本的自托管路径。",
     "features": [
-      "完全开源可定制",
-      "多API模型集成支持",
-      "任务自动化执行",
-      "社区驱动持续更新",
-      "插件生态丰富"
+      "可用自然语言 AutoPilot 或可视化积木编辑器创建代理",
+      "代理可按需、定时或由外部触发器运行完整工作流",
+      "托管平台内置模型、凭据和运维，当前为付费订阅与用量计费",
+      "自托管无需许可证费用，但需要自备模型 API、硬件和维护",
+      "AutoGPT Platform 使用 Polyform Shield，Classic 等其余部分使用 MIT 许可"
     ],
-    "official_url": "https://news.agpt.co",
-    "source_url": "https://news.agpt.co",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.agpt.co/",
+    "source_url": "https://github.com/Significant-Gravitas/AutoGPT/blob/master/README.md?plain=1",
+    "evidence_urls": [
+      "https://github.com/Significant-Gravitas/AutoGPT/blob/master/README.md?plain=1",
+      "https://www.agpt.co/pricing/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 27,
@@ -913,30 +922,33 @@
     "english_name": "AgentGPT",
     "icon": "🌐",
     "category": "agent",
-    "price_mode": "free+paid",
+    "price_mode": "unknown",
     "scenes": [
-      "beginner",
-      "enterprise"
+      "developer"
     ],
     "tags": [
-      "AI代理",
-      "Web",
-      "浏览器",
-      "新手",
-      "Reworkd"
+      "历史项目",
+      "已归档",
+      "浏览器代理",
+      "Reworkd",
+      "GPL-3.0"
     ],
-    "summary": "Reworkd AI 推出的浏览器内 AI 代理平台，提供简洁直观的 Web 界面，让普通用户也能创建和运行 AI 代理。",
+    "summary": "Reworkd 的历史浏览器代理项目；官方 GitHub 仓库已于 2026-01-28 归档并转为只读，不再作为持续维护的当前产品展示。",
     "features": [
-      "Web界面友好易用",
-      "浏览器内运行无需安装",
-      "任务拆解与自动执行",
-      "多代理协作支持",
-      "模板与预设丰富"
+      "历史版本允许命名并配置自主代理，让其围绕目标拆解和执行任务",
+      "自托管版本使用 Next.js、FastAPI、数据库与 LangChain",
+      "本地运行需要 Docker、OpenAI API 密钥等依赖，并非纯浏览器零配置",
+      "仓库采用 GPL-3.0 许可，最后一个稳定版为 2023 年发布的 v1.0.0",
+      "仓库已归档且只读，本记录仅保留历史能力和维护状态"
     ],
-    "official_url": "https://agentgpt.reworkd.ai",
-    "source_url": "https://agentgpt.reworkd.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://github.com/reworkd/AgentGPT",
+    "source_url": "https://github.com/reworkd/AgentGPT",
+    "evidence_urls": [
+      "https://github.com/reworkd/AgentGPT",
+      "https://github.com/reworkd/AgentGPT/releases"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "archived"
   },
   {
     "id": 28,
@@ -944,30 +956,36 @@
     "english_name": "CrewAI",
     "icon": "👥",
     "category": "agent",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "developer",
-      "opensource"
+      "opensource",
+      "enterprise"
     ],
     "tags": [
-      "开源",
-      "AI代理",
+      "MIT",
       "多代理",
-      "Python",
-      "框架"
+      "Crews",
+      "Flows",
+      "企业部署"
     ],
-    "summary": "流行的开源多代理协作 Python 框架，专为构建复杂的多角色 AI 团队协作场景而设计。",
+    "summary": "MIT 许可的 Python 多代理框架与配套管理平台，用 Crews 协调角色化代理，用 Flows 编排带状态和事件的确定性工作流。",
     "features": [
-      "多代理协作架构",
-      "角色化任务分配",
-      "开源Python框架",
-      "工具调用与插件系统",
-      "社区示例丰富"
+      "Crews 通过明确的角色、任务和协作过程组织多个代理",
+      "Flows 提供状态管理、事件驱动步骤和对 Crews 的组合编排",
+      "支持工具、记忆、结构化输出、人工复核和异步执行",
+      "开源框架采用 MIT 许可，基础云方案免费并限制每月执行次数",
+      "Enterprise 提供治理、SSO、RBAC、PII 处理以及云端、VPC 或自有基础设施部署"
     ],
-    "official_url": "https://www.crewai.com",
-    "source_url": "https://www.crewai.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.crewai.com/",
+    "source_url": "https://github.com/crewAIInc/crewAI",
+    "evidence_urls": [
+      "https://github.com/crewAIInc/crewAI",
+      "https://crewai.com/pricing",
+      "https://docs.crewai.com/enterprise/introduction"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 29,

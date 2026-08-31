@@ -18,6 +18,9 @@
 - 完成第 21–24 条记录的官方来源复核：GitHub Copilot、Windsurf、Amazon Q Developer 与 Cody。
 - Copilot 价格模式修正为免费加付费；Windsurf 更新到 Cognition 旗下并整合 Devin 的当前形态；Amazon Q Developer 补充 IDE 插件 2027-04-30 停止支持的迁移提醒。
 - 删除 Cody“开源免费可商用”的错误表述：个人 Free/Pro 与 Enterprise Starter 已于 2025-07-23 停止，当前目录只描述仍受支持的 Cody Enterprise。
+- 完成第 25–28 条记录的官方来源复核：Devin、AutoGPT、AgentGPT 与 CrewAI。
+- Devin 价格模式修正为免费加付费；AutoGPT 不再笼统写成“完全开源免费”，改为托管付费、自托管无许可费以及 Platform/Classic 混合许可边界。
+- AgentGPT 官方仓库已于 2026-01-28 归档并转为只读，记录改为 `archived`；CrewAI 更新为 MIT 框架、免费基础云方案与定制 Enterprise 平台并存。
 
 ### 证据边界
 

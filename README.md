@@ -4,7 +4,7 @@
 
 ## 当前边界
 
-- `data/tools.json` 中 50 条记录由 V1 页面迁移而来；23 条当前工具已于 2026-08-30 至 2026-08-31 按官方页面复核，另有 1 条 Sora 退役记录已核验并归档。
+- `data/tools.json` 中 50 条记录由 V1 页面迁移而来；26 条当前工具已于 2026-08-30 至 2026-08-31 按官方页面复核，另有 Sora、AgentGPT 2 条退役记录已核验并归档。
 - 尚未逐条重新核验的记录标记为 `needs_verification`，网页会明确显示“待核验”。
 - `source_url` 当前多数指向官网；后续核验时应填写支撑具体功能说明的官方产品页。
 - 本项目不自动宣称价格、评分或功能保持最新。
@@ -18,6 +18,8 @@
 第五批核验覆盖 Runway、Pika、可灵与 Cursor：清除 Gen-2、Discord 起家、“最好用”等旧型号或主观表述，分别更新到 Gen-4.5、Pika 2.5、Kling AI 3.0 和 Cursor 当前 Agent 工作流。可灵当前官网未公开展示可直接复核的套餐价格，因此价格模式暂标为 `unknown`。
 
 第六批核验覆盖 GitHub Copilot、Windsurf、Amazon Q Developer 与 Cody：补充 Copilot Free，更新 Windsurf 当前 Cognition/Devin 协作形态，记录 Amazon Q Developer IDE 插件的 2027 年退役计划，并将 Cody 从已失效的个人免费产品纠正为仍受支持的 Enterprise 产品。
+
+第七批核验覆盖 Devin、AutoGPT、AgentGPT 与 CrewAI：Devin 修正为含 Free 的当前套餐；AutoGPT 拆清托管付费、自托管成本及 Platform/Classic 许可差异；AgentGPT 因官方仓库已于 2026-01-28 归档而退出公开列表；CrewAI 拆清 MIT 框架、免费基础云方案与企业治理平台。
 
 ## 数据字段
 
