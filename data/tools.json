@@ -1576,30 +1576,36 @@
     "english_name": "360 AI Brain",
     "icon": "🧠",
     "category": "plus",
-    "price_mode": "free",
+    "price_mode": "unknown",
     "scenes": [
       "chinese",
-      "enterprise"
+      "enterprise",
+      "developer"
     ],
     "tags": [
       "国产",
       "360",
       "大模型",
-      "中文",
-      "搜索"
+      "API",
+      "RAG"
     ],
-    "summary": "360 公司推出的国产大模型和 AI 搜索产品，集成了对话、搜索、图像生成等多种 AI 能力，是国内较早大规模商业化的大模型产品之一。",
+    "summary": "360智脑当前提供模型广场、在线体验和 API 开放平台；360 AI 官网同时把纳米AI搜索、智绘、AI办公等列为独立应用，不把这些产品笼统视为同一个消费端工具。",
     "features": [
-      "360大模型驱动",
-      "AI搜索与问答",
-      "图像生成能力",
-      "360生态集成",
-      "企业服务与API"
+      "可在模型广场查看模型，并通过 Playground 与 API key 在线体验",
+      "文本接口提供 OpenAI chat、Anthropic messages 与 Responses API 等格式",
+      "开放平台文档同时列出图片、视频、音频、知识库和翻译接口",
+      "360智搜面向大模型 RAG，提供语义检索、长摘要和结构化 JSON 结果",
+      "官网另列个人、中小企业与行业客户应用矩阵，具体产品能力需分别核验"
     ],
-    "official_url": "https://ai.360.cn",
-    "source_url": "https://ai.360.cn",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://ai.360.cn/",
+    "source_url": "https://ai.360.com/docs/quick-start",
+    "evidence_urls": [
+      "https://ai.360.com/docs/quick-start",
+      "https://ai.360.com/docs/77655138f0",
+      "https://ai.360.cn/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 46,
@@ -1607,62 +1613,71 @@
     "english_name": "QingYan",
     "icon": "💬",
     "category": "plus",
-    "price_mode": "free",
+    "price_mode": "unknown",
     "scenes": [
       "chinese",
-      "developer"
+      "beginner"
     ],
     "tags": [
       "国产",
       "智谱",
       "GLM",
-      "开源",
-      "对话"
+      "智能体",
+      "多模态"
     ],
-    "summary": "智谱 AI（Zhipu AI）推出的对话助手产品，基于 GLM-4 等国产大模型构建，是国内最早一批开源大模型的代表产品。",
+    "summary": "北京智谱华章运营的问答对话与内容生成产品，覆盖网站、PC、App 和微信小程序；官方规则另列插件、智能体、本地模型和记忆等特定功能。",
     "features": [
-      "GLM-4/GLM-3大模型",
-      "开源模型可本地部署",
-      "智能体市场与应用",
-      "API商业服务",
-      "多语言与多模态支持"
+      "可输入文本、图片、音频和文档生成问答或其他内容",
+      "移动端功能说明列出拍照识图、AI画图、AI生视频和视频通话",
+      "提供浏览器插件，可在授权页面上问答、总结、翻译和高级检索",
+      "支持创建、分享智能体，并可在后续对话中调用结构化个人记忆",
+      "符合配置的个人设备可离线使用本地模型，但仅限个人非商业用途并需定期联网更新"
     ],
-    "official_url": "https://chatglm.cn",
-    "source_url": "https://chatglm.cn",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://chatglm.cn/",
+    "source_url": "https://chatglm.cn/app/android/privacypolicy",
+    "evidence_urls": [
+      "https://chatglm.cn/app/android/privacypolicy",
+      "https://chatglm.cn/legal/specificFunction"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 47,
-    "name": "Coze",
+    "name": "扣子（Coze）",
     "english_name": "Coze",
     "icon": "🤖",
     "category": "plus",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
       "chinese",
       "creator",
       "beginner"
     ],
     "tags": [
-      "字节",
+      "扣子",
       "智能体",
-      "Bot",
-      "Coze",
-      "免费"
+      "工作流",
+      "AI编程",
+      "团队协作"
     ],
-    "summary": "字节跳动推出的 AI Bot 开发和使用平台，中文品牌名『扣子』，让普通用户无需代码即可创建和分享智能体。",
+    "summary": "扣子当前由扣子与扣子编程两类产品形态组成，支持使用或通过 AI 编程开发技能、智能体、工作流和应用，并提供个人、团队及企业套餐。",
     "features": [
-      "零代码Bot创建",
-      "丰富的插件与工具",
-      "多平台Bot分发",
-      "模板与社区灵感",
-      "企业团队协作"
+      "扣子可使用技能并执行对话任务等 Agent 工作",
+      "扣子编程支持用 AI 编程开发技能、智能体、工作流和应用",
+      "扣子 3.0 企业权益包括多 Agent 协作、模型自定义和项目空间",
+      "团队版支持多人共享项目上下文、Agent、工作空间与用量管理",
+      "个人版含免费及多档付费套餐，团队版和企业版另有独立档位"
     ],
-    "official_url": "https://www.coze.cn",
-    "source_url": "https://www.coze.cn",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.coze.cn/",
+    "source_url": "https://docs.coze.cn/guides_20260119_coze_premium_upgraded",
+    "evidence_urls": [
+      "https://docs.coze.cn/guides_20260119_coze_premium_upgraded",
+      "https://docs.coze.cn/guides_edition",
+      "https://docs.coze.cn/about-coze-team"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 48,
@@ -1682,18 +1697,22 @@
       "代码",
       "文档"
     ],
-    "summary": "Anthropic 推出的创新功能，在 Claude 对话中直接生成和预览交互式应用、文档、代码项目，被誉为『AI 时代的 Figma』。",
+    "summary": "Claude 中用于创建、迭代和分享独立内容的工作区，可把描述转成文档、代码、网页、图表或交互组件；使用前需要开启代码执行与文件创建能力。",
     "features": [
-      "对话中生成交互式应用",
-      "即时预览与编辑",
-      "代码项目实时生成",
-      "文档与网站一键创建",
-      "嵌入到对话工作流"
+      "支持 Markdown 文档、代码片段、单页 HTML、SVG、图表和 React 组件",
+      "内容显示在独立窗口中，可继续修改、迭代或在对话外复用",
+      "可构建带 Claude 能力的应用，使用量计入每位使用者自己的套餐限额",
+      "Free、Pro、Max 可公开发布，Team 与 Enterprise 可在组织内分享",
+      "Artifacts 覆盖免费和付费套餐；MCP 连接及持久存储仅面向部分付费套餐"
     ],
-    "official_url": "https://claude.ai",
-    "source_url": "https://claude.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://claude.ai/",
+    "source_url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+    "evidence_urls": [
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+      "https://support.claude.com/en/articles/9547008-publish-and-share-artifacts"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 49,
