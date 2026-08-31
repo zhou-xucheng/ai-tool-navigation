@@ -575,23 +575,29 @@
     ],
     "tags": [
       "AI视频",
-      "编辑",
-      "特效",
+      "Gen-4.5",
+      "文生视频",
+      "图生视频",
       "创作",
-      "Gen-2"
+      "API"
     ],
-    "summary": "全球领先的 AI 视频创作平台，提供从生成到编辑的完整视频工作流解决方案。",
+    "summary": "面向生成式影像工作流的 AI 创作平台；当前官方主推 Gen-4.5，可进行文字到视频和图片到视频生成。",
     "features": [
-      "Gen-2/Gen-3视频生成",
-      "视频编辑与特效处理",
-      "运动笔刷与绿幕抠图",
-      "图片转视频与风格化",
-      "API与商用授权"
+      "Gen-4.5 支持文字到视频与图片到视频",
+      "可用提示词描述镜头调度、场景组成、事件时序与氛围变化",
+      "Gen-4.5 当前支持 2–10 秒时长、多种画幅与 720p 输出",
+      "不同订阅套餐按月提供不同额度，生成按 credits 消耗",
+      "Runway API 也提供 Gen-4.5 等模型，并公开按秒计费规则"
     ],
-    "official_url": "https://runwayml.com",
-    "source_url": "https://runwayml.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://runwayml.com/",
+    "source_url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+    "evidence_urls": [
+      "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+      "https://help.runwayml.com/hc/en-us/articles/21664961171475-Which-plan-is-right-for-me",
+      "https://docs.dev.runwayml.com/guides/pricing/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 18,
@@ -606,23 +612,27 @@
     ],
     "tags": [
       "AI视频",
-      "简单",
-      "快速",
-      "新手友好",
-      "Pika Labs"
+      "Pika 2.5",
+      "图生视频",
+      "视频编辑",
+      "Pikaframes"
     ],
-    "summary": "Pika Labs 推出的 AI 视频生成工具，以简洁易用和高口碑著称，最初在 Discord 平台运行，现已推出独立 Web 端和移动端 APP。",
+    "summary": "提供 Pika 2.5 文字/图片生成视频及多类定向视频处理能力的创作工具，采用分档订阅与 credits 用量体系。",
     "features": [
-      "界面简洁操作简单",
-      "支持图片转视频",
-      "多种预设风格模板",
-      "快速生成适合试错",
-      "Discord社区活跃"
+      "Pika 2.5 支持文字到视频与图片到视频",
+      "Pikaframes 支持在 2–5 个有序关键帧之间生成过渡，定价页列出最长 20–25 秒档位",
+      "Pikascenes、Pikadditions、Pikaswaps 与 Pikatwists 覆盖合成、添加、替换和变换工作流",
+      "Pikaffects 支持图片到视频与视频到视频效果",
+      "提供免费 Basic 方案和多个付费方案，分辨率、速度及功能随套餐变化"
     ],
-    "official_url": "https://pika.art",
-    "source_url": "https://pika.art",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://pika.art/",
+    "source_url": "https://pika.art/pricing?interval=month",
+    "evidence_urls": [
+      "https://pika.art/pricing?interval=month",
+      "https://dev.pika.art/models/pika/pikaframes/image-to-video"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 19,
@@ -630,30 +640,34 @@
     "english_name": "Kling",
     "icon": "🎬",
     "category": "video",
-    "price_mode": "free+paid",
+    "price_mode": "unknown",
     "scenes": [
       "chinese",
       "creator"
     ],
     "tags": [
       "国产",
-      "视频生成",
+      "Kling 3.0",
       "快手",
-      "AI",
-      "高质量"
+      "多模态",
+      "音视频生成"
     ],
-    "summary": "快手旗下大模型团队推出的国产 AI 视频生成工具，是中国文生视频领域的代表产品之一。",
+    "summary": "快手推出的 AI 影像创作平台；当前 Kling AI 3.0 系列统一处理文字、图像、音频和视频输入输出。",
     "features": [
-      "国产视频AI持续更新",
-      "高质量视频生成",
-      "视频风格多样化",
-      "中文提示词精准理解",
-      "社区与模板支持"
+      "Video 3.0 支持文字到视频、图片到视频、参考生成与视频内编辑",
+      "原生音频支持多语言、口音和多角色对话",
+      "视频生成时长最高 15 秒，并支持多镜头叙事",
+      "Video 3.0 Omni 可用参考视频保持角色视觉与声音特征",
+      "多镜头故事板可控制各镜头时长、景别、视角、内容和运镜"
     ],
-    "official_url": "https://klingai.com",
-    "source_url": "https://klingai.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://kling.ai/app/",
+    "source_url": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be",
+    "evidence_urls": [
+      "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be",
+      "https://app.klingai.com/global/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 20,
@@ -668,23 +682,27 @@
     ],
     "tags": [
       "AI编程",
-      "IDE",
-      "代码补全",
-      "最新",
-      "编辑器"
+      "Agent",
+      "Tab补全",
+      "云端代理",
+      "代码审查"
     ],
-    "summary": "由 Anysphere 开发的 AI 原生代码编辑器，基于 VS Code 构建但深度集成 AI 能力，被誉为目前最好用的 AI 编程 IDE。",
+    "summary": "Anysphere 开发的 AI 编程代理与编辑器，可理解代码库并协助规划、开发、修复和审查代码。",
     "features": [
-      "AI代码补全与推理",
-      "多文件编辑与代码库理解",
-      "聊天式编程助手",
-      "支持所有主流编程语言",
-      "Tab与Command快速操作"
+      "Agent 可理解代码库、规划并执行多文件开发任务",
+      "Tab 提供代码补全，Chat 用于交互式代码问答",
+      "支持规则、Skills、MCP 与 Hooks 等定制和工具接入",
+      "付费套餐可使用云端代理，团队版另提供共享上下文与自动化",
+      "提供免费 Hobby 方案及个人、团队和企业付费方案"
     ],
-    "official_url": "https://cursor.sh",
-    "source_url": "https://cursor.sh",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://cursor.com/",
+    "source_url": "https://cursor.com/docs",
+    "evidence_urls": [
+      "https://cursor.com/docs",
+      "https://cursor.com/pricing"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 21,
