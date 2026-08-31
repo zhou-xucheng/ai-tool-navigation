@@ -27,6 +27,9 @@
 - 完成第 33–36 条记录的官方来源复核：Grammarly、ElevenLabs、Suno 与 Udio；当前公开工具共 34 条已核验，另有 2 条已核验归档。
 - Grammarly 补充 Superhuman 品牌变更与多语言建议；ElevenLabs 删除旧“语音克隆支持 29 种语言”表述，改为配音能力支持 90+ 语言并拆清免费/付费授权。
 - Suno 删除 V3 和“革命性”等过期或主观描述，并按生成时套餐说明商业使用边界；Udio 明确当前音频、视频和 stems 下载均已停用。
+- 完成第 37–40 条记录的官方来源复核：Character.AI、Meta AI、Grok 与 Mistral Vibe；当前公开工具共 38 条已核验，另有 2 条已核验归档。
+- Character.AI 补充未满 18 岁用户停止开放式 AI 聊天的边界；Meta AI 更新为 Muse Spark 和部分市场的研究/任务能力，因官网没有可直接复核的统一套餐结论而将价格模式标为 `unknown`。
+- Grok 删除旧 Grok-3、人物归属和“幽默著称”等过时或主观表述，更新到 Build、Automations 与 Grok 4.5；Mistral 记录从泛指模型公司改为由 Le Chat 更名升级的 Vibe 工作与编程代理。
 
 ### 证据边界
 

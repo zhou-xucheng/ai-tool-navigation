@@ -1288,24 +1288,32 @@
       "creator"
     ],
     "tags": [
-      "角色AI",
-      "聊天",
-      "虚拟人物",
-      "社区",
-      "角色扮演"
+      "AI娱乐",
+      "角色创建",
+      "角色扮演",
+      "故事创作",
+      "语音"
     ],
-    "summary": "基于角色（Character）概念的 AI 聊天平台，用户可以创建自定义的 AI 角色并与之对话，也可以使用社区的海量角色库。",
+    "summary": "面向 AI 角色与互动娱乐的平台，成年用户可创建和发现角色、进行文字或双向语音对话，并通过 Scenes、Stories 与 Lorebook 构建角色世界；未满 18 岁用户已停止开放式 AI 聊天。",
     "features": [
-      "自定义AI角色创建",
-      "海量社区角色库",
-      "角色扮演式对话",
-      "多语言支持",
-      "群组聊天功能"
+      "创建、发布和发现社区 AI 角色",
+      "成年用户文字聊天与 Character Calls 双向语音对话",
+      "Scenes 与 Stories 引导式互动叙事",
+      "Memory 与 Lorebook 维持角色设定和世界知识",
+      "未满 18 岁用户改用非开放式聊天的创作体验"
     ],
-    "official_url": "https://character.ai",
-    "source_url": "https://character.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://character.ai/",
+    "source_url": "https://blog.character.ai/pipsqueak2-and-more/",
+    "evidence_urls": [
+      "https://blog.character.ai/pipsqueak2-and-more/",
+      "https://blog.character.ai/creator-bundle/",
+      "https://support.character.ai/hc/en-us/articles/23957274129691-Character-Calls-Voice-FAQ",
+      "https://blog.character.ai/introducing-scenes-your-new-way-to-tell-stories-on-c-ai/",
+      "https://blog.character.ai/lorebook/",
+      "https://blog.character.ai/u18-chat-announcement/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 38,
@@ -1313,34 +1321,40 @@
     "english_name": "Meta AI",
     "icon": "🌌",
     "category": "plus",
-    "price_mode": "free",
+    "price_mode": "unknown",
     "scenes": [
       "beginner",
-      "chinese"
+      "creator"
     ],
     "tags": [
       "Meta",
-      "免费",
+      "个人AI",
       "多模态",
-      "Llama",
-      "搜索"
+      "搜索研究",
+      "代理"
     ],
-    "summary": "Meta（Facebook 母公司）推出的免费 AI 助手，基于自家 Llama 3 大模型系列构建，全球多个地区免费使用。",
+    "summary": "Meta 的个人 AI 助手，当前由 Muse Spark 驱动，可通过独立应用、网页和 Meta 旗下社交应用使用；支持文字与语音交互、搜索研究、媒体创作及部分市场的任务执行能力。",
     "features": [
-      "完全免费使用",
-      "Llama 3大模型驱动",
-      "AI图像生成（Imagine）",
-      "实时搜索辅助",
-      "Meta社交平台集成"
+      "Meta AI 应用与 meta.ai 网页入口",
+      "逐步集成 WhatsApp、Instagram、Facebook、Messenger 与 Threads",
+      "语音交互、个性化上下文和网页搜索",
+      "图片生成编辑及 Vibes 短视频创作",
+      "部分市场提供深度研究、幻灯片和定时任务"
     ],
-    "official_url": "https://ai.meta.com",
-    "source_url": "https://ai.meta.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.meta.ai/",
+    "source_url": "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/",
+    "evidence_urls": [
+      "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/",
+      "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+      "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/",
+      "https://about.fb.com/news/2025/09/introducing-vibes-ai-videos/"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 39,
-    "name": "xAI Grok",
+    "name": "Grok",
     "english_name": "Grok",
     "icon": "🚀",
     "category": "plus",
@@ -1350,55 +1364,65 @@
       "beginner"
     ],
     "tags": [
-      "xAI",
-      "Elon",
+      "SpaceXAI",
       "Grok",
-      "幽默",
-      "实时"
+      "应用构建",
+      "自动化",
+      "多模态"
     ],
-    "summary": "xAI（Elon Musk 旗下公司）推出的 AI 助手，以幽默风趣的回答风格和实时信息能力著称。",
+    "summary": "SpaceXAI 提供的 AI 助手与构建平台，可在网页及移动端完成对话、研究、应用生成和自动化任务；当前 Grok 4.5 面向编程、代理任务与知识工作。",
     "features": [
-      "Grok-3大模型驱动",
-      "X（Twitter）实时信息集成",
-      "幽默回答风格",
-      "多模态支持",
-      "API与IDE集成"
+      "对话、推理、编程与知识工作",
+      "Grok Build 生成应用、游戏、网站和仪表盘",
+      "发布分享、GitHub 导出、自定义域名与连接器",
+      "按日程或邮件触发自动化任务",
+      "免费限量使用、付费方案及按量 API"
     ],
-    "official_url": "https://x.ai",
-    "source_url": "https://x.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://grok.com/",
+    "source_url": "https://x.ai/news/grok-build-for-everyone",
+    "evidence_urls": [
+      "https://x.ai/news/grok-build-for-everyone",
+      "https://x.ai/news/grok-automations",
+      "https://x.ai/news/grok-4-5"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 40,
-    "name": "Mistral",
-    "english_name": "Mistral",
+    "name": "Mistral Vibe",
+    "english_name": "Mistral Vibe",
     "icon": "💨",
     "category": "plus",
     "price_mode": "free+paid",
     "scenes": [
       "developer",
-      "opensource"
+      "enterprise"
     ],
     "tags": [
-      "开源",
-      "大模型",
-      "欧洲",
-      "API",
-      "Mistral"
+      "Mistral",
+      "AI代理",
+      "工作流",
+      "编程",
+      "私有部署"
     ],
-    "summary": "欧洲领先的开源大模型公司，提供从轻量到企业级的完整模型产品线，被视为欧洲版的 OpenAI。",
+    "summary": "Mistral 将原 Le Chat 升级并更名为 Vibe，整合 Work、Code 与 Chat 三种模式，覆盖专业工作流、编程代理和快速对话，并提供个人、团队及企业部署方案。",
     "features": [
-      "开源大模型系列（7B-8x22B等）",
-      "商业La Plateforme API",
-      "Mixtral专家模型",
-      "本地部署与隐私保护",
-      "多语言代码能力强"
+      "Work、Code 与 Chat 三种任务模式",
+      "网页、移动端、代码编辑器与终端入口",
+      "联网研究、文件分析及连接工具上下文",
+      "文档交付、定时工作流与多步骤代理",
+      "免费、Pro、Team 及可私有部署的 Enterprise 方案"
     ],
-    "official_url": "https://mistral.ai",
-    "source_url": "https://mistral.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://mistral.ai/products/vibe/",
+    "source_url": "https://mistral.ai/products/vibe/",
+    "evidence_urls": [
+      "https://mistral.ai/products/vibe/",
+      "https://docs.mistral.ai/vibe",
+      "https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 41,
