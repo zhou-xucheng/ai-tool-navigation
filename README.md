@@ -47,12 +47,16 @@ python3 scripts/audit_sources.py
 python3 build_site.py
 node --test tests/test_site_logic.mjs
 python3 -m unittest discover -s tests -v
+python3 scripts/package_release.py package dist --as-of 2026-08-31
+python3 scripts/package_release.py verify dist
 python3 run_server.py
 ```
 
 然后访问 `http://localhost:8080`。兼容入口 `python3 gen_html.py` 与正式构建命令效果一致。
 
 删除 `index.html` 后再次执行 `python3 build_site.py`，仍可从 `data/tools.json` 完整生成网站。
+
+`package_release.py package` 在目录不存在时原子生成发布包，包含 `index.html`、浏览器实际导入的 `site_logic.mjs`、结构化数据副本和 `release-manifest.json`。清单记录每个部署文件的字节数和 SHA-256，并要求公开记录的新鲜度门禁通过；`verify` 会拒绝文件缺失、新增或内容变化。发布到 GitHub Pages 或其他静态托管时必须整体上传 `dist/` 内的文件和目录，不能只上传 HTML。重新打包前应先人工保留或移走旧 `dist/`，命令不会覆盖既有发布证据。
 
 搜索、分类、价格和收藏组合筛选集中在 `site_logic.mjs`。生成页面以 ES module 方式直接导入这一实现，Node 测试也调用同一模块，避免测试一套、浏览器运行另一套。测试覆盖中英文及大小写搜索、名称/简介/标签/功能字段，以及分类、价格和仅收藏条件的组合结果；Python 构建测试同时固定生成页必须导入共享模块。
 
@@ -74,6 +78,7 @@ python3 run_server.py
 - `verification_summary.py` 只按记录日期和窗口计算新鲜/过期计数，不会读取网页，也不证明产品信息仍然正确。
 - `audit_sources.py` 只证明运行时 HTTP 可达性；403、超时或反爬也会如实记录到 `work/source-audit.json`。
 - `test_site_logic.mjs` 只证明纯筛选函数和组合条件结果；它不等于目标托管平台上的浏览器兼容性、性能或真实用户验收。
+- `release-manifest.json` 只证明本地发布目录内文件身份和日期门禁；它不证明已经上传、公开 URL 可访问、官网内容仍未变化或真实用户已经验收。
 - 只有维护者阅读能支撑具体功能主张的官方页面后，才可填写 `verified_at` 并把状态改为 `verified`。
 
 网页筛选条件会同步到 URL，便于复核者共享同一搜索结果。`archived` 记录保留在数据文件中，但默认不进入公开页面。
