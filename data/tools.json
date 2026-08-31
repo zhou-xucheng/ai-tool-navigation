@@ -297,18 +297,23 @@
       "引用",
       "研究"
     ],
-    "summary": "AI 驱动的答案引擎（Answer Engine），将大语言模型与实时网络搜索相结合。",
+    "summary": "可实时搜索网络并给出来源链接的 AI 答案与研究工具，提供免费和付费套餐。",
     "features": [
-      "实时网络搜索与来源标注",
-      "Copilot辅助深度研究",
-      "多平台APP与浏览器扩展",
-      "支持文件上传与分析",
-      "学术论文检索能力"
+      "根据问题实时搜索网络，并在回答中附带可核查的来源链接",
+      "Pro Search 与 Research 可执行更深入的多步检索和报告生成",
+      "支持上传文件并围绕文件内容提问和分析",
+      "Spaces 可组织研究主题、文件和协作成员",
+      "付费套餐提供更多高级模型、文件分析和图像或视频生成额度"
     ],
-    "official_url": "https://www.perplexity.ai",
-    "source_url": "https://www.perplexity.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.perplexity.ai/",
+    "source_url": "https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work",
+    "evidence_urls": [
+      "https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work",
+      "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+      "https://www.perplexity.ai/help-center/en/articles/10354975-getting-started-with-perplexity"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 10,
@@ -325,20 +330,25 @@
       "图像生成",
       "设计",
       "艺术",
-      "顶级"
+      "网页编辑"
     ],
-    "summary": "全球最受欢迎的 AI 图像生成工具，由独立研究实验室 Midjourney, Inc. 开发。",
+    "summary": "通过网站和 Discord 使用的订阅制 AI 图像生成服务，当前默认模型版本为 V8.2。",
     "features": [
-      "V6/V7版本超强图像质量",
-      "多种艺术风格可选",
-      "社区分享与灵感参考",
-      "Niji动漫模型专精",
-      "支持图片编辑与重绘"
+      "V8.2 是官网文档列明的当前默认模型版本",
+      "可在 Midjourney 网站或 Discord 中选择不同模型版本",
+      "网页编辑器支持上传图片、局部重绘、平移、扩图和缩放",
+      "编辑器支持图层、画布比例调整和结果导出",
+      "Basic、Standard、Pro 与 Mega 均为付费订阅，隐身模式限 Pro 和 Mega"
     ],
-    "official_url": "https://www.midjourney.com",
-    "source_url": "https://www.midjourney.com",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://www.midjourney.com/",
+    "source_url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+    "evidence_urls": [
+      "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor",
+      "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 11,
@@ -346,36 +356,39 @@
     "english_name": "Stable Diffusion",
     "icon": "⚡",
     "category": "image",
-    "price_mode": "free",
+    "price_mode": "free+paid",
     "scenes": [
-      "opensource",
       "creator",
       "developer"
     ],
     "tags": [
-      "开源",
+      "可下载权重",
       "本地部署",
       "AI绘画",
-      "免费",
+      "开放权重",
       "模型"
     ],
-    "summary": "最流行的开源 AI 图像生成模型生态系统，由 Stability AI 领导开发，支持完全本地部署和商业化使用。",
+    "summary": "Stability AI 的开放权重图像模型系列；Stable Diffusion 3.5 提供多个变体，可下载权重自托管，使用范围受 Community 或 Enterprise 许可约束。",
     "features": [
-      "完全开源免费（SDXL/SD 3等）",
-      "本地部署可选（ComfyUI/A1111）",
-      "丰富的社区模型与LoRA资源",
-      "ComfyUI节点化工作流",
-      "ControlNet精准控制"
+      "Stable Diffusion 3.5 提供 Large、Large Turbo 和 Medium 变体",
+      "官方提供模型权重与推理代码，支持自托管部署",
+      "Medium 面向消费级硬件并支持多种分辨率",
+      "可通过自托管或 Stability API 使用，并支持进一步定制",
+      "年收入低于 100 万美元的个人或组织可按 Community License 免费使用，超过门槛需 Enterprise License"
     ],
-    "official_url": "https://stability.ai",
-    "source_url": "https://stability.ai",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://stability.ai/",
+    "source_url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5",
+    "evidence_urls": [
+      "https://stability.ai/news-updates/introducing-stable-diffusion-3-5",
+      "https://stability.ai/license"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 12,
-    "name": "DALL-E",
-    "english_name": "DALL-E",
+    "name": "ChatGPT Images",
+    "english_name": "ChatGPT Images",
     "icon": "🖼️",
     "category": "image",
     "price_mode": "free+paid",
@@ -385,22 +398,26 @@
     "tags": [
       "OpenAI",
       "图像生成",
-      "绘画",
-      "设计",
-      "集成"
+      "图像编辑",
+      "多模态",
+      "ChatGPT"
     ],
-    "summary": "OpenAI 推出的图像生成系列工具，DALL-E 3 为最新版本，深度集成在 ChatGPT Plus 和 API 服务中。",
+    "summary": "OpenAI 当前面向 ChatGPT 用户的图像生成与编辑体验；ChatGPT Images 2.0 已覆盖所有套餐，官方 DALL·E GPT 于 2026-08-30 退役。",
     "features": [
-      "GPT-4o驱动的图像理解与生成",
-      "深度集成在ChatGPT对话中",
-      "支持编辑、修改、重绘",
-      "API支持商用接入",
-      "图片扩展与风格化"
+      "可在对话中创建图像，也可上传现有图像并描述修改要求",
+      "支持按指令加入文字、细节或透明背景",
+      "可在网页、iOS 和 Android 使用，并从 Images 入口管理作品",
+      "ChatGPT Images 2.0 对所有套餐开放，带思考的图像功能仅开放给部分付费套餐",
+      "开发者可通过 API 的 GPT-Image-2 模型进行图像生成和编辑"
     ],
-    "official_url": "https://openai.com/dall-e-3",
-    "source_url": "https://openai.com/dall-e-3",
-    "verified_at": null,
-    "status": "needs_verification"
+    "official_url": "https://chatgpt.com/images",
+    "source_url": "https://help.openai.com/en/articles/11084440-im",
+    "evidence_urls": [
+      "https://help.openai.com/en/articles/11084440-im",
+      "https://developers.openai.com/api/docs/models/gpt-image-2"
+    ],
+    "verified_at": "2026-08-31",
+    "status": "verified"
   },
   {
     "id": 13,
